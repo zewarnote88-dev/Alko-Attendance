@@ -1148,7 +1148,7 @@ html:not([data-style="taste"]) :where(body,h1,h2,h3,button,input,select,textarea
  <label class="lrm"><input type="checkbox" id="lrm" checked> ل سەر ڤی ئامێری بمینە (هەتا دەرکەتنێ)</label>
  <button id="lb" type="submit"><span>چوونەژوور</span><b>←</b></button>
  <div id="le" class="bad"></div>
- <div class="lgf">غیابا کرێکاران · © ALKO Company · <span dir="ltr" class="appvl">v2026.11.28-3</span><br><span class="ownr">👑 ئەدمینێ سەرەکی: <b dir="ltr">Zewar</b></span></div>
+ <div class="lgf">غیابا کرێکاران · © ALKO Company · <span dir="ltr" class="appvl">v2026.11.28-4</span><br><span class="ownr">👑 ئەدمینێ سەرەکی: <b dir="ltr">Zewar</b></span></div>
 </form></div>
 <main>
 <header class="top"><div class="brand"><span class="clogo"><img src="logo.png" alt="ALKO Aluminum"></span><div><h1>غیابا کرێکاران</h1><span class="ownb" title="ئەدمینێ سەرەکی">👑 ئەدمین: <b dir="ltr">Zewar</b></span><p class="sub"><b class="alkot">ALKO</b> Company · <span id="secn">غیاب، زێدە و ڕێکخستنا هەفتیێ</span></p></div></div>
@@ -1324,7 +1324,7 @@ html:not([data-style="taste"]) :where(body,h1,h2,h3,button,input,select,textarea
  <div class="bar" style="margin:0"><button type="submit" id="dws" class="danger" style="background:#dc2626;color:#fff">ژێبرن</button><button type="button" class="off" id="dwx2">بەتالکرن</button></div>
 </form></div>
 <div id="pr"></div>
-<div class="appv" dir="ltr">ALKO · <span class="appvl">v2026.11.28-3</span></div>
+<div class="appv" dir="ltr">ALKO · <span class="appvl">v2026.11.28-4</span></div>
 </main>
 <script>
 const $=id=>document.getElementById(id);
@@ -1384,8 +1384,8 @@ function sbDB(sb){
   // at start only the current + previous month are downloaded; older months come on demand (loadFrom)
   const fresh=(async()=>{
    const qs=[sb.from("docs").select("path,data").not("path","like","log/%").not("path","like","bak/%").not("path","like","push/%").not("path","like","days/%").not("path","like","weeks/%"),
-    sb.from("docs").select("path,data").gte("path","days/"+from).lt("path","days/~"),
-    sb.from("docs").select("path,data").gte("path","weeks/"+addD(from,-7)).lt("path","weeks/~")];
+    sb.from("docs").select("path,data").gte("path","days/"+from).lt("path","days/9999-99-99"),
+    sb.from("docs").select("path,data").gte("path","weeks/"+addD(from,-7)).lt("path","weeks/9999-99-99")];
    const R=await Promise.all(qs);R.forEach(r=>{if(r.error)throw r.error});
    const seen=new Set();R.forEach(r=>r.data.forEach(x=>{seen.add(x.path);if(!pend[x.path])cache.set(x.path,x.data)}));
    [...cache.keys()].forEach(p=>{if(seen.has(p)||pend[p])return;const m=p.match(/^(days|weeks)\/(\d{4}-\d{2}-\d{2})$/);if(!m||m[2]>=(m[1]==="days"?from:addD(from,-7))||m[2]<KEEPF())cache.delete(p)});
@@ -3410,7 +3410,7 @@ document.querySelectorAll("#login .eye").forEach(b=>b.onclick=()=>{const i=$(b.d
 showLogin();all();load();
 if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
 // ===== new-version check: tell open pages when a newer version is published =====
-const APPV="2026.11.28-3";document.querySelectorAll(".appvl").forEach(x=>x.textContent="v"+APPV);
+const APPV="2026.11.28-4";document.querySelectorAll(".appvl").forEach(x=>x.textContent="v"+APPV);
 // new version check: the page URL can be served stale by GitHub's CDN for ~10 min after an update,
 // so updates load through a unique URL; at start-up / when the app comes back to the screen it updates by itself.
 try{if(/[?&]v=\d/.test(location.search))history.replaceState(null,"",location.pathname+location.hash)}catch(e){}
