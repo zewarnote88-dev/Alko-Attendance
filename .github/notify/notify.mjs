@@ -90,6 +90,18 @@ function scopeOf(u) {
 
 const test = String(process.env.TEST) === "true";
 if (MODE === "cleanup") { await cleanup(true); process.exit(0); }
+if (MODE === "diag") {
+  for (const pre of ["app/", "days/", "weeks/", "log/", "bak/", "push/"]) {
+    const { data, error, count } = await sb.from("docs").select("path", { count: "exact" }).like("path", pre + "%").order("path", { ascending: false }).limit(5);
+    console.log("DIAG", pre, error ? "ERR " + error.message : count, (data || []).map(r => r.path).join(" "));
+  }
+  console.log("DIAG workers", (cfg.workers || []).length, "users", (cfg.users || []).length, "sections", (cfg.sections || []).length, "locks", JSON.stringify(cfg.locks || []), "opened", JSON.stringify(cfg.opened || []));
+  const D2 = (await rows(sb.from("docs").select("data").eq("path", "days/" + day)))[0]?.data || {};
+  console.log("DIAG today", day, Object.keys(D2).map(k => k + ":" + Object.keys(D2[k] || {}).length).join(" "));
+  const L = await rows(sb.from("docs").select("path,data").like("path", "log/%").order("path", { ascending: false }).limit(8));
+  L.forEach(r => console.log("DIAG log", r.path, r.data && r.data.u, r.data && r.data.n, JSON.stringify((r.data && r.data.c || []).slice(0, 3)).slice(0, 300)));
+  process.exit(0);
+}
 if (MODE === "daily" && !test) { try { await cleanup(false); } catch (e) { console.error("cleanup failed", e); } }
 if (MODE === "shift" && !test) { await shiftMode(); process.exit(0); }
 let sent = 0, gone = 0;
