@@ -100,6 +100,12 @@ if (MODE === "diag") {
   console.log("DIAG today", day, Object.keys(D2).map(k => k + ":" + Object.keys(D2[k] || {}).length).join(" "));
   const L = await rows(sb.from("docs").select("path,data").like("path", "log/%").order("path", { ascending: false }).limit(8));
   L.forEach(r => console.log("DIAG log", r.path, r.data && r.data.u, r.data && r.data.n, JSON.stringify((r.data && r.data.c || []).slice(0, 3)).slice(0, 300)));
+  const B = (await rows(sb.from("docs").select("data").eq("path", "bak/0")))[0]?.data || {};
+  const BS = B.S || {};
+  console.log("DIAG bak0 at", B.at, "by", B.by, "workers", (BS.workers || []).length, "users", (BS.users || []).length, "sections", JSON.stringify((BS.sections || []).map(x => x.id + ":" + x.name)), "days keys", Object.keys(BS.pr || {}).length);
+  console.log("DIAG cfg sections", JSON.stringify((cfg.sections || []).map(x => x.id + ":" + x.name)), "users", JSON.stringify((cfg.users || []).map(u => u.u + "@" + (u.sec || ""))));
+  const LL = await rows(sb.from("docs").select("path,data").like("path", "log/%").gte("path", "log/2026-11-24").order("path", { ascending: false }).limit(3000));
+  LL.forEach(r => { const c = (r.data && r.data.c) || []; const odd = c.filter(e => ["u", "w-", "lk", "w+"].includes(e.k)); if (odd.length || (r.data && r.data.n > 40)) console.log("DIAG odd", r.path, r.data.u, r.data.n, JSON.stringify(odd.slice(0, 4)).slice(0, 400)); });
   process.exit(0);
 }
 if (MODE === "daily" && !test) { try { await cleanup(false); } catch (e) { console.error("cleanup failed", e); } }
