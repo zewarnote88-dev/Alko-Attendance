@@ -1148,7 +1148,7 @@ html:not([data-style="taste"]) :where(body,h1,h2,h3,button,input,select,textarea
  <label class="lrm"><input type="checkbox" id="lrm" checked> ل سەر ڤی ئامێری بمینە (هەتا دەرکەتنێ)</label>
  <button id="lb" type="submit"><span>چوونەژوور</span><b>←</b></button>
  <div id="le" class="bad"></div>
- <div class="lgf">غیابا کرێکاران · © ALKO Company · <span dir="ltr" class="appvl">v2026.11.28-2</span><br><span class="ownr">👑 ئەدمینێ سەرەکی: <b dir="ltr">Zewar</b></span></div>
+ <div class="lgf">غیابا کرێکاران · © ALKO Company · <span dir="ltr" class="appvl">v2026.11.28-3</span><br><span class="ownr">👑 ئەدمینێ سەرەکی: <b dir="ltr">Zewar</b></span></div>
 </form></div>
 <main>
 <header class="top"><div class="brand"><span class="clogo"><img src="logo.png" alt="ALKO Aluminum"></span><div><h1>غیابا کرێکاران</h1><span class="ownb" title="ئەدمینێ سەرەکی">👑 ئەدمین: <b dir="ltr">Zewar</b></span><p class="sub"><b class="alkot">ALKO</b> Company · <span id="secn">غیاب، زێدە و ڕێکخستنا هەفتیێ</span></p></div></div>
@@ -1279,7 +1279,7 @@ html:not([data-style="taste"]) :where(body,h1,h2,h3,button,input,select,textarea
   <div class="bar"><button class="sec" id="abn">📦 نوکە پاشکەفت بکە</button><button class="sec" id="abr">🔄 نویکرن</button></div>
   <div id="abl" class="abl"></div></div>
  <div class="card gonly"><b>🔒 قفلکرنا مانگان</b>
-  <p style="margin:6px 0 10px;color:var(--mu);font-size:13px">پشتی مووچە هاتە دان، مانگی قفل بکە: کەس (حەتا ئەدمین ژی) نەشێت غیاب، مۆلەت، ئیزافە یان تێبینیێن وی مانگی بگوهۆڕیت. بۆ ڤەکرنێ پەیڤا نهێنی یا ئەدمینی پێتڤی یە.</p>
+  <p style="margin:6px 0 10px;color:var(--mu);font-size:13px"><b>هەر مەهەک ب خۆ دهێتە داخستن 5 ڕۆژ پشتی ب دووماهی دهێت</b> (پشتی موچە هاتینە دان). دشێی مانگەکێ زووتر ژی ب دەستی قفل بکەی: کەس (حەتا ئەدمین ژی) نەشێت غیاب، مۆلەت، ئیزافە یان تێبینیێن وی مانگی بگوهۆڕیت. بۆ ڤەکرنێ پەیڤا نهێنی یا ئەدمینی پێتڤی یە.</p>
   <div class="bar"><label>مانگ<input type="month" id="lkm"></label><button id="lkb">🔒 قفلکرن</button></div>
   <div id="lkl" class="abl"></div></div>
  <div class="card gonly"><b>📜 تۆمارا گوهۆڕینان</b>
@@ -1324,7 +1324,7 @@ html:not([data-style="taste"]) :where(body,h1,h2,h3,button,input,select,textarea
  <div class="bar" style="margin:0"><button type="submit" id="dws" class="danger" style="background:#dc2626;color:#fff">ژێبرن</button><button type="button" class="off" id="dwx2">بەتالکرن</button></div>
 </form></div>
 <div id="pr"></div>
-<div class="appv" dir="ltr">ALKO · <span class="appvl">v2026.11.28-2</span></div>
+<div class="appv" dir="ltr">ALKO · <span class="appvl">v2026.11.28-3</span></div>
 </main>
 <script>
 const $=id=>document.getElementById(id);
@@ -1341,7 +1341,7 @@ const pick=d=>({workers:d.workers||[],abs:d.abs||{},ot:d.ot||{},lv:d.lv||{},lw:d
 let DB=null,BASE=null,PEND=false,WQ=Promise.resolve();
 const KEYS=["abs","ot","lv","lw","nt","by","bo","bl","pr","bp"];
 const clone=o=>JSON.parse(JSON.stringify(o));
-const cfgOf=s=>({workers:s.workers,places:s.places,users:s.users,admin:s.admin,locks:s.locks||[],sections:s.sections||[]});
+const cfgOf=s=>({workers:s.workers,places:s.places,users:s.users,admin:s.admin,locks:s.locks||[],opened:s.opened||[],sections:s.sections||[]});
 const SB_URL="https://bkusrcbotmboazzhdwxo.supabase.co";
 const SB_KEY="sb_publishable_0LrbeEfUoZLZdArhHPIRZw_ogxJlu9T";
 const isObj=v=>v&&typeof v==="object"&&!Array.isArray(v);
@@ -1436,7 +1436,7 @@ function startLive(){
  };
  DB.doc("app/config").onSnapshot(s=>{
   const d=s.exists?s.data():{};
-  S.workers=clone(d.workers||[]);S.places=clone(d.places||[]);S.users=clone(d.users||[]);S.admin=d.admin?clone(d.admin):null;S.locks=clone(d.locks||[]);S.sections=clone(d.sections||[]);
+  S.workers=clone(d.workers||[]);S.places=clone(d.places||[]);S.users=clone(d.users||[]);S.admin=d.admin?clone(d.admin):null;S.locks=clone(d.locks||[]);S.opened=clone(d.opened||[]);S.sections=clone(d.sections||[]);
   if(BASE)Object.assign(BASE,clone(cfgOf(S)));got.c=1;after();
  },fail);
  DB.collection("days").onSnapshot(q=>{
@@ -1751,12 +1751,18 @@ $("imv").addEventListener("click",async e=>{
 // ===== month locks =====
 function renderLocks(){
  const L=(S.locks||[]).slice().sort().reverse();
- $("lkl").innerHTML=L.length?L.map(m=>`<div class="abr"><span>🔒 <b>${MKN[+m.slice(5)-1]} ${m.slice(0,4)}</b></span><button class="sec" data-ul="${m}">🔓 ڤەکرن</button></div>`).join(""):'<div class="mut">چ مانگ نە قفلکرینە.</div>';
+ const AC=[];for(let i=1;i<=12;i++){const m=mStart(wtoday(),i).slice(0,7);if(mClosed(m)&&!L.includes(m))AC.push(m)}
+ $("lkl").innerHTML=(L.length?L.map(m=>`<div class="abr"><span>🔒 <b>${MKN[+m.slice(5)-1]} ${m.slice(0,4)}</b></span><button class="sec" data-ul="${m}">🔓 ڤەکرن</button></div>`).join(""):"")
+  +AC.slice(0,4).map(m=>{const op=(S.opened||[]).includes(m);return`<div class="abr"><span>${op?"🔓":"🔒"} <b>${MKN[+m.slice(5)-1]} ${m.slice(0,4)}</b> <small class="mut">${op?"ب دەستی هاتیە ڤەکرن":"ب خۆ هاتیە داخستن (5 ڕۆژ پشتی دووماهیا مەهێ)"}</small></span><button class="sec" data-ao="${m}">${op?"🔒 دووبارە داخستن":"🔓 ڤەکرن"}</button></div>`}).join("")
+  ||'<div class="mut">چ مانگ نە قفلکرینە.</div>';
  const v=$("lkm").value;$("lkb").textContent=v&&(S.locks||[]).includes(v)?"✓ یا قفلکری یە":"🔒 قفلکرن";$("lkb").disabled=!!(v&&(S.locks||[]).includes(v));
 }
 $("lkm").onchange=renderLocks;
 $("lkb").onclick=()=>{if(!ME||!ME.admin)return;const v=$("lkm").value;if(!v)return msg("مانگەکێ هەلبژێرە");if((S.locks||[]).includes(v))return;S.locks=[...(S.locks||[]),v].sort();save();all();renderLocks();msg("🔒 "+MKN[+v.slice(5)-1]+" "+v.slice(0,4)+" هاتە قفلکرن")};
-$("lkl").addEventListener("click",e=>{const b=e.target.closest("[data-ul]");if(!b)return;const m=b.dataset.ul;
+$("lkl").addEventListener("click",e=>{const ao=e.target.closest("[data-ao]");if(ao){if(!ME||!ME.admin)return;const m=ao.dataset.ao,op=(S.opened||[]).includes(m);
+  if(op){S.opened=(S.opened||[]).filter(x=>x!==m);save();all();renderLocks();msg("🔒 "+MKN[+m.slice(5)-1]+" هاتە داخستن");return}
+  askAdm("🔓 ڤەکرنا مەهەکا ب دووماهی هاتی",`<b>${MKN[+m.slice(5)-1]} ${m.slice(0,4)}</b> ب دووماهی هاتیە و موچە هاتینە دان. ب ڤەکرنێ، داتایێن ڕۆژانە و هەفتیانە یێن وێ دێ هێنە گوهۆڕین.`,"ڤەکرن").then(ok=>{if(!ok)return;S.opened=[...new Set([...(S.opened||[]),m])].sort();save();all();renderLocks();msg("🔓 "+MKN[+m.slice(5)-1]+" هاتە ڤەکرن")});return}
+ const b=e.target.closest("[data-ul]");if(!b)return;const m=b.dataset.ul;
  askAdm("🔓 ڤەکرنا مانگی",`تو دێ <b>${MKN[+m.slice(5)-1]} ${m.slice(0,4)}</b> ڤەکەی، و داتایێن وی دێ هێنە گوهۆڕین.`,"ڤەکرن").then(ok=>{if(!ok)return;S.locks=(S.locks||[]).filter(x=>x!==m);save();all();renderLocks();msg("🔓 مانگ هاتە ڤەکرن")})});
 // ===== change log viewer =====
 let LOGC={};
@@ -2212,7 +2218,11 @@ const asgOf=(w,d)=>{const k=aKey(d),a=S.asg[k+"_"+w.id];if(!a)return["","",""];
  if(hFlips(w,a)&&aDays8(k).filter(x=>x<d&&S.lv[w.id+"_"+x]).length%2)return[a[0],a[1],FLIP[a[2]]];return a};
 const isPool=p=>/ح[ەو]?[وۆ]?[ضزظذ]|hawz|hawd/i.test(p||"");
 const isSvc=p=>/خ[ەا]?د[ەا]?م[اە]ت|خزم[ەا]ت|service/i.test(p||"");
-const mLock=d=>(S.locks||[]).includes(String(d||"").slice(0,7));
+// a month closes by itself 5 days after it ends (salaries are paid): from day 6 of the next month its daily and weekly data are read-only.
+// Only the main admin can re-open a closed month (S.opened).
+const mClosed=m=>!!m&&wtoday()>=addD(mStart(m+"-01",-1),5);
+const mAuto=d=>{const m=String(d||"").slice(0,7);return mClosed(m)&&!(S.opened||[]).includes(m)};
+const mLock=d=>(S.locks||[]).includes(String(d||"").slice(0,7))||mAuto(d);
 const lockD=d=>mLock(d)||(FRU()&&!(fwin()&&d===fwin()));
 const LKT="🔒 تنێ دیتن — داخلکرن تنێ ژ پێنجشەمب ١٢ێ شەڤێ هەتا شەمبی ٨ێ سپێدێ";
 const gone=(w,d)=>!!(w.end&&w.end<d);
@@ -2289,7 +2299,7 @@ function renderD0(){
  const d=$("dt").value;const it=renderDFil(d);renderDF();renderWarn();renderSA();$("dkp").innerHTML=kpiHTML(d);
  const L=dList(d);
  $("dl").innerHTML=L.map(w=>dRow(w,d)).join("")||(S.workers.length?'<tr><td colspan="9" class="emp">چ کرێکار د ڤی دەوامی و ڤی جهی دا نینن</td></tr>':'<tr><td colspan="9" class="emp">پێشیێ کرێکاران زێدە بکە (پەرەیا «کرێکار»)</td></tr>');
- const LK=lockD(d);$("dtb").classList.toggle("lockd",LK);if(LK){$("dl").querySelectorAll("input,.lvw").forEach(x=>x.disabled=true);$("dtl").insertAdjacentHTML("beforeend",' <span class="lkb">'+(mLock(d)?"🔒 ئەڤ مانگە یا قفلکری یە — تنێ دیتن":LKT)+'</span>')}
+ const LK=lockD(d);$("dtb").classList.toggle("lockd",LK);if(LK){$("dl").querySelectorAll("input,.lvw").forEach(x=>x.disabled=true);$("dtl").insertAdjacentHTML("beforeend",' <span class="lkb">'+(mLock(d)?(mAuto(d)&&!(S.locks||[]).includes(d.slice(0,7))?"🔒 ئەڤ مەهە ب دووماهی هاتیە و موچە هاتینە دان — تنێ دیتن (کورتی ل پەرێ مانگانە)":"🔒 ئەڤ مانگە یا قفلکری یە — تنێ دیتن"):LKT)+'</span>')}
  const pl=it.slice(1),i=pl.findIndex(x=>x[0]===DPL);
  $("dnx").innerHTML=DPL&&pl[i+1]?`<button id="dnb">جهێ پاشی: ${esc(pl[i+1][1])} ⬅</button>`:"";
 }
@@ -3400,7 +3410,7 @@ document.querySelectorAll("#login .eye").forEach(b=>b.onclick=()=>{const i=$(b.d
 showLogin();all();load();
 if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
 // ===== new-version check: tell open pages when a newer version is published =====
-const APPV="2026.11.28-2";document.querySelectorAll(".appvl").forEach(x=>x.textContent="v"+APPV);
+const APPV="2026.11.28-3";document.querySelectorAll(".appvl").forEach(x=>x.textContent="v"+APPV);
 // new version check: the page URL can be served stale by GitHub's CDN for ~10 min after an update,
 // so updates load through a unique URL; at start-up / when the app comes back to the screen it updates by itself.
 try{if(/[?&]v=\d/.test(location.search))history.replaceState(null,"",location.pathname+location.hash)}catch(e){}
