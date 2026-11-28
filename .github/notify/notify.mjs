@@ -29,6 +29,22 @@ const sb = createClient(SB_URL, SB_KEY, { auth: { persistSession: false } });
 const { error: ae } = await sb.auth.signInAnonymously();
 if (ae) throw ae;
 const MODE = process.env.MODE || "daily";
+// ===== retention: keep the current month + the 11 before it; change log 6 months =====
+async function cleanup(probe) {
+  const t = iso(new Date(Date.now() + 3 * 3600e3)), y = +t.slice(0, 4), m = +t.slice(5, 7);
+  const ms = back => { const k = (y * 12 + (m - 1) - back), Y = Math.floor(k / 12), M = k % 12 + 1; return Y + "-" + String(M).padStart(2, "0") + "-01"; };
+  const keep = ms(11), logKeep = ms(5);
+  if (probe) {
+    const pth = "tmp/probe-" + Date.now();
+    const a = await sb.from("docs").upsert({ path: pth, data: { t: 1 } });
+    const b = await sb.from("docs").delete({ count: "exact" }).eq("path", pth);
+    console.log("probe write", a.error ? a.error.message : "ok", "delete", b.error ? b.error.message : "ok count=" + b.count);
+  }
+  for (const [pre, lim] of [["days/", keep], ["weeks/", addD(keep, -7)], ["log/", logKeep]]) {
+    const { error, count } = await sb.from("docs").delete({ count: "exact" }).like("path", pre + "%").lt("path", pre + lim);
+    console.log("cleanup", pre, "<", lim, error ? "ERROR " + error.message : "deleted " + count);
+  }
+}
 const day = wtoday(), d = MODE === "shift" ? day : addD(day, -1);
 const rows = async q => { const { data, error } = await q; if (error) throw error; return data || []; };
 const cfg = (await rows(sb.from("docs").select("data").eq("path", "app/config")))[0]?.data || {};
@@ -73,6 +89,8 @@ function scopeOf(u) {
 }
 
 const test = String(process.env.TEST) === "true";
+if (MODE === "cleanup") { await cleanup(true); process.exit(0); }
+if (MODE === "daily" && !test) { try { await cleanup(false); } catch (e) { console.error("cleanup failed", e); } }
 if (MODE === "shift" && !test) { await shiftMode(); process.exit(0); }
 let sent = 0, gone = 0;
 for (const r of subs) {

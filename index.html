@@ -1148,7 +1148,7 @@ html:not([data-style="taste"]) :where(body,h1,h2,h3,button,input,select,textarea
  <label class="lrm"><input type="checkbox" id="lrm" checked> ل سەر ڤی ئامێری بمینە (هەتا دەرکەتنێ)</label>
  <button id="lb" type="submit"><span>چوونەژوور</span><b>←</b></button>
  <div id="le" class="bad"></div>
- <div class="lgf">غیابا کرێکاران · © ALKO Company · <span dir="ltr" class="appvl">v2026.11.28-1</span><br><span class="ownr">👑 ئەدمینێ سەرەکی: <b dir="ltr">Zewar</b></span></div>
+ <div class="lgf">غیابا کرێکاران · © ALKO Company · <span dir="ltr" class="appvl">v2026.11.28-2</span><br><span class="ownr">👑 ئەدمینێ سەرەکی: <b dir="ltr">Zewar</b></span></div>
 </form></div>
 <main>
 <header class="top"><div class="brand"><span class="clogo"><img src="logo.png" alt="ALKO Aluminum"></span><div><h1>غیابا کرێکاران</h1><span class="ownb" title="ئەدمینێ سەرەکی">👑 ئەدمین: <b dir="ltr">Zewar</b></span><p class="sub"><b class="alkot">ALKO</b> Company · <span id="secn">غیاب، زێدە و ڕێکخستنا هەفتیێ</span></p></div></div>
@@ -1324,7 +1324,7 @@ html:not([data-style="taste"]) :where(body,h1,h2,h3,button,input,select,textarea
  <div class="bar" style="margin:0"><button type="submit" id="dws" class="danger" style="background:#dc2626;color:#fff">ژێبرن</button><button type="button" class="off" id="dwx2">بەتالکرن</button></div>
 </form></div>
 <div id="pr"></div>
-<div class="appv" dir="ltr">ALKO · <span class="appvl">v2026.11.28-1</span></div>
+<div class="appv" dir="ltr">ALKO · <span class="appvl">v2026.11.28-2</span></div>
 </main>
 <script>
 const $=id=>document.getElementById(id);
@@ -1351,6 +1351,15 @@ const IDB=(()=>{let dbp=null;const op=()=>dbp||(dbp=new Promise((res,rej)=>{try{
  return{get:k=>op().then(db=>new Promise(res=>{const q=db.transaction("kv").objectStore("kv").get(k);q.onsuccess=()=>res(q.result);q.onerror=()=>res(null)})).catch(()=>null),
   set:(k,v)=>op().then(db=>new Promise(res=>{const t=db.transaction("kv","readwrite");t.objectStore("kv").put(v,k);t.oncomplete=t.onerror=()=>res()})).catch(()=>{}),
   del:k=>op().then(db=>new Promise(res=>{const t=db.transaction("kv","readwrite");t.objectStore("kv").delete(k);t.oncomplete=t.onerror=()=>res()})).catch(()=>{})}})();
+// data window: open with this month + the previous one; anything up to 12 months back loads when you go there;
+// data older than 12 months is removed every day by the server job (.github/notify/notify.mjs)
+const mStart=(d,back)=>{const y=+d.slice(0,4),m=+d.slice(5,7)-1-back,Y=y+Math.floor(m/12),M=((m%12)+12)%12;return Y+"-"+p2(M+1)+"-01"};
+const LOADF0=()=>mStart(wtoday(),1),KEEPF=()=>mStart(wtoday(),11);
+function needFrom(d){
+ if(!d||!DB||!DB.loadFrom||!READY)return;if(d<KEEPF()){msg("📦 داتایێن ژ 12 مەهان کەڤنتر نامینن (ژ "+KEEPF().split("-").reverse().join("/")+" هەتا نوکە هەنە)");return}
+ if(d>=DB.loadedFrom())return;if(!DB.loading())msg("⏳ داتایێن مەهێن بەری دهێنە ئینان…");
+ DB.loadFrom(mStart(d,0)).then(ok=>{if(ok)msg("✅ داتایێن ژ "+DB.loadedFrom().split("-").reverse().join("/")+" هاتنە ئینان")}).catch(e=>{console.error(e);msg("ئینانا داتایێن کەڤن سەرنەکەفت — ئینتەرنێتێ پشکنە")});
+}
 function sbDB(sb){
  const cache=new Map(),subs=[];
  const colOf=p=>p.slice(0,p.lastIndexOf("/")),idOf=p=>p.slice(p.lastIndexOf("/")+1);
@@ -1363,19 +1372,26 @@ function sbDB(sb){
  // while our own writes to a path are in flight, ignore echoes for it (they can be older than what we show);
  // when the last write finishes, re-read that row once so changes by others are not lost.
  const track=async(p,fn)=>{pend[p]=(pend[p]||0)+1;try{return await fn()}finally{if(!--pend[p]){delete pend[p];if(stale[p]){delete stale[p];try{const {data}=await sb.from("docs").select("path,data").eq("path",p).maybeSingle();if(data&&!pend[p]){cache.set(p,data.data);notify(p)}}catch(e){}}}}};
+ let from=LOADF0(),loading=null;
+ const loadFrom=d=>{d=d<KEEPF()?KEEPF():d;if(d>=from)return Promise.resolve(false);if(loading)return loading;const to=from;
+  return loading=(async()=>{try{const R=await Promise.all([sb.from("docs").select("path,data").gte("path","days/"+d).lt("path","days/"+to),sb.from("docs").select("path,data").gte("path","weeks/"+addD(d,-7)).lt("path","weeks/"+addD(to,-7))]);
+   R.forEach(r=>{if(r.error)throw r.error;r.data.forEach(x=>{if(!pend[x.path])cache.set(x.path,x.data)})});from=d;notifyAll();return true}finally{loading=null}})()};
  const init=()=>ready||(ready=(async()=>{
   sb.channel("docs-live").on("postgres_changes",{event:"*",schema:"public",table:"docs"},pl=>{
    if(pl.eventType==="DELETE"){const p=pl.old&&pl.old.path;if(p&&cache.has(p)){cache.delete(p);notify(p)}return}
    const r=pl.new;if(!r||!r.path||/^(log|bak|push)\//.test(r.path))return;if(pend[r.path]){stale[r.path]=1;return}cache.set(r.path,r.data);notify(r.path);
   }).subscribe();
+  // at start only the current + previous month are downloaded; older months come on demand (loadFrom)
   const fresh=(async()=>{
-   const {data,error}=await sb.from("docs").select("path,data").not("path","like","log/%").not("path","like","bak/%").not("path","like","push/%");
-   if(error)throw error;
-   const seen=new Set();data.forEach(r=>{seen.add(r.path);if(!pend[r.path])cache.set(r.path,r.data)});
-   [...cache.keys()].forEach(p=>{if(!seen.has(p)&&!pend[p])cache.delete(p)});
+   const qs=[sb.from("docs").select("path,data").not("path","like","log/%").not("path","like","bak/%").not("path","like","push/%").not("path","like","days/%").not("path","like","weeks/%"),
+    sb.from("docs").select("path,data").gte("path","days/"+from).lt("path","days/~"),
+    sb.from("docs").select("path,data").gte("path","weeks/"+addD(from,-7)).lt("path","weeks/~")];
+   const R=await Promise.all(qs);R.forEach(r=>{if(r.error)throw r.error});
+   const seen=new Set();R.forEach(r=>r.data.forEach(x=>{seen.add(x.path);if(!pend[x.path])cache.set(x.path,x.data)}));
+   [...cache.keys()].forEach(p=>{if(seen.has(p)||pend[p])return;const m=p.match(/^(days|weeks)\/(\d{4}-\d{2}-\d{2})$/);if(!m||m[2]>=(m[1]==="days"?from:addD(from,-7))||m[2]<KEEPF())cache.delete(p)});
   })();
   const old=await Promise.race([IDB.get("docs"),new Promise(r=>setTimeout(()=>r(null),1500))]);
-  if(Array.isArray(old)&&old.length){old.forEach(([p,d])=>{if(!cache.has(p))cache.set(p,d)});CACHED=true;fresh.then(()=>{CACHED=false;notifyAll();try{netInfo()}catch(e){}},e=>console.error(e));return}
+  if(Array.isArray(old)&&old.length){old.forEach(([p,d])=>{const m=p.match(/^(days|weeks)\/(\d{4}-\d{2}-\d{2})$/);if(m&&m[2]<KEEPF())return;if(!cache.has(p))cache.set(p,d)});CACHED=true;fresh.then(()=>{CACHED=false;notifyAll();try{netInfo()}catch(e){}},e=>console.error(e));return}
   await fresh;persist();
  })());
  const chk=({error})=>{if(error)throw error};
@@ -1391,7 +1407,7 @@ function sbDB(sb){
  const put=async(p,data)=>chk(await sb.from("docs").upsert({path:p,data,updated_at:new Date().toISOString()}));
  const list=async(prefix,cols,n)=>{const {data,error}=await sb.from("docs").select(cols||"path,data").like("path",prefix+"%").order("path",{ascending:false}).limit(n||1000);if(error)throw error;return data||[]};
  const getRaw=async p=>{const {data,error}=await sb.from("docs").select("path,data").eq("path",p).maybeSingle();if(error)throw error;return data&&data.data};
- return{put,list,getRaw,doc,collection:c=>({onSnapshot(cb,fail){subs.push({t:"c",k:c,cb});init().then(()=>cb(colSnap(c)),fail)}})};
+ return{put,list,getRaw,loadFrom,loadedFrom:()=>from,loading:()=>!!loading,doc,collection:c=>({onSnapshot(cb,fail){subs.push({t:"c",k:c,cb});init().then(()=>cb(colSnap(c)),fail)}})};
 }
 async function sbInit(){
  if(!window.supabase)throw{code:"no-sdk"};
@@ -1778,6 +1794,7 @@ async function makeBak(force){
  if(!DB||!DB.put||!READY||!ME)return false;
  const slot="bak/"+(Math.floor(Date.now()/BAKW)%8);
  if(!force){const L=await DB.list("bak/","path,at:data->>at",20);const last=Math.max(0,...L.map(r=>Date.parse(r.at||0)||0));if(Date.now()-last<BAKW)return false}
+ try{if(DB.loadFrom)await DB.loadFrom(KEEPF())}catch(e){console.error(e)}
  const snap=pick(clone(S));await DB.put(slot,{at:new Date().toISOString(),by:ME.u,w:snap.workers.length,S:snap});return true;
 }
 async function renderBak(){
@@ -2267,6 +2284,7 @@ function updRow(id){
 }
 function renderD(){const SY=scrollY;try{renderD0()}finally{if(Math.abs(scrollY-SY)>1)scrollTo(0,SY)}}
 function renderD0(){
+ try{needFrom($("dt").value)}catch(e){}
  if(FRU()){const F=fwin();if(F&&$("dt").value!==F)$("dt").value=F}["dp","dn","dt"].forEach(i=>$(i).disabled=FRU());
  const d=$("dt").value;const it=renderDFil(d);renderDF();renderWarn();renderSA();$("dkp").innerHTML=kpiHTML(d);
  const L=dList(d);
@@ -2327,7 +2345,7 @@ function MR(){const v=$("mo").value||wtoday().slice(0,7),[y,m]=v.split("-").map(
  const dm=d=>d.split("-").reverse().join("/");
  return{y,m,a,b,days,n:days.length,cus,key:cus?a+"_"+b:v,lab:cus?dm(a)+" — "+dm(b):MKN[m-1]+" "+y,lar:cus?"من "+dm(a)+" إلى "+dm(b):null};
 }
-function renderM(){try{renderMW()}catch(e){console.error(e)}
+function renderM(){try{needFrom(MR().a)}catch(e){}try{renderMW()}catch(e){console.error(e)}
  const R=MR(),n=R.n,DD=R.days;$("mrgi")&&($("mrgi").textContent=R.cus?R.lab+" · "+n+" ڕۆژ":"");
  let h='<tr><th>کۆد</th><th>ناڤ</th>';
  DD.forEach((ds,i)=>{const g=new Date(ds+"T00:00:00").getDay(),dd=+ds.slice(8);h+=`<th class="md${g===5?" mfri":""}${ds===wtoday()?" tdh":""}" title="${DN[g]} ${ds}">${dd}${R.cus&&(i===0||dd===1)?`<small style="display:block;font-size:9px;opacity:.7">${+ds.slice(5,7)}/</small>`:""}</th>`});
@@ -2407,7 +2425,7 @@ function renderAM(){
 $("am").addEventListener("click",e=>{if(e.target.closest("#amt")){onlyMiss=!onlyMiss;renderA();if(onlyMiss){const t=$("atb");if(t)t.scrollIntoView({behavior:"smooth",block:"start"})}return}const b=e.target.closest(".awn");if(b){$("q").value=b.dataset.q;all()}});
 const wkLocked=w0=>!!w0&&wtoday()>=aDays(w0)[0];let UNLA="";
 function renderA(){
- const w0=wsK();if(!w0)return;
+ const w0=wsK();if(!w0)return;try{needFrom(addD(w0,-7))}catch(e){}
  const DS=aDays8(w0),LKA=wkLocked(w0),UNL=LKA&&ADMQ()&&UNLA===w0;
  $("alk").innerHTML=LKA?`<div class="lkbar">🔒 <b>ئەڤ هەفتیە دەست پێ کریە</b> (ژ ئەینی ٨ێ سپێدێ). ڕێکخستن تنێ دهێتە دیتن، و ب گوهۆڕینا ڤێرێ ڕۆژانە ناهێتە گوهۆڕین. <b>مۆلەتان ل «📝 ڕۆژانە» بگوهۆڕە.</b>${ME&&ME.admin?(UNL?' <button type="button" class="sec" id="alku">🔒 دووبارە گرتن</button> <small>(ئەدمین: نوکە دشێی جه، دەوام و ژمارا ڕێزێ بگوهۆڕی؛ مۆلەت هەر گرتینە)</small>':' <button type="button" class="sec" id="alku">🔓 گوهۆڕینا جه و دەوامێ (ئەدمین)</button>'):""}</div>`:"";
  $("wc").disabled=LKA;
@@ -2588,7 +2606,7 @@ $("xb").addEventListener("keydown",e=>{
  const R2=[...$("xb").querySelectorAll("tr")],cell=R2[r]&&R2[r].children[c],inp=cell&&cell.querySelector("input.xc");if(inp){inp.focus();inp.select()}
 });
 function renderX(){
- const w0=$("xw").value;if(!w0)return;
+ const w0=$("xw").value;if(!w0)return;try{needFrom(w0)}catch(e){}
  const DS=wkIds(w0),mode=$("xm").value,both=mode==="both",am=mode!=="ot",s=$("xf"),cur=s.value;
  s.innerHTML='<option value="">هەمی جهان</option>'+PL().map(p=>`<option value="${esc(p)}">${esc(p)}</option>`).join("")+'<option value="*none">بێ جه</option>';
  s.value=[...s.options].some(o=>o.value===cur)?cur:"";
@@ -3348,7 +3366,7 @@ function sumList(w0,ds){
  return WL;
 }
 function renderS(){
- const w0=$("sw").value;if(!w0)return;
+ const w0=$("sw").value;if(!w0)return;try{needFrom(w0)}catch(e){}
  const ds=[...Array(7)].map((_,i)=>{const d=new Date(w0+"T00:00:00");d.setDate(d.getDate()+i);return d});
  $("sr").textContent="هەفتی ژ "+iso(ds[0])+" هەتا "+iso(ds[6]);
  let h='<tr><th>کۆد</th><th>ناڤ</th><th>جهێ کاری</th>'+ds.map(d=>`<th>${DN[d.getDay()]}<br>${iso(d).slice(5)}</th>`).join("")+'<th>کۆما زێدە</th><th>کۆما غیابێ</th><th>ڕۆژێن مۆلەتێ</th></tr>',TO=0,TA=0,BAD=0,NL=0;
@@ -3382,7 +3400,7 @@ document.querySelectorAll("#login .eye").forEach(b=>b.onclick=()=>{const i=$(b.d
 showLogin();all();load();
 if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
 // ===== new-version check: tell open pages when a newer version is published =====
-const APPV="2026.11.28-1";document.querySelectorAll(".appvl").forEach(x=>x.textContent="v"+APPV);
+const APPV="2026.11.28-2";document.querySelectorAll(".appvl").forEach(x=>x.textContent="v"+APPV);
 // new version check: the page URL can be served stale by GitHub's CDN for ~10 min after an update,
 // so updates load through a unique URL; at start-up / when the app comes back to the screen it updates by itself.
 try{if(/[?&]v=\d/.test(location.search))history.replaceState(null,"",location.pathname+location.hash)}catch(e){}
