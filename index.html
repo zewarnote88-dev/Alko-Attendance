@@ -1368,7 +1368,7 @@ html[data-style="flat"] body #dtb .lvw{grid-column:3;grid-row:2;align-self:start
 html[data-style="flat"] body #dtb td.c-ab{grid-column:1/3!important;grid-row:2!important;display:grid!important;grid-template-columns:1fr 1fr;gap:8px}
 html[data-style="flat"] body #dtb td.c-lv{grid-column:3!important;grid-row:2!important;display:block!important}
 html[data-style="flat"] body #dtb :is(.prb,.abt,.lvt){display:flex!important;align-items:center;justify-content:center!important;gap:6px;min-height:46px;height:100%;width:100%!important;box-sizing:border-box;margin:0!important;padding:6px!important;border-radius:12px!important;font-size:13.5px!important;font-weight:700;background:var(--bg)!important;background-image:none!important;color:var(--mu)!important;border:1px solid var(--bd)!important;box-shadow:none!important;cursor:pointer;grid-column:auto!important;grid-row:auto!important;position:relative}
-html[data-style="flat"] body #dtb :is(.abt,.lvt) input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+html[data-style="flat"] body #dtb :is(.abt,.lvt) input{position:absolute;inset:0;opacity:0;width:100%!important;height:100%!important;margin:0;cursor:pointer}
 html[data-style="flat"] body #dtb :is(.abt,.lvt) span{display:inline!important;white-space:nowrap}
 html[data-style="flat"] body #dtb .abt small{display:none}
 html[data-style="flat"] body #dtb .prb.on{background:#16a34a!important;color:#fff!important;border-color:#16a34a!important}
@@ -1396,6 +1396,26 @@ html[data-style="flat"] body #dtb tfoot th{background:transparent!important;bord
  html[data-style="flat"] body #dtb tbody{grid-template-columns:1fr}
  html[data-style="flat"] body .top .sub{display:none}
 }
+
+html[data-style="flat"] body #hm [data-gd]{cursor:pointer}
+html[data-style="flat"] body #hm .k.blu>[data-gd]{border-radius:12px;padding:4px 0}
+html[data-style="flat"] body #hm .k.blu>[data-gd]:hover,html[data-style="flat"] body #hm .k.blu>[data-gd]:active{background:var(--bg)}
+html[data-style="flat"] body .dkp .k.pur{display:flex;flex-direction:column;align-items:center;text-align:center}
+html[data-style="flat"] body .dkp .k.pur h4{align-self:stretch;text-align:start}
+html[data-style="flat"] body .dkp .rsub{color:rgba(255,255,255,.85);font-size:11.5px;margin-top:6px;line-height:1.4}
+html[data-style="flat"] body .dkp .donut::after{background:#1c2836!important}
+/* header on phones: two clean rows */
+@media (max-width:700px){
+ html[data-style="flat"] body .top{display:grid!important;grid-template-columns:1fr;gap:10px!important}
+ html[data-style="flat"] body .top .brand{min-width:0}
+ html[data-style="flat"] body .top .brand>div{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:3px}
+ html[data-style="flat"] body .top h1{font-size:17px!important;white-space:nowrap;overflow:visible!important;text-overflow:clip!important;max-width:none!important}
+ html[data-style="flat"] body .top .ownb{display:inline-flex!important;align-items:center;gap:4px;margin:0!important;padding:2px 10px!important;font-size:11.5px!important;font-weight:600!important;border-radius:999px!important;background:rgba(215,25,32,.16)!important;border:1px solid rgba(255,90,95,.35)!important;color:#ffd7d8!important;letter-spacing:0}
+ html[data-style="flat"] body .top .ownb b{color:#fff}
+ html[data-style="flat"] body .top .ub{display:flex!important;flex-wrap:nowrap;justify-content:flex-start;gap:6px!important;width:100%;overflow:visible}
+ html[data-style="flat"] body .top #who{flex:1 1 auto;min-width:0;overflow:hidden;white-space:nowrap}
+ html[data-style="flat"] body .top #who b{overflow:hidden;text-overflow:ellipsis}
+}
 </style>
 </head>
 <body class="locked">
@@ -1409,7 +1429,7 @@ html[data-style="flat"] body #dtb tfoot th{background:transparent!important;bord
  <label class="lrm"><input type="checkbox" id="lrm" checked> ل سەر ڤی ئامێری بمینە (هەتا دەرکەتنێ)</label>
  <button id="lb" type="submit"><span>چوونەژوور</span><b>←</b></button>
  <div id="le" class="bad"></div>
- <div class="lgf">غیابا کرێکاران · © ALKO Company · <span dir="ltr" class="appvl">v2026.11.29-1</span><br><span class="ownr">👑 ئەدمینێ سەرەکی: <b dir="ltr">Zewar</b></span></div>
+ <div class="lgf">غیابا کرێکاران · © ALKO Company · <span dir="ltr" class="appvl">v2026.11.29-2</span><br><span class="ownr">👑 ئەدمینێ سەرەکی: <b dir="ltr">Zewar</b></span></div>
 </form></div>
 <main>
 <header class="top"><div class="brand"><span class="clogo"><img src="logo.png" alt="ALKO Aluminum"></span><div><h1>غیابا کرێکاران</h1><span class="ownb" title="ئەدمینێ سەرەکی">👑 ئەدمین: <b dir="ltr">Zewar</b></span><p class="sub"><b class="alkot">ALKO</b> Company · <span id="secn">غیاب، زێدە و ڕێکخستنا هەفتیێ</span></p></div></div>
@@ -1585,7 +1605,7 @@ html[data-style="flat"] body #dtb tfoot th{background:transparent!important;bord
  <div class="bar" style="margin:0"><button type="submit" id="dws" class="danger" style="background:#dc2626;color:#fff">ژێبرن</button><button type="button" class="off" id="dwx2">بەتالکرن</button></div>
 </form></div>
 <div id="pr"></div>
-<div class="appv" dir="ltr">ALKO · <span class="appvl">v2026.11.29-1</span></div>
+<div class="appv" dir="ltr">ALKO · <span class="appvl">v2026.11.29-2</span></div>
 </main>
 <script>
 const $=id=>document.getElementById(id);
@@ -2362,15 +2382,17 @@ const ICO={"0": "<path d=\"M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0
 const HO=["1","6","5","4","2","3","7"],HT={"1":["📝","ڕۆژانە","غیاب و زێدەیێ ئەڤرۆ"],"6":["📋","غیابا هەفتیێ","هەمی ٧ ڕۆژان ب جارەکێ"],"5":["📊","کورتکرنا هەفتیێ","کۆما غیاب و زێدەیێ"],"4":["🧭","ڕێکخستنا هەفتیێ","جه، دەوام و مۆلەت"],"2":["📅","مانگانە","خشتەیێ مانگێ"],"3":["👷","کرێکار","زێدەکرن و گوهۆڕین"],"7":["🔐","بەکارهێنەر","دەستهەلات و پاشکەفت"]};
 const avH=id=>{let h=7;for(const c of String(id))h=(h*31+c.charCodeAt(0))>>>0;return Math.round((h*137.508)%360)};
 function kpiHTML(d){
- const act=dBase(d).filter(w=>!outside(w,d)),ab=act.filter(w=>absOf(w,d)>0).length,lv=act.filter(w=>S.lv[w.id+"_"+d]&&!(absOf(w,d)>0)).length,pr=act.filter(w=>S.pr[w.id+"_"+d]&&!(absOf(w,d)>0)&&!S.lv[w.id+"_"+d]).length,nd=act.filter(w=>!hasData(w,d)&&!dayOff(w,d)).length,rate=act.length?Math.round(pr/act.length*100):0;
+ const _sh=DSH;DSH="";let _b;try{_b=dBase(d)}finally{DSH=_sh}
+ const act=_b.filter(w=>!outside(w,d)),ab=act.filter(w=>absOf(w,d)>0).length,lv=act.filter(w=>S.lv[w.id+"_"+d]&&!(absOf(w,d)>0)).length,pr=act.filter(w=>S.pr[w.id+"_"+d]&&!(absOf(w,d)>0)&&!S.lv[w.id+"_"+d]).length,nd=act.filter(w=>!hasData(w,d)&&!dayOff(w,d)).length,ent=pr+ab,rate=ent?Math.round(pr/ent*100):0;
  const P={};act.forEach(w=>{const p=asgOf(w,d)[1]||"بێ جه";P[p]=(P[p]||0)+1});let E=Object.entries(P).sort((a,b)=>b[1]-a[1]);if(E.length>4)E=[...E.slice(0,3),["یێن دی",E.slice(3).reduce((s,x)=>s+x[1],0)]];
- const CL=["#7c5cff","#a5b4fc","#38bdf8","#e0e7ff"];let acc=0;const tot=act.length||1;
+ const CL=["#5b9bff","#2dd4bf","#fbbf24","#cbd5e1"];let acc=0;const tot=act.length||1;
  const cg=E.length?E.map(([n,c],i)=>{const a=acc;acc+=c/tot*100;return`${CL[i]} ${a}% ${acc}%`}).join(","):"#e0e7ff 0 100%";
- return`<div class="k dark"><h4>جهێ کاری</h4><div class="dn"><div class="donut" style="background:conic-gradient(${cg})"></div><div class="lgd">${E.map(([n,c],i)=>`<div><s style="background:${CL[i]}"></s><span>${esc(n)}</span><b>${c}</b></div>`).join("")||"<small>هێشتا چ جه نینن</small>"}</div></div></div>
+ return`<div class="k dark" data-gd=""><h4>جهێ کاری</h4><div class="dn"><div class="donut" style="background:conic-gradient(${cg})"></div><div class="lgd">${E.map(([n,c],i)=>`<div><s style="background:${CL[i]}"></s><span>${esc(n)}</span><b>${c}</b></div>`).join("")||"<small>هێشتا چ جه نینن</small>"}</div></div></div>
  <div class="k lite" data-go="3"><div class="ic">👥</div><div class="n">${act.length}</div><div class="l">هەمی کرێکار</div><span class="ar">‹</span></div>
- <div class="k blu"><div><div class="ic">✅</div><div class="n">${pr}</div><div class="l">ئامادە</div></div><div class="sep"></div><div><div class="ic">❌</div><div class="n">${ab}</div><div class="l">نەهاتی</div></div>${lv?`<div class="lvn">🌴 مۆلەت: ${lv}</div>`:""}${nd&&!NODU()?`<div class="lvn">⏳ بێ داتا: ${nd}</div>`:""}</div>
- <div class="k pur"><h4>ڕێژا ئامادەبوونێ</h4><div class="ring" style="background:conic-gradient(#fff 0 ${rate}%,rgba(255,255,255,.25) ${rate}% 100%)"><span>${rate}%</span></div></div>`;
+ <div class="k blu"><div data-gd="p"><div class="ic">✅</div><div class="n">${pr}</div><div class="l">ئامادە</div></div><div class="sep"></div><div data-gd="a"><div class="ic">❌</div><div class="n">${ab}</div><div class="l">نەهاتی</div></div>${lv?`<div class="lvn">🌴 مۆلەت: ${lv}</div>`:""}${nd&&!NODU()?`<div class="lvn" data-gd="m">⏳ بێ داتا: ${nd}</div>`:""}</div>
+ <div class="k pur" data-gd=""><h4>ڕێژا ئامادەبوونێ</h4><div class="ring" style="background:conic-gradient(#fff 0 ${rate}%,rgba(255,255,255,.25) ${rate}% 100%)"><span>${ent?rate+"%":"—"}</span></div><small class="rsub">${ent?`ژ ${ent} کەسێن داخلکری`:"هێشتا چ داتا نەهاتینە داخلکرن"}</small></div>`;
 }
+document.addEventListener("click",e=>{const g=e.target.closest("#hm [data-gd]");if(g&&can("1")){DST=g.dataset.gd;DSH="";DPL="";$("t1").click();return}});
 document.addEventListener("click",e=>{const k=e.target.closest(".k[data-go]");if(k&&can(k.dataset.go))$("t"+k.dataset.go).click()});
 function renderHome(){
  const el=$("hm");if(!el||!ME)return;
@@ -3672,7 +3694,7 @@ document.querySelectorAll("#login .eye").forEach(b=>b.onclick=()=>{const i=$(b.d
 showLogin();all();load();
 if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
 // ===== new-version check: tell open pages when a newer version is published =====
-const APPV="2026.11.29-1";document.querySelectorAll(".appvl").forEach(x=>x.textContent="v"+APPV);
+const APPV="2026.11.29-2";document.querySelectorAll(".appvl").forEach(x=>x.textContent="v"+APPV);
 // new version check: the page URL can be served stale by GitHub's CDN for ~10 min after an update,
 // so updates load through a unique URL; at start-up / when the app comes back to the screen it updates by itself.
 try{if(/[?&]v=\d/.test(location.search))history.replaceState(null,"",location.pathname+location.hash)}catch(e){}
