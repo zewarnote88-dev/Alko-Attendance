@@ -1316,7 +1316,10 @@ html[data-style="flat"][data-theme="light"],html[data-style="flat"]:not([data-th
 html[data-style="flat"] body .hhi{font-size:22px!important;font-weight:800!important;margin:6px 2px 12px!important;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px}
 html[data-style="flat"] body .hhi small{flex-basis:100%;font-size:13px;font-weight:500}
 /* home hero cards */
-html[data-style="flat"] body .kpis.hk{display:none!important}
+html[data-style="flat"] body .kpis.hk{display:grid!important;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 14px}
+html[data-style="flat"] body .kpis.hk .kpi{display:flex;flex-direction:column;gap:2px;padding:12px 14px!important;min-height:0!important;cursor:pointer}
+html[data-style="flat"] body .kpis.hk .kpi span{font-size:12.5px}
+html[data-style="flat"] body .kpis.hk .kpi b{font-size:26px!important;line-height:1.2}
 html[data-style="flat"] body .dkp:not(#hm .dkp){display:none!important}
 html[data-style="flat"] body .dkp{display:grid!important;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:12px;margin:0 0 14px}
 html[data-style="flat"] body .dkp .k{border-radius:20px;padding:16px;min-height:120px;box-shadow:var(--sh1);border:1px solid var(--bd)}
@@ -1429,7 +1432,7 @@ html[data-style="flat"] body .dkp .donut::after{background:#1c2836!important}
  <label class="lrm"><input type="checkbox" id="lrm" checked> ل سەر ڤی ئامێری بمینە (هەتا دەرکەتنێ)</label>
  <button id="lb" type="submit"><span>چوونەژوور</span><b>←</b></button>
  <div id="le" class="bad"></div>
- <div class="lgf">غیابا کرێکاران · © ALKO Company · <span dir="ltr" class="appvl">v2026.11.29-2</span><br><span class="ownr">👑 ئەدمینێ سەرەکی: <b dir="ltr">Zewar</b></span></div>
+ <div class="lgf">غیابا کرێکاران · © ALKO Company · <span dir="ltr" class="appvl">v2026.11.29-3</span><br><span class="ownr">👑 ئەدمینێ سەرەکی: <b dir="ltr">Zewar</b></span></div>
 </form></div>
 <main>
 <header class="top"><div class="brand"><span class="clogo"><img src="logo.png" alt="ALKO Aluminum"></span><div><h1>غیابا کرێکاران</h1><span class="ownb" title="ئەدمینێ سەرەکی">👑 ئەدمین: <b dir="ltr">Zewar</b></span><p class="sub"><b class="alkot">ALKO</b> Company · <span id="secn">غیاب، زێدە و ڕێکخستنا هەفتیێ</span></p></div></div>
@@ -1605,7 +1608,7 @@ html[data-style="flat"] body .dkp .donut::after{background:#1c2836!important}
  <div class="bar" style="margin:0"><button type="submit" id="dws" class="danger" style="background:#dc2626;color:#fff">ژێبرن</button><button type="button" class="off" id="dwx2">بەتالکرن</button></div>
 </form></div>
 <div id="pr"></div>
-<div class="appv" dir="ltr">ALKO · <span class="appvl">v2026.11.29-2</span></div>
+<div class="appv" dir="ltr">ALKO · <span class="appvl">v2026.11.29-3</span></div>
 </main>
 <script>
 const $=id=>document.getElementById(id);
@@ -2400,8 +2403,7 @@ function renderHome(){
  el.innerHTML=`<div class="hhi">سڵاڤ <b dir="ltr">${esc(ME.u)}</b> 👋 <small>${DN[new Date(d+"T00:00:00").getDay()]} ${d}</small></div>
  <div id="hsa">${saHTML()}</div>
  <div id="hent">${entHTML()}</div>
- <div class="dkp">${kpiHTML(d)}</div>
- <div class="kpis hk"><div class="kpi"><span>کرێکار</span><b>${act.length}</b></div><div class="kpi"><span>نەهاتی ئەڤرۆ</span><b class="${ab?"bad":"ok"}">${ab}</b></div><div class="kpi"><span>مۆلەت ئەڤرۆ</span><b>${lv}</b></div></div>
+ <div class="kpis hk"><div class="kpi" data-gd=""><span>کرێکار</span><b>${act.length}</b></div><div class="kpi" data-gd="a"><span>نەهاتی ئەڤرۆ</span><b class="${ab?"bad":"ok"}">${ab}</b></div><div class="kpi"><span>مۆلەت ئەڤرۆ</span><b>${lv}</b></div></div>
  <div class="tiles">${HO.filter(can).map(k=>`<button class="tile" data-k="${k}"><span class="ti tc${k}">${ico(k)}</span><b>${HT[k][1]}</b><small>${HT[k][2]}</small></button>`).join("")}</div>`;
 }
 document.addEventListener("click",e=>{const t=e.target.closest(".tile");if(t)$("t"+t.dataset.k).click()});
@@ -3694,7 +3696,7 @@ document.querySelectorAll("#login .eye").forEach(b=>b.onclick=()=>{const i=$(b.d
 showLogin();all();load();
 if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
 // ===== new-version check: tell open pages when a newer version is published =====
-const APPV="2026.11.29-2";document.querySelectorAll(".appvl").forEach(x=>x.textContent="v"+APPV);
+const APPV="2026.11.29-3";document.querySelectorAll(".appvl").forEach(x=>x.textContent="v"+APPV);
 // new version check: the page URL can be served stale by GitHub's CDN for ~10 min after an update,
 // so updates load through a unique URL; at start-up / when the app comes back to the screen it updates by itself.
 try{if(/[?&]v=\d/.test(location.search))history.replaceState(null,"",location.pathname+location.hash)}catch(e){}
