@@ -1419,6 +1419,10 @@ html[data-style="flat"] body .dkp .donut::after{background:#1c2836!important}
  html[data-style="flat"] body .top #who{flex:1 1 auto;min-width:0;overflow:hidden;white-space:nowrap}
  html[data-style="flat"] body .top #who b{overflow:hidden;text-overflow:ellipsis}
 }
+
+html[data-style="flat"] body .tabs>button,html[data-style="flat"] body .tabs>button.off,html[data-style="flat"] body .tabs>button.off:hover{border:0!important}
+@media (max-width:700px){html[data-style="flat"] body .tabs>button.off,html[data-style="flat"] body .tabs>button.off:hover{background:transparent!important}}
+html[data-style="flat"] body #msg:empty{display:none!important}
 </style>
 </head>
 <body class="locked">
@@ -1432,7 +1436,7 @@ html[data-style="flat"] body .dkp .donut::after{background:#1c2836!important}
  <label class="lrm"><input type="checkbox" id="lrm" checked> ل سەر ڤی ئامێری بمینە (هەتا دەرکەتنێ)</label>
  <button id="lb" type="submit"><span>چوونەژوور</span><b>←</b></button>
  <div id="le" class="bad"></div>
- <div class="lgf">غیابا کرێکاران · © ALKO Company · <span dir="ltr" class="appvl">v2026.11.29-3</span><br><span class="ownr">👑 ئەدمینێ سەرەکی: <b dir="ltr">Zewar</b></span></div>
+ <div class="lgf">غیابا کرێکاران · © ALKO Company · <span dir="ltr" class="appvl">v2026.11.29-4</span><br><span class="ownr">👑 ئەدمینێ سەرەکی: <b dir="ltr">Zewar</b></span></div>
 </form></div>
 <main>
 <header class="top"><div class="brand"><span class="clogo"><img src="logo.png" alt="ALKO Aluminum"></span><div><h1>غیابا کرێکاران</h1><span class="ownb" title="ئەدمینێ سەرەکی">👑 ئەدمین: <b dir="ltr">Zewar</b></span><p class="sub"><b class="alkot">ALKO</b> Company · <span id="secn">غیاب، زێدە و ڕێکخستنا هەفتیێ</span></p></div></div>
@@ -1608,7 +1612,7 @@ html[data-style="flat"] body .dkp .donut::after{background:#1c2836!important}
  <div class="bar" style="margin:0"><button type="submit" id="dws" class="danger" style="background:#dc2626;color:#fff">ژێبرن</button><button type="button" class="off" id="dwx2">بەتالکرن</button></div>
 </form></div>
 <div id="pr"></div>
-<div class="appv" dir="ltr">ALKO · <span class="appvl">v2026.11.29-3</span></div>
+<div class="appv" dir="ltr">ALKO · <span class="appvl">v2026.11.29-4</span></div>
 </main>
 <script>
 const $=id=>document.getElementById(id);
@@ -1846,7 +1850,7 @@ function applyColor(c){
  TVARS.forEach(n=>st.removeProperty(n));document.querySelectorAll("#cpop .cmdm").forEach(x=>x.classList.remove("hide"));{const sw=$("csw");if(sw)sw.className="csw"}
  c=PAL[c]?c:getColor();const P=PAL[c]||PAL.alko,dk=document.documentElement.dataset.theme==="dark",a=dk?P[2]:P[1];
  st.setProperty("--ac",a[0]);st.setProperty("--ac2",a[1]);st.setProperty("--g1",P[3][0]);st.setProperty("--g2",P[3][1]);st.setProperty("--g3",P[3][2]);
- const m=document.querySelector('meta[name="theme-color"]')||document.head.appendChild(Object.assign(document.createElement("meta"),{name:"theme-color"}));m.content=P[3][1];
+ const m=document.querySelector('meta[name="theme-color"]')||document.head.appendChild(Object.assign(document.createElement("meta"),{name:"theme-color"}));m.content=sy==="flat"?(dk?"#0a0e13":"#1c2836"):P[3][1];
  const sw=$("csw");if(sw)sw.innerHTML=Object.entries(PAL).map(([k,v])=>`<button type="button" class="cs${k===c?" on":""}" data-c="${k}" style="background:linear-gradient(135deg,${v[3][1]},${v[3][2]})" title="${v[0]}"><span>${v[0]}</span></button>`).join("");
  document.querySelectorAll("#cpop [data-m]").forEach(b=>b.classList.toggle("on",sy!=="alko"&&sy!=="dash"&&b.dataset.m===(dk?"dark":"light")));
  document.querySelectorAll("#cpop [data-s]").forEach(b=>b.classList.toggle("on",b.dataset.s===sy));
@@ -3696,7 +3700,7 @@ document.querySelectorAll("#login .eye").forEach(b=>b.onclick=()=>{const i=$(b.d
 showLogin();all();load();
 if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
 // ===== new-version check: tell open pages when a newer version is published =====
-const APPV="2026.11.29-3";document.querySelectorAll(".appvl").forEach(x=>x.textContent="v"+APPV);
+const APPV="2026.11.29-4";document.querySelectorAll(".appvl").forEach(x=>x.textContent="v"+APPV);
 // new version check: the page URL can be served stale by GitHub's CDN for ~10 min after an update,
 // so updates load through a unique URL; at start-up / when the app comes back to the screen it updates by itself.
 try{if(/[?&]v=\d/.test(location.search))history.replaceState(null,"",location.pathname+location.hash)}catch(e){}
