@@ -1452,7 +1452,7 @@ html[data-theme="dark"] .dotp b{color:#34d399}
  <label class="lrm"><input type="checkbox" id="lrm" checked> ل سەر ڤی ئامێری بمینە (هەتا دەرکەتنێ)</label>
  <button id="lb" type="submit"><span>چوونەژوور</span><b>←</b></button>
  <div id="le" class="bad"></div>
- <div class="lgf">غیابا کرێکاران · © ALKO Company · <span dir="ltr" class="appvl">v2026.11.30-1</span><br><span class="ownr">👑 ئەدمینێ سەرەکی: <b dir="ltr">Zewar</b></span></div>
+ <div class="lgf">غیابا کرێکاران · © ALKO Company · <span dir="ltr" class="appvl">v2026.11.30-2</span><br><span class="ownr">👑 ئەدمینێ سەرەکی: <b dir="ltr">Zewar</b></span></div>
 </form></div>
 <main>
 <header class="top"><div class="brand"><span class="clogo"><img src="logo.png" alt="ALKO Aluminum"></span><div><h1>غیابا کرێکاران</h1><span class="ownb" title="ئەدمینێ سەرەکی">👑 ئەدمین: <b dir="ltr">Zewar</b></span><p class="sub"><b class="alkot">ALKO</b> Company · <span id="secn">غیاب، زێدە و ڕێکخستنا هەفتیێ</span></p></div></div>
@@ -1629,7 +1629,7 @@ html[data-theme="dark"] .dotp b{color:#34d399}
  <div class="bar" style="margin:0"><button type="submit" id="dws" class="danger" style="background:#dc2626;color:#fff">ژێبرن</button><button type="button" class="off" id="dwx2">بەتالکرن</button></div>
 </form></div>
 <div id="pr"></div>
-<div class="appv" dir="ltr">ALKO · <span class="appvl">v2026.11.30-1</span></div>
+<div class="appv" dir="ltr">ALKO · <span class="appvl">v2026.11.30-2</span></div>
 </main>
 <script>
 const $=id=>document.getElementById(id);
@@ -2207,7 +2207,7 @@ const CMP={};// per page: {rows, hdr, map, period}
 const cnum=v=>{if(v===""||v==null)return 0;if(typeof v==="number")return v;const t=String(v).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[−–]/g,"-").replace(/,/g,".").trim();const m=t.match(/^(-?)(\d+):(\d{1,2})$/);if(m)return(m[1]?-1:1)*(+m[2]+ +m[3]/60);const n=parseFloat(t);return isNaN(n)?0:n};
 const ccode=v=>nq(String(v??"").replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/\.0+$/,"").trim());
 function cmpPeriod(pg){
- if(pg==="m"){const m=$("mo").value,[y,mm]=m.split("-").map(Number),n=new Date(y,mm,0).getDate();return{key:m,days:[...Array(n)].map((_,i)=>m+"-"+p2(i+1)),label:MKN[mm-1]+" "+y,lab2:"شهر "+mm+"/"+y}}
+ if(pg==="m"){const R=MR();return{key:R.key,days:R.days,label:R.lab,lab2:R.cus?R.lar:"شهر "+R.m+"/"+R.y}}
  const w0=$("sw").value,D=wkIds(w0);return{key:w0,days:D,label:D[0]+" ← "+D[6],lab2:"من "+D[0]+" إلى "+D[6]};
 }
 async function cmpLoad(pg,file){
@@ -2686,6 +2686,7 @@ function renderM(){try{needFrom(MR().a)}catch(e){}try{renderMW()}catch(e){consol
   h+=r+`<td class="${t?"bad":""}"><b>${fh(t)||"0:00"}</b></td><td class="ok"><b>${fh(o)||"0:00"}</b></td><td><b>${n2}</b></td></tr>`;
  });
  $("mt").innerHTML=h;
+ try{if(CMP.m)cmpRender("m")}catch(e){}
 }
 // absence input: "0:40", "40د"/"40m" or a bare number bigger than a work day (e.g. 40) are minutes
 const phA=(s0,w)=>{const t=String(s0||"").replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632).replace(/[۰-۹]/g,c=>c.charCodeAt(0)-1776).trim();const m=t.match(/^(\d+)\s*(د|دق|دقیقە|دقيقة|خ|خولەک|m|min)\.?$/i);if(m)return +m[1]/60;const v=ph(t);if(!/[:.,،٫]/.test(t)&&v>(w?dayH(w):12)&&v<=600)return v/60;return v};
@@ -3693,7 +3694,7 @@ function sumList(w0,ds){
   WL.sort(so==="name"?nm:so==="code"?(x,y)=>(!x.code)-(!y.code)||COLL.compare(x.code||"",y.code||""):so==="pl"?(x,y)=>(!plc(x.id,d0))-(!plc(y.id,d0))||COLL.compare(plc(x.id,d0),plc(y.id,d0))||nm(x,y):so==="nl"?(x,y)=>(M.get(x.id).l>0)-(M.get(y.id).l>0)||M.get(y.id).o-M.get(x.id).o||nm(x,y):(x,y)=>M.get(y.id)[so]-M.get(x.id)[so]||nm(x,y))}
  return WL;
 }
-function renderS(){
+function renderS(){try{if(CMP.s)cmpRender("s")}catch(e){}
  const w0=$("sw").value;if(!w0)return;try{needFrom(w0)}catch(e){}
  const ds=[...Array(7)].map((_,i)=>{const d=new Date(w0+"T00:00:00");d.setDate(d.getDate()+i);return d});
  $("sr").textContent="هەفتی ژ "+iso(ds[0])+" هەتا "+iso(ds[6]);
@@ -3728,7 +3729,7 @@ document.querySelectorAll("#login .eye").forEach(b=>b.onclick=()=>{const i=$(b.d
 showLogin();all();load();
 if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
 // ===== new-version check: tell open pages when a newer version is published =====
-const APPV="2026.11.30-1";document.querySelectorAll(".appvl").forEach(x=>x.textContent="v"+APPV);
+const APPV="2026.11.30-2";document.querySelectorAll(".appvl").forEach(x=>x.textContent="v"+APPV);
 // new version check: the page URL can be served stale by GitHub's CDN for ~10 min after an update,
 // so updates load through a unique URL; at start-up / when the app comes back to the screen it updates by itself.
 try{if(/[?&]v=\d/.test(location.search))history.replaceState(null,"",location.pathname+location.hash)}catch(e){}
