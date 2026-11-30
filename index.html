@@ -1445,6 +1445,10 @@ html[data-theme="dark"] .dotp b{color:#34d399}
 #dtb .wad{grid-column:1/-1;display:block;margin-top:6px;font-size:12px;line-height:1.6;padding:6px 10px;border-radius:10px;background:color-mix(in srgb,#2563eb 8%,var(--card));border:1px solid color-mix(in srgb,#2563eb 25%,transparent);color:var(--tx)}
 #dtb .wad s{color:var(--mu)}
 #dtb .wad small{color:var(--mu);margin-inline-start:4px}
+
+.spmb{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 12px;padding:10px 12px;border-radius:14px;background:var(--card);border:1px solid var(--bd)}
+.spmb>span{font-weight:600;font-size:13.5px}
+.spmb .seg{display:flex;flex-wrap:wrap;gap:6px}
 </style>
 </head>
 <body class="locked">
@@ -1458,7 +1462,7 @@ html[data-theme="dark"] .dotp b{color:#34d399}
  <label class="lrm"><input type="checkbox" id="lrm" checked> ل سەر ڤی ئامێری بمینە (هەتا دەرکەتنێ)</label>
  <button id="lb" type="submit"><span>چوونەژوور</span><b>←</b></button>
  <div id="le" class="bad"></div>
- <div class="lgf">غیابا کرێکاران · © ALKO Company · <span dir="ltr" class="appvl">v2026.11.30-4</span><br><span class="ownr">👑 ئەدمینێ سەرەکی: <b dir="ltr">Zewar</b></span></div>
+ <div class="lgf">غیابا کرێکاران · © ALKO Company · <span dir="ltr" class="appvl">v2026.11.30-5</span><br><span class="ownr">👑 ئەدمینێ سەرەکی: <b dir="ltr">Zewar</b></span></div>
 </form></div>
 <main>
 <header class="top"><div class="brand"><span class="clogo"><img src="logo.png" alt="ALKO Aluminum"></span><div><h1>غیابا کرێکاران</h1><span class="ownb" title="ئەدمینێ سەرەکی">👑 ئەدمین: <b dir="ltr">Zewar</b></span><p class="sub"><b class="alkot">ALKO</b> Company · <span id="secn">غیاب، زێدە و ڕێکخستنا هەفتیێ</span></p></div></div>
@@ -1553,6 +1557,7 @@ html[data-theme="dark"] .dotp b{color:#34d399}
   <button id="xlS">📥 ئێکسل</button><button id="spdf">📄 PDF</button>
   <label class="sec fbtn cmpbtn">🔍 بەراوردکرن ب فایلێ ئیدارێ<input type="file" id="scmpf" accept=".xlsx,.xls,.csv" hidden></label>
  </div>
+ <div id="spm"></div>
  <div id="scmp"></div>
  <div id="kp" class="kpis"></div><div id="sdf"></div>
  <div id="sr" style="margin-bottom:8px;color:var(--mu)"></div>
@@ -1635,7 +1640,7 @@ html[data-theme="dark"] .dotp b{color:#34d399}
  <div class="bar" style="margin:0"><button type="submit" id="dws" class="danger" style="background:#dc2626;color:#fff">ژێبرن</button><button type="button" class="off" id="dwx2">بەتالکرن</button></div>
 </form></div>
 <div id="pr"></div>
-<div class="appv" dir="ltr">ALKO · <span class="appvl">v2026.11.30-4</span></div>
+<div class="appv" dir="ltr">ALKO · <span class="appvl">v2026.11.30-5</span></div>
 </main>
 <script>
 const $=id=>document.getElementById(id);
@@ -2222,7 +2227,7 @@ const cnum=v=>{if(v===""||v==null)return 0;if(typeof v==="number")return v;const
 const ccode=v=>nq(String(v??"").replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/\.0+$/,"").trim());
 function cmpPeriod(pg){
  if(pg==="m"){const R=MR();return{key:R.key,days:R.days,label:R.lab,lab2:R.cus?R.lar:"شهر "+R.m+"/"+R.y}}
- const w0=$("sw").value,D=wkIds(w0);return{key:w0,days:D,label:D[0]+" ← "+D[6],lab2:"من "+D[0]+" إلى "+D[6]};
+ const w0=$("sw").value,D=sDays(w0),E=D[D.length-1];return{key:w0+(D.length<7?"_"+D[0]:""),days:D,label:D[0]+" ← "+E,lab2:"من "+D[0]+" إلى "+E};
 }
 async function cmpLoad(pg,file){
  const box=$(pg==="m"?"mcmp":"scmp");box.innerHTML='<div class="mut">⏳ فایل دهێتە خواندن...</div>';
@@ -3209,7 +3214,7 @@ function xRows(w0){
  return{DS,L,grp:so==="sh"&&isShiftSec()};
 }
 function weekXlsx(w0,src){
- const SUM=src==="s"||src==="m",MON=src==="m";let DS,L;if(MON){let n;if(w0.includes("_")){const [a,b]=w0.split("_");DS=[];for(let d=a;d<=b&&DS.length<93;d=addD(d,1))DS.push(d);n=DS.length}else{const [y,m]=w0.split("-").map(Number);n=new Date(y,m,0).getDate();DS=[...Array(n)].map((_,i)=>w0+"-"+p2(i+1))}L=mSort(W().filter(w=>inRq(w,DS[0],DS[n-1])),DS[0],DS[n-1]).map(w=>({w,a:asgOf(w,DS[n-1])||["",""]}))}else if(SUM){DS=wkIds(w0);const ds=DS.map(d=>new Date(d+"T00:00:00"));L=sumList(w0,ds).map(w=>({w,a:S.asg[aKey(DS[0])+"_"+w.id]||S.asg[w0+"_"+w.id]||["",""]}))}else({DS,L}=xRows(w0));
+ const SUM=src==="s"||src==="m",MON=src==="m";let DS,L;if(MON){let n;if(w0.includes("_")){const [a,b]=w0.split("_");DS=[];for(let d=a;d<=b&&DS.length<93;d=addD(d,1))DS.push(d);n=DS.length}else{const [y,m]=w0.split("-").map(Number);n=new Date(y,m,0).getDate();DS=[...Array(n)].map((_,i)=>w0+"-"+p2(i+1))}L=mSort(W().filter(w=>inRq(w,DS[0],DS[n-1])),DS[0],DS[n-1]).map(w=>({w,a:asgOf(w,DS[n-1])||["",""]}))}else if(SUM){DS=sDays(w0);const ds=DS.map(d=>new Date(d+"T00:00:00"));L=sumList(w0,ds).map(w=>({w,a:S.asg[aKey(DS[0])+"_"+w.id]||S.asg[w0+"_"+w.id]||["",""]}))}else({DS,L}=xRows(w0));
  const grp=false,mode=SUM?"both":$("xm").value,showA=mode!=="ot",showO=mode!=="abs";
  const X=s=>String(s).replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g,"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
  const SS=[],SI={},si=s=>{s=String(s);if(!(s in SI)){SI[s]=SS.length;SS.push(s)}return SI[s]};
@@ -3500,7 +3505,7 @@ function drawMonthPage(y,m,D,rows,pi,np,T,RH,HH,top,start){
  return c;
 }
 function weekPdfPages(w0){
- const ds=[...Array(7)].map((_,i)=>{const d=new Date(w0+"T00:00:00");d.setDate(d.getDate()+i);return d}),days=ds.map(iso);
+ const days=sDays(w0),ds=days.map(x=>new Date(x+"T00:00:00"));
  const rows=sumList(w0,ds).map(w=>{let t=0,o=0,l=0;const c=days.map(d=>{const out=outside(w,d),a=absOf(w,d),x=out?0:otOf(w,d),lv=!out&&S.lv[w.id+"_"+d];t+=a;o+=x;if(lv)l++;return{out,q:out&&!!(w.end&&d>w.end),a,x,lv}});const DAR0=["الأحد","الإثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"],nt=days.filter(d=>!outside(w,d)&&S.abs[w.id+"_"+d]>0).map(d=>DAR0[new Date(d+"T00:00:00").getDay()]+": "+(S.nt[w.id+"_"+d]||"لم يذكر"));const qt=!!(w.end&&w.end<days[6]);if(qt)nt.unshift("ترك العمل من "+DAR0[new Date(addD(w.end,1)+"T00:00:00").getDay()]+" "+addD(w.end,1).slice(5).split("-").reverse().join("/")+(w.endBy?" ("+w.endBy+")":""));return{w,c,t,o,l,pl:plc(w.id,days[0]),nt,qt}});
  const T={a:rows.reduce((s,r)=>s+r.t,0),o:rows.reduce((s,r)=>s+r.o,0),l:rows.reduce((s,r)=>s+r.l,0),nl:rows.filter(r=>!r.l&&!r.qt).length};
  const RH=38,HH=58,top=PM+96,bottom=PH-PM-58,per=Math.max(1,Math.floor((bottom-top-HH)/RH)),P=[];
@@ -3515,11 +3520,11 @@ function weekPdfPages(w0){
   const g=x.createLinearGradient(PM,0,PW-PM,0);g.addColorStop(0,"#3b82f6");g.addColorStop(.5,"#6366f1");g.addColorStop(1,"#7c3aed");
   rr(x,PM,PM,PW-2*PM,72,16);x.fillStyle=g;x.fill();
   T_("ملخص الدوام الأسبوعي · "+CS().name,PW-PM-28,PM+37,800,34,"#fff","right",PW-2*PM-760);
-  T_("من "+days[0]+"  إلى  "+days[6],PW/2,PM+37,600,22,"rgba(255,255,255,.92)","center");
+  T_("من "+days[0]+"  إلى  "+days[days.length-1],PW/2,PM+37,600,22,"rgba(255,255,255,.92)","center");
   if(!pdfLogo(x,PM+22,PM+6,44)){x.save();x.direction="ltr";x.textAlign="left";x.fillStyle="#fff";x.font="900 30px system-ui,Arial,sans-serif";x.fillText("ALKO",PM+28,PM+30);x.font="600 12px system-ui,Arial,sans-serif";x.fillText("C O M P A N Y",PM+28,PM+56);x.restore();}
   const fixed=[{k:"n",h:"ت",w:46},{k:"code",h:"الرمز",w:80},{k:"name",h:"الاسم",w:270},{k:"pl",h:"مكان العمل",w:150}],
    tail=[{k:"t",h:"مجموع\nالغياب",w:100},{k:"l",h:"أيام\nالإجازة",w:80},{k:"o",h:"مجموع\nالإضافي",w:130},{k:"net",h:"الإضافي\nناقص الغياب",w:124},{k:"nt",h:"الملاحظات",w:290}];
-  const used=fixed.concat(tail).reduce((s,c)=>s+c.w,0),dw=(PW-2*PM-used)/7;
+  const used=fixed.concat(tail).reduce((s,c)=>s+c.w,0),dw=(PW-2*PM-used)/days.length;
   const cols=fixed.concat(days.map((d,i)=>({k:"d",i,d,w:dw})),tail);let cx=PW-PM;cols.forEach(c0=>{c0.x=cx-c0.w;cx-=c0.w});
   const totalRow=pi===P.length-1,nR=R.length+(totalRow?1:0),ty=top,TH=HH+RH*nR,L=PM,Rr=PW-PM;
   x.fillStyle="#1f2937";x.fillRect(L,ty,Rr-L,HH);
@@ -3713,26 +3718,34 @@ $("aw").addEventListener("click",e=>{if(e.target.closest("#awpdf")){const w0=wee
 function renderDF(){renderAW();const d=$("dt").value;let a=0,o=0,n=0;const L=dList(d,1);L.forEach(w=>{const x=absOf(w,d);a+=x;if(x&&!outside(w,d))n++;o+=otOf(w,d)});const AL=L.filter(w=>!outside(w,d)),act=AL.length,np=AL.filter(w=>S.pr[w.id+"_"+d]&&!(absOf(w,d)>0)).length,nd=AL.filter(w=>!hasData(w,d)&&!dayOff(w,d)).length;$("df").innerHTML=L.length?`<tr><th colspan="4" class="f-t">کۆما ڕۆژێ — ئامادە: <span class="ok">${np}</span> ، نەهاتی: <span class="bad">${n}</span>${nd&&!NODU()?` ، <span style="color:#d97706">⏳ بێ داتا: ${nd}</span>`:""}</th><th class="bad f-n">${n}</th><th class="bad f-a" data-l="غیاب">${r2(a)}</th><th class="ok f-o" data-l="زێدە">${r2(o)}</th><th class="f-e"></th><th class="f-e"></th></tr>`:""}
 function setOt(id,v){const k=id+"_"+$("dt").value;if(!(v>0))delete S.ot[k];else S.ot[k]=Math.min(v,24);renderDF();save();renderM();renderS()}
 function sumList(w0,ds){
- const so=$("sso").value,d0=iso(ds[0]);let WL=W().filter(w=>inRq(w,d0,iso(ds[6])));
+ const so=$("sso").value,d0=iso(ds[0]);let WL=W().filter(w=>inRq(w,d0,iso(ds[ds.length-1])));
  if(so){const sm=w=>{let o=0,a=0,L=0;ds.forEach(d=>{const x=iso(d);o+=otOf(w,x);a+=absOf(w,x);if(S.lv[w.id+"_"+x])L++});return{o,a,l:L}},M=new Map(WL.map(w=>[w.id,sm(w)])),nm=(x,y)=>COLL.compare(x.name,y.name);
   WL.sort(so==="name"?nm:so==="code"?(x,y)=>(!x.code)-(!y.code)||COLL.compare(x.code||"",y.code||""):so==="pl"?(x,y)=>(!plc(x.id,d0))-(!plc(y.id,d0))||COLL.compare(plc(x.id,d0),plc(y.id,d0))||nm(x,y):so==="nl"?(x,y)=>(M.get(x.id).l>0)-(M.get(y.id).l>0)||M.get(y.id).o-M.get(x.id).o||nm(x,y):(x,y)=>M.get(y.id)[so]-M.get(x.id)[so]||nm(x,y))}
  return WL;
 }
+const SPM={v:""};
+function sDays(w0){const all=wkIds(w0);if(!SPM.v)return all;const f=all.filter(d=>d.slice(0,7)===SPM.v);return f.length&&f.length<7?f:all}
+const MKU=["کانوونا دووێ","شوبات","ئادار","نیسان","گولان","حزیران","تیرمەه","تەباخ","ئەیلوول","چریا ئێکێ","چریا دووێ","کانوونا ئێکێ"];
+function renderSPM(w0){const el=$("spm");if(!el)return;const all=wkIds(w0),ms=[...new Set(all.map(d=>d.slice(0,7)))];
+ if(ms.length<2){SPM.v="";el.innerHTML="";return}if(SPM.v&&!ms.includes(SPM.v))SPM.v="";
+ const rg=m=>{const f=all.filter(d=>d.slice(0,7)===m);return +f[0].slice(8)+(f.length>1?"–"+(+f[f.length-1].slice(8)):"")};
+ el.innerHTML=`<div class="spmb"><span>📅 ئەڤ هەفتیە د ناڤبەرا دوو مانگان دایە:</span><div class="seg">${[["","هەمی هەفتی"],...ms.map(m=>[m,"تنێ "+MKU[+m.slice(5)-1]+" ("+rg(m)+")"])].map(([v,t])=>`<button type="button" class="sg${SPM.v===v?" on":""}" data-spm="${v}">${t}</button>`).join("")}</div></div>`}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-spm]");if(!b)return;SPM.v=b.dataset.spm;renderS()});
 function renderS(){try{if(CMP.s)cmpRender("s")}catch(e){}
  const w0=$("sw").value;if(!w0)return;try{needFrom(w0)}catch(e){}
- const ds=[...Array(7)].map((_,i)=>{const d=new Date(w0+"T00:00:00");d.setDate(d.getDate()+i);return d});
- $("sr").textContent="هەفتی ژ "+iso(ds[0])+" هەتا "+iso(ds[6]);
+ const AD=wkIds(w0),ds=sDays(w0).map(x=>new Date(x+"T00:00:00")),DL=ds[ds.length-1];renderSPM(w0);
+ $("sr").textContent=(ds.length<7?"بەشەکێ هەفتیێ: ":"هەفتی ژ ")+iso(ds[0])+" هەتا "+iso(DL);
  let h='<tr><th>کۆد</th><th>ناڤ</th><th>جهێ کاری</th>'+ds.map(d=>`<th>${DN[d.getDay()]}<br>${iso(d).slice(5)}</th>`).join("")+'<th>کۆما زێدە</th><th>کۆما غیابێ</th><th>ڕۆژێن مۆلەتێ</th></tr>',TO=0,TA=0,BAD=0,NL=0;
  const WL=sumList(w0,ds);
  WL.forEach(w=>{
   let o=0,a=0,L=0;
   const c=ds.map(d=>{const k=w.id+"_"+iso(d),x=otOf(w,iso(d)),y=absOf(w,iso(d)),out=outside(w,iso(d)),l=S.lv[k];o+=x;a+=y;if(l)L++;const nn=S.nt[k];return`<td class="${out?oc(w,iso(d)):l?"lvc":""}${nn&&y&&!out?" hn":""}"${nn&&y&&!out?` title="${esc(nn).replace(/"/g,"&quot;")}"`:""}>${l?"مۆلەت ":""}${x?'<span class="ok">+'+fh(x)+'</span> ':""}${y?'<span class="bad">−'+fh(y)+'</span>':""}${!l&&!x&&!y?'<span class="tk" title="ئامادە">✓</span>':""}</td>`});
   TO+=o;TA+=a;
-  const bad=!L&&!a;if(bad)BAD++;const qt=!!(w.end&&w.end<iso(ds[6])),nL=!L&&!qt&&isShiftSec();if(nL)NL++;h+=`<tr${nL?' class="nolv"':""}><td>${esc(w.code||"")}</td><td class="nm" data-wp="${w.id}">${esc(w.name)}${rb(w)}${nL?'<span class="nlb">بێ مۆلەت</span>':""}${qt?`<span class="nlb" style="background:#111;color:#fff">🚪 کار هێلا <b dir="ltr">${esc(addD(w.end,1).slice(5).split("-").reverse().join("/"))}</b>${w.endBy?` · 👤 ${esc(w.endBy)}`:""}</span>`:""}</td><td>${esc(plc(w.id,iso(ds[0])))}</td>`+c.join("")+`<td class="ok"><b>${r2(o)}</b>${nL&&o?'<span class="x15">×1.5</span>':""}</td><td class="bad"><b>${r2(a)}</b></td><td><b>${L}</b></td></tr>`;
+  const FL=AD.some(x=>S.lv[w.id+"_"+x]);const bad=!L&&!a;if(bad)BAD++;const qt=!!(w.end&&w.end<iso(DL)),nL=!FL&&!qt&&isShiftSec();if(nL)NL++;h+=`<tr${nL?' class="nolv"':""}><td>${esc(w.code||"")}</td><td class="nm" data-wp="${w.id}">${esc(w.name)}${rb(w)}${nL?'<span class="nlb">بێ مۆلەت</span>':""}${qt?`<span class="nlb" style="background:#111;color:#fff">🚪 کار هێلا <b dir="ltr">${esc(addD(w.end,1).slice(5).split("-").reverse().join("/"))}</b>${w.endBy?` · 👤 ${esc(w.endBy)}`:""}</span>`:""}</td><td>${esc(plc(w.id,iso(ds[0])))}</td>`+c.join("")+`<td class="ok"><b>${r2(o)}</b>${nL&&o?'<span class="x15">×1.5</span>':""}</td><td class="bad"><b>${r2(a)}</b></td><td><b>${L}</b></td></tr>`;
  });
- h+=`<tr><th colspan="10">کۆما گشتی</th><th class="ok">${r2(TO)}</th><th class="bad">${r2(TA)}</th><th></th></tr>`;
- $("kp").innerHTML=`<div class="kpi"><span>کۆما غیابێ</span><b class="bad">${r2(TA)}</b></div><div class="kpi"><span>کۆما زێدە</span><b class="ok">${r2(TO)}</b></div>${isShiftSec()?`<div class="kpi nlk"><span>🟧 بێ مۆلەت (ئیزافە ×1.5)</span><b>${NL}</b></div>`:""}<div class="kpi"><span>بێ مۆلەت و غیاب</span><b class="${BAD?"bad":"ok"}">${BAD}</b></div><div class="kpi"><span>ژمارا کرێکاران</span><b>${WL.filter(w=>!(w.end&&w.end<iso(ds[6]))).length}</b>${WL.some(w=>w.end&&w.end<iso(ds[6]))?`<small style="display:block;color:#64748b;font-size:11px">+ ${WL.filter(w=>w.end&&w.end<iso(ds[6])).length} 🚪 کار هێلاین</small>`:""}</div>`;
- {const d0=iso(ds[0]),d6=iso(ds[6]),Q=WL.filter(w=>w.end&&w.end<d6).sort((x,y)=>COLL.compare(x.end,y.end)),N=WL.filter(w=>w.start&&w.start>d0&&!(w.end&&w.end<d6)),act=WL.length-Q.length-N.length;
+ h+=`<tr><th colspan="${3+ds.length}">کۆما گشتی</th><th class="ok">${r2(TO)}</th><th class="bad">${r2(TA)}</th><th></th></tr>`;
+ $("kp").innerHTML=`<div class="kpi"><span>کۆما غیابێ</span><b class="bad">${r2(TA)}</b></div><div class="kpi"><span>کۆما زێدە</span><b class="ok">${r2(TO)}</b></div>${isShiftSec()?`<div class="kpi nlk"><span>🟧 بێ مۆلەت (ئیزافە ×1.5)</span><b>${NL}</b></div>`:""}<div class="kpi"><span>بێ مۆلەت و غیاب</span><b class="${BAD?"bad":"ok"}">${BAD}</b></div><div class="kpi"><span>ژمارا کرێکاران</span><b>${WL.filter(w=>!(w.end&&w.end<iso(DL))).length}</b>${WL.some(w=>w.end&&w.end<iso(DL))?`<small style="display:block;color:#64748b;font-size:11px">+ ${WL.filter(w=>w.end&&w.end<iso(DL)).length} 🚪 کار هێلاین</small>`:""}</div>`;
+ {const d0=iso(ds[0]),d6=iso(DL),Q=WL.filter(w=>w.end&&w.end<d6).sort((x,y)=>COLL.compare(x.end,y.end)),N=WL.filter(w=>w.start&&w.start>d0&&!(w.end&&w.end<d6)),act=WL.length-Q.length-N.length;
   const li=(w,t)=>`<span class="awn" data-q="${esc(w.code||w.name)}">${esc(w.code?w.code+" · ":"")}${esc(w.name)} — <b dir="ltr">${t.split("-").reverse().join("/")}</b></span>`;
   $("sdf").innerHTML=Q.length||N.length?`<details class="warnbox" style="background:#f1f5f9;border-color:#94a3b8;color:#1e293b"><summary style="cursor:pointer"><b>👥 ${WL.length} کرێکار د ڤێ هەفتیێ دا</b> = ${act} هەمی هەفتی کار دکەن${Q.length?` + <b>${Q.length}</b> 🚪 کار هێلاین`:""}${N.length?` + <b>${N.length}</b> 🆕 نوی`:""} <small>(کلیک بکە بۆ دیتنێ)</small></summary>${Q.length?`<div style="margin-top:8px"><b>🚪 کار هێلاین (ڕۆژا دەرکەتنێ):</b><br>${Q.map(w=>li(w,addD(w.end,1).slice(5))+(w.endBy?`<small> 👤 ${esc(w.endBy)}</small>`:"")).join(" ")}</div>`:""}${N.length?`<div style="margin-top:8px"><b>🆕 دەست ب کاری کرین:</b><br>${N.map(w=>li(w,w.start.slice(5))).join(" ")}</div>`:""}<div style="margin-top:6px;font-size:12px">ئەگەر کرێکارەک ب خەلەتی وەک «کار هێلای» هاتبیتە دانان: پەرەیا «👷 کرێکار» ← ڕۆژا دەرکەتنێ ڤالا بکە.</div></details>`:"";}
  $("stt").innerHTML=h;
@@ -3753,7 +3766,7 @@ document.querySelectorAll("#login .eye").forEach(b=>b.onclick=()=>{const i=$(b.d
 showLogin();all();load();
 if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
 // ===== new-version check: tell open pages when a newer version is published =====
-const APPV="2026.11.30-4";document.querySelectorAll(".appvl").forEach(x=>x.textContent="v"+APPV);
+const APPV="2026.11.30-5";document.querySelectorAll(".appvl").forEach(x=>x.textContent="v"+APPV);
 // new version check: the page URL can be served stale by GitHub's CDN for ~10 min after an update,
 // so updates load through a unique URL; at start-up / when the app comes back to the screen it updates by itself.
 try{if(/[?&]v=\d/.test(location.search))history.replaceState(null,"",location.pathname+location.hash)}catch(e){}
