@@ -198,6 +198,7 @@ async function fireMode(dry) {
       const h = (X.abs && X.abs[w.id]) || 0;
       if (h > dayH(w) - 1) (M[dt.slice(0, 7)] = M[dt.slice(0, 7)] || []).push({ dt, by: (X.by && X.by[w.id]) || "" });
     }
+    if (dry) console.log("fire: worker#" + W.indexOf(w), "warned", a.d, "full-absence days per month", JSON.stringify(Object.fromEntries(Object.entries(M).map(([k, v]) => [k, v.length]))), "sent-before", Object.keys(note).filter(k => k.startsWith(w.id + "|")).length);
     const m = Object.keys(M).sort().find(k => M[k].length >= 2);
     if (!m) continue;
     const key = w.id + "|" + a.d + "|" + m;
