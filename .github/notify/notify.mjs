@@ -91,6 +91,14 @@ function scopeOf(u) {
 const test = String(process.env.TEST) === "true";
 if (MODE === "cleanup") { await cleanup(true); process.exit(0); }
 if (MODE === "firecheck") { await fireMode(true); process.exit(0); }
+if (MODE === "wcheck") {
+  const code = String(process.env.CODE || "").trim(), w = (cfg.workers || []).find(x => String(x.code || "") === code);
+  if (!w) { console.log("WCHECK no worker"); process.exit(0); }
+  const from = addD(day, -14), docs = await rows(sb.from("docs").select("path,data").gte("path", "days/" + from).lte("path", "days/" + addD(day, 1)));
+  for (const r of docs) { const X = r.data || {}, k = w.id; const v = ["abs", "lv", "pr", "ot", "lw"].map(m => X[m] && X[m][k] != null ? m + "=" + X[m][k] : "").filter(Boolean); if (v.length) console.log("WCHECK", r.path.slice(5), v.join(" ")); }
+  console.log("WCHECK warns", (w.warns || []).length, "start", w.start || "", "end", w.end || "");
+  process.exit(0);
+}
 if (MODE === "diag") {
   for (const pre of ["app/", "days/", "weeks/", "log/", "bak/", "push/"]) {
     const { data, error, count } = await sb.from("docs").select("path", { count: "exact" }).like("path", pre + "%").order("path", { ascending: false }).limit(5);

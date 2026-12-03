@@ -8,8 +8,12 @@ on:
       mode:
         description: "daily or shift"
         type: choice
-        options: [daily, shift, cleanup, diag, firecheck]
+        options: [daily, shift, cleanup, diag, firecheck, wcheck]
         default: daily
+      code:
+        description: "worker code (wcheck)"
+        type: string
+        default: ""
       test:
         description: "Send a test notification to every device"
         type: boolean
@@ -26,4 +30,5 @@ jobs:
         env:
           VAPID_PRIVATE: ${{ secrets.VAPID_PRIVATE }}
           TEST: ${{ inputs.test }}
+          CODE: ${{ inputs.code }}
           MODE: ${{ github.event_name == 'schedule' && (github.event.schedule == '17 6 * * *' && 'daily' || 'shift') || inputs.mode }}
