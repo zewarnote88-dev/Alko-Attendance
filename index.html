@@ -1479,7 +1479,7 @@ html[data-theme="dark"] .wlst{background:#2a2110!important;color:#fde68a!importa
  <label class="lrm"><input type="checkbox" id="lrm" checked> ل سەر ڤی ئامێری بمینە (هەتا دەرکەتنێ)</label>
  <button id="lb" type="submit"><span>چوونەژوور</span><b>←</b></button>
  <div id="le" class="bad"></div>
- <div class="lgf">غیابا کرێکاران · © ALKO Company · <span dir="ltr" class="appvl">v2026.12.03-6</span><br><span class="ownr">👑 ئەدمینێ سەرەکی: <b dir="ltr">Zewar</b></span></div>
+ <div class="lgf">غیابا کرێکاران · © ALKO Company · <span dir="ltr" class="appvl">v2026.12.03-7</span><br><span class="ownr">👑 ئەدمینێ سەرەکی: <b dir="ltr">Zewar</b></span></div>
 </form></div>
 <main>
 <header class="top"><div class="brand"><span class="clogo"><img src="logo.png" alt="ALKO Aluminum"></span><div><h1>غیابا کرێکاران</h1><span class="ownb" title="ئەدمینێ سەرەکی">👑 ئەدمین: <b dir="ltr">Zewar</b></span><p class="sub"><b class="alkot">ALKO</b> Company · <span id="secn">غیاب، زێدە و ڕێکخستنا هەفتیێ</span></p></div></div>
@@ -1657,7 +1657,7 @@ html[data-theme="dark"] .wlst{background:#2a2110!important;color:#fde68a!importa
  <div class="bar" style="margin:0"><button type="submit" id="dws" class="danger" style="background:#dc2626;color:#fff">ژێبرن</button><button type="button" class="off" id="dwx2">بەتالکرن</button></div>
 </form></div>
 <div id="pr"></div>
-<div class="appv" dir="ltr">ALKO · <span class="appvl">v2026.12.03-6</span></div>
+<div class="appv" dir="ltr">ALKO · <span class="appvl">v2026.12.03-7</span></div>
 </main>
 <script>
 const $=id=>document.getElementById(id);
@@ -3703,7 +3703,7 @@ async function absPdf(name,title,sub,L,asgWeek){
 function renderMW(){
  const el=$("mw");if(!el)return;if(!ADMQ()||!$("mo").value){el.innerHTML="";return}
  const days=MR().days;
- const L=absList(days,3);
+ const L=afterWarn(absList(days,3),3);
  el.innerHTML=(L.length?`<div class="warnbox">🚨 <b>تەنێ بۆ ئەدمینی:</b> ئەڤ کرێکارە ${MR().cus?"د ڤێ ماوەیێ دا ("+MR().lab+")":"د ڤێ مانگێ دا"} پتر ژ 2 ڕۆژان نەهاتینە:<br>${L.map(x=>{const a=wActive(x.w);return`<span class="awi"><span class="awn" data-q="${esc(x.w.code||x.w.name)}">${esc(x.w.name)}${x.w.code?" ("+esc(x.w.code)+")":""} — ${x.n} ڕۆژ <small dir="ltr">(${x.rows.map(r=>dmy(r.d)).join("، ")})</small></span>${a?`<span class="wrnd" title="ئاگەهدارکری ژ لایێ ${esc(a.by||"")}">✍️ ئاگەهدارکری ${dmy(a.d)}</span>`:`<button type="button" class="wrnb" data-wrn="${x.w.id}">✍️ ئاگەهدار کر</button>`}</span>`}).join(" ")}<div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="sec" id="mwpdf">📄 PDF: ڕۆژ و تێبینی</button><button type="button" id="mwntc">📝 ئاگەهداری بۆ ئیمزاکرنێ (هەر کرێکار ئێک پەڕ)</button></div></div>`:"");
 }
 $("mw").addEventListener("click",e=>{
@@ -3729,6 +3729,8 @@ function renderWarn(){
 }
 // ===== warnings: after a worker signs a warning, if in any calendar month after it he is absent 2+ full days, he should be dismissed =====
 const dmy=d=>d.slice(8)+"/"+d.slice(5,7);
+// in the admin lists, a warned worker is listed only for absences after the warning date
+const afterWarn=(L,min)=>L.map(x=>{const a=(x.w.warns&&x.w.warns.length)?x.w.warns[x.w.warns.length-1]:null;if(!a)return x;const rows=x.rows.filter(r=>r.d>a.d);return{...x,rows,n:rows.length,h:rows.reduce((t,r)=>t+r.h,0)}}).filter(x=>x.n>=min);
 function pDate(v){v=String(v).trim().replace(/[٠-٩]/g,c=>"٠١٢٣٤٥٦٧٨٩".indexOf(c));let dd;
  if(/^\d{4}-\d{1,2}-\d{1,2}$/.test(v)){const [a,b,c]=v.split("-");dd=a+"-"+p2(+b)+"-"+p2(+c)}
  else{const q=v.split(/[\/.\-\s]+/).map(Number);if(q.length>=2&&q[0]>=1&&q[0]<=31&&q[1]>=1&&q[1]<=12){const y=q[2]?(q[2]<100?2000+q[2]:q[2]):+wtoday().slice(0,4);dd=y+"-"+p2(q[1])+"-"+p2(q[0])}}
@@ -3760,7 +3762,7 @@ document.addEventListener("click",e=>{
 function renderAW(){
  const el=$("aw");if(!ADMQ()||!$("dt").value){el.innerHTML=fireHTML()+warnedHTML();return}
  const w0=weekOf($("dt").value),DS=wkIds(w0);
- const L=absList(DS,2);
+ const L=afterWarn(absList(DS,2),2);
  el.innerHTML=L.length?`<div class="warnbox">🚨 <b>تەنێ بۆ ئەدمینی:</b> ئەڤ کرێکارە د هەفتیا ${w0} هەتا ${DS[6]} دا 2 ڕۆژ یان پتر نەهاتینە:<br>${L.map(x=>{const a=wActive(x.w);return`<span class="awi"><span class="awn" data-q="${esc(x.w.code||x.w.name)}" title="کلیک = دیتنا داتایێن وی">${esc(x.w.name)}${x.w.code?" ("+esc(x.w.code)+")":""} — ${x.n} ڕۆژ <small dir="ltr">(${x.rows.map(r=>dmy(r.d)).join("، ")})</small></span>${a?`<span class="wrnd" title="ئاگەهدارکری ژ لایێ ${esc(a.by||"")}">✍️ ئاگەهدارکری ${dmy(a.d)}</span>`:`<button type="button" class="wrnb" data-wrn="${x.w.id}">✍️ ئاگەهدار کر</button>`}</span>`}).join("")}<div style="margin-top:8px"><button type="button" class="sec" id="awpdf">📄 PDF: ڕۆژ و تێبینی</button></div></div>`:"";
  el.innerHTML=fireHTML()+el.innerHTML+warnedHTML();
 }
@@ -3817,7 +3819,7 @@ document.querySelectorAll("#login .eye").forEach(b=>b.onclick=()=>{const i=$(b.d
 showLogin();all();load();
 if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
 // ===== new-version check: tell open pages when a newer version is published =====
-const APPV="2026.12.03-6";document.querySelectorAll(".appvl").forEach(x=>x.textContent="v"+APPV);
+const APPV="2026.12.03-7";document.querySelectorAll(".appvl").forEach(x=>x.textContent="v"+APPV);
 // new version check: the page URL can be served stale by GitHub's CDN for ~10 min after an update,
 // so updates load through a unique URL; at start-up / when the app comes back to the screen it updates by itself.
 try{if(/[?&]v=\d/.test(location.search))history.replaceState(null,"",location.pathname+location.hash)}catch(e){}
