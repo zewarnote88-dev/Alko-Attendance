@@ -1530,7 +1530,7 @@ html[data-theme="dark"] .admbox.wlst{background:var(--card)!important}
  <label class="lrm"><input type="checkbox" id="lrm" checked> ل سەر ڤی ئامێری بمینە (هەتا دەرکەتنێ)</label>
  <button id="lb" type="submit"><span>چوونەژوور</span><b>←</b></button>
  <div id="le" class="bad"></div>
- <div class="lgf">غیابا کرێکاران · © ALKO Company · <span dir="ltr" class="appvl">v2026.12.03-10</span><br><span class="ownr">👑 ئەدمینێ سەرەکی: <b dir="ltr">Zewar</b></span></div>
+ <div class="lgf">غیابا کرێکاران · © ALKO Company · <span dir="ltr" class="appvl">v2026.12.03-11</span><br><span class="ownr">👑 ئەدمینێ سەرەکی: <b dir="ltr">Zewar</b></span></div>
 </form></div>
 <main>
 <header class="top"><div class="brand"><span class="clogo"><img src="logo.png" alt="ALKO Aluminum"></span><div><h1>غیابا کرێکاران</h1><span class="ownb" title="ئەدمینێ سەرەکی">👑 ئەدمین: <b dir="ltr">Zewar</b></span><p class="sub"><b class="alkot">ALKO</b> Company · <span id="secn">غیاب، زێدە و ڕێکخستنا هەفتیێ</span></p></div></div>
@@ -1604,7 +1604,7 @@ html[data-theme="dark"] .admbox.wlst{background:var(--card)!important}
   <select id="pf"></select>
   <select id="sf"><option value="">هەمی دەوامان</option><option value="سپێدە">سپێدە</option><option value="ئێڤار">ئێڤار</option><option value="شەڤ">شەڤ</option><option value="*none">بێ دەوام</option></select>
   <button id="pp">PDF بۆ جهی</button>
-  <button id="plst" title="لیستەکا ساناهی: ناڤ، جهێ کاری و ڕۆژا مۆلەتێ — A4 ستوونی">📄 لیستا ناڤ و جه و مۆلەت</button>
+  <button id="plst" title="لیستەکا ساناهی: ناڤ، جهێ کاری و ڕۆژا مۆلەتێ — A4 ستوونی">📄 لیستا جه، دەوام و مۆلەت</button>
   <button id="xlA">📥 ئێکسل</button>
  </div>
  <div id="alk"></div>
@@ -1709,7 +1709,7 @@ html[data-theme="dark"] .admbox.wlst{background:var(--card)!important}
  <div class="bar" style="margin:0"><button type="submit" id="dws" class="danger" style="background:#dc2626;color:#fff">ژێبرن</button><button type="button" class="off" id="dwx2">بەتالکرن</button></div>
 </form></div>
 <div id="pr"></div>
-<div class="appv" dir="ltr">ALKO · <span class="appvl">v2026.12.03-10</span></div>
+<div class="appv" dir="ltr">ALKO · <span class="appvl">v2026.12.03-11</span></div>
 </main>
 <script>
 const $=id=>document.getElementById(id);
@@ -3503,34 +3503,42 @@ function weekListPages(){
  let L=W().filter(w=>inA(w,w0)).map(w=>({w,a:S.asg[w0+"_"+w.id]||["","",""]}));
  if(f==="*none")L=L.filter(x=>!x.a[1]);else if(f)L=L.filter(x=>x.a[1]===f);
  if(sf==="*none")L=L.filter(x=>!x.a[2]);else if(sf)L=L.filter(x=>x.a[2]===sf);
- const PO=(S.places||[]);const po=p=>{const i=PO.indexOf(p);return i<0?999:i};
- L.sort((x,y)=>po(x.a[1])-po(y.a[1])||COLL.compare(x.a[1]||"",y.a[1]||"")||((+x.a[0]||999)-(+y.a[0]||999))||COLL.compare(x.w.name,y.w.name));
- const rows=L.map(x=>({n:x.w.name,c:x.w.code||"",p:x.a[1]||"—",l:DS.filter(d=>S.lv[x.w.id+"_"+d]&&!outside(x.w,d)).map(d=>dn(d)+" "+dmy(d)).join("، ")||"—"}));
- const PW2=1240,PH2=1754,M=56,HD=150,RH=44,TH=48,per=Math.floor((PH2-2*M-HD-TH-40)/RH),P=[];
- for(let i=0;i<Math.max(1,rows.length);i+=per)P.push(rows.slice(i,i+per));
- const ttl="ڕێکخستنا هەفتیێ"+(f&&f!=="*none"?" — "+f:"")+(sf&&sf!=="*none"?" — "+sf:"");
+ const PO=(S.places||[]),po=p=>{const i=PO.indexOf(p);return p?(i<0?900:i):999};
+ const SO=["سپێدە","ئێڤار","شەڤ","شفتی 1","شفتی 2"],so=h=>{const i=SO.indexOf(h);return h?(i<0?50:i):99};
+ const lvOf=w=>DS.filter(d=>S.lv[w.id+"_"+d]&&!outside(w,d)).map(d=>dn(d)+" "+dmy(d)).join("، ")||"—";
+ // stream: place header → shift header → worker rows
+ const G=new Map();L.forEach(x=>{const k=x.a[1]||"";if(!G.has(k))G.set(k,[]);G.get(k).push(x)});
+ const items=[];[...G.keys()].sort((a,b)=>po(a)-po(b)||COLL.compare(a,b)).forEach(pk=>{
+  const XS=G.get(pk);items.push({t:"P",v:pk||"بێ جه",n:XS.length});
+  const H=new Map();XS.forEach(x=>{const k=x.a[2]||"";if(!H.has(k))H.set(k,[]);H.get(k).push(x)});
+  [...H.keys()].sort((a,b)=>so(a)-so(b)||COLL.compare(a,b)).forEach(hk=>{const YS=H.get(hk).sort((x,y)=>((+x.a[0]||999)-(+y.a[0]||999))||COLL.compare(x.w.name,y.w.name));
+   items.push({t:"S",v:hk||"بێ دەوام",n:YS.length});YS.forEach((x,i)=>items.push({t:"R",i:i+1,n:x.w.name,c:x.w.code||"",l:lvOf(x.w)}))})});
+ const PW2=1240,PH2=1754,M=56,HD=150,RH=42,PHh=54,SHh=40,TH=40,bottom=PH2-M-40,P=[];
+ let cur=[],y=M+HD;const hgt=it=>it.t==="P"?PHh+8:it.t==="S"?SHh+TH:RH;
+ items.forEach((it,k)=>{let need=hgt(it);if(it.t==="P")need+=hgt(items[k+1]||{})+RH;if(it.t==="S")need+=RH;
+  if(y+need>bottom&&cur.length){P.push(cur);cur=[];y=M+HD;if(it.t==="R"){const sh=[...items.slice(0,k)].reverse().find(z=>z.t==="S"),pl=[...items.slice(0,k)].reverse().find(z=>z.t==="P");cur.push({...pl,cont:1});y+=hgt(pl);cur.push({...sh,cont:1});y+=hgt(sh)}}
+  cur.push(it);y+=hgt(it)});
+ if(cur.length||!P.length)P.push(cur);
+ const ttl="ڕێکخستنا هەفتیێ — جه، دەوام و مۆلەت"+(f&&f!=="*none"?" — "+f:"");
  const sub="ژ "+DS[0].split("-").reverse().join("/")+" هەتا "+DS[7].split("-").reverse().join("/")+" · "+CS().name;
- const cols=[{k:"i",h:"#",w:60},{k:"n",h:"ناڤ",w:430},{k:"c",h:"کۆد",w:110},{k:"p",h:"جهێ کاری",w:230},{k:"l",h:"ڕۆژا مۆلەتێ",w:0}];
- cols[4].w=PW2-2*M-cols.slice(0,4).reduce((t,c)=>t+c.w,0);
- return P.map((R0,pi)=>{const SC=2,cv=document.createElement("canvas");cv.width=PW2*SC;cv.height=PH2*SC;const x=cv.getContext("2d");x.scale(SC,SC);
+ const cols=[{k:"i",h:"#",w:64},{k:"n",h:"ناڤ",w:520},{k:"c",h:"کۆد",w:130},{k:"l",h:"ڕۆژا مۆلەتێ",w:0}];
+ cols[3].w=PW2-2*M-cols.slice(0,3).reduce((t,c)=>t+c.w,0);let cx=PW2-M;cols.forEach(c=>{c.x=cx-c.w;cx-=c.w});
+ return P.map((IT,pi)=>{const SC=2,cv=document.createElement("canvas");cv.width=PW2*SC;cv.height=PH2*SC;const x=cv.getContext("2d");x.scale(SC,SC);
   x.fillStyle="#fff";x.fillRect(0,0,PW2,PH2);x.textBaseline="middle";
   const T_=(t,X,Y,wt,sz,col,al,mw)=>{x.save();x.direction=/[\u0600-\u06FF]/.test(t)?"rtl":"ltr";x.textAlign=al||"center";x.fillStyle=col||"#111";let z=sz;x.font=pf(wt,z);if(mw)while(z>10&&x.measureText(t).width>mw){z--;x.font=pf(wt,z)}x.fillText(t,X,Y);x.restore()};
-  // header
   rr(x,M,M,PW2-2*M,HD-30,14);x.fillStyle="#16202b";x.fill();
-  T_(ttl,PW2-M-28,M+42,800,34,"#fff","right",PW2-2*M-260);
-  T_(sub,PW2-M-28,M+86,500,20,"rgba(255,255,255,.75)","right",PW2-2*M-260);
-  T_(rows.length+" کرێکار",M+28,M+60,700,22,"#fff","left");
-  // table
-  let y=M+HD;const X0=PW2-M;let cx=X0;cols.forEach(c=>{c.x=cx-c.w;cx-=c.w});
-  x.fillStyle="#eef1f4";x.fillRect(M,y,PW2-2*M,TH);
-  cols.forEach(c=>T_(c.h,c.x+c.w/2,y+TH/2,700,19,"#334155"));
-  y+=TH;
-  R0.forEach((r,i)=>{if(i%2){x.fillStyle="#f8fafc";x.fillRect(M,y,PW2-2*M,RH)}
-   const v={i:String(pi*per+i+1),n:r.n,c:r.c,p:r.p,l:r.l};
-   cols.forEach(c=>{const t=v[c.k];const isN=c.k==="n";T_(t,isN?c.x+c.w-12:c.x+c.w/2,y+RH/2,isN?700:(c.k==="l"&&t!=="—"?700:500),isN?20:18,c.k==="l"&&t!=="—"?"#b45309":c.k==="i"||c.k==="c"?"#64748b":"#111",isN?"right":"center",c.w-16)});
-   x.strokeStyle="#e2e8f0";x.lineWidth=1;x.beginPath();x.moveTo(M,y+RH);x.lineTo(PW2-M,y+RH);x.stroke();y+=RH});
-  x.strokeStyle="#cbd5e1";x.lineWidth=1.2;x.strokeRect(M,M+HD,PW2-2*M,y-(M+HD));
-  cols.slice(1).forEach(c=>{x.beginPath();x.moveTo(c.x+c.w,M+HD);x.lineTo(c.x+c.w,y);x.strokeStyle="#e2e8f0";x.stroke()});
+  T_(ttl,PW2-M-28,M+42,800,32,"#fff","right",PW2-2*M-240);
+  T_(sub,PW2-M-28,M+86,500,20,"rgba(255,255,255,.75)","right",PW2-2*M-240);
+  T_(L.length+" کرێکار",M+28,M+60,700,22,"#fff","left");
+  let y=M+HD,odd=0;
+  IT.forEach(it=>{
+   if(it.t==="P"){y+=8;rr(x,M,y,PW2-2*M,PHh-6,10);x.fillStyle="#1f5fbf";x.fill();T_("📍 "+it.v+(it.cont?" (بەردەوام)":""),PW2-M-20,y+(PHh-6)/2,800,24,"#fff","right");T_(it.n+" کرێکار",M+20,y+(PHh-6)/2,600,17,"rgba(255,255,255,.85)","left");y+=PHh;return}
+   if(it.t==="S"){x.fillStyle="#eef3fb";x.fillRect(M,y,PW2-2*M,SHh);x.strokeStyle="#cbd5e1";x.strokeRect(M,y,PW2-2*M,SHh);T_(it.v+(it.cont?" (بەردەوام)":"")+" — "+it.n,PW2-M-16,y+SHh/2,800,20,"#1e3a8a","right");y+=SHh;
+    x.fillStyle="#f8fafc";x.fillRect(M,y,PW2-2*M,TH);cols.forEach(c=>T_(c.h,c.x+c.w/2,y+TH/2,700,16,"#64748b"));x.strokeStyle="#e2e8f0";x.strokeRect(M,y,PW2-2*M,TH);y+=TH;odd=0;return}
+   if(odd++%2){x.fillStyle="#fafbfc";x.fillRect(M,y,PW2-2*M,RH)}
+   const v={i:String(it.i),n:it.n,c:it.c,l:it.l},hasL=it.l!=="—";
+   cols.forEach(c=>{const t=v[c.k],isN=c.k==="n";T_(t,isN?c.x+c.w-14:c.x+c.w/2,y+RH/2,isN||(c.k==="l"&&hasL)?700:500,isN?20:18,c.k==="l"&&hasL?"#b45309":(c.k==="i"||c.k==="c")?"#64748b":"#111",isN?"right":"center",c.w-16)});
+   x.strokeStyle="#e2e8f0";x.lineWidth=1;x.strokeRect(M,y,PW2-2*M,RH);cols.slice(1).forEach(c=>{x.beginPath();x.moveTo(c.x+c.w,y);x.lineTo(c.x+c.w,y+RH);x.stroke()});y+=RH});
   T_("ALKO · "+(pi+1)+" / "+P.length,PW2/2,PH2-M/2,500,15,"#94a3b8");
   return cv})}
 $("plst").onclick=async()=>{try{if(!wsK())return;msg("PDF دهێتە دروستکرن...");try{await Promise.all([document.fonts.load(pf(700,30)),document.fonts.load(pf(500,18))]);await document.fonts.ready}catch(e){}
@@ -3912,7 +3920,7 @@ document.querySelectorAll("#login .eye").forEach(b=>b.onclick=()=>{const i=$(b.d
 showLogin();all();load();
 if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
 // ===== new-version check: tell open pages when a newer version is published =====
-const APPV="2026.12.03-10";document.querySelectorAll(".appvl").forEach(x=>x.textContent="v"+APPV);
+const APPV="2026.12.03-11";document.querySelectorAll(".appvl").forEach(x=>x.textContent="v"+APPV);
 // new version check: the page URL can be served stale by GitHub's CDN for ~10 min after an update,
 // so updates load through a unique URL; at start-up / when the app comes back to the screen it updates by itself.
 try{if(/[?&]v=\d/.test(location.search))history.replaceState(null,"",location.pathname+location.hash)}catch(e){}
