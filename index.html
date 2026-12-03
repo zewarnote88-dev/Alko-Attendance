@@ -1459,6 +1459,13 @@ html[data-theme="dark"] .dotp b{color:#34d399}
 .wrnx{margin-inline-start:auto;font-size:12px!important;padding:3px 10px!important;min-height:0!important;background:#fff!important;color:#475569!important;border:1px solid #cbd5e1!important;box-shadow:none!important}
 html[data-theme="dark"] .fri{background:#1f1315;border-color:#7f1d1d}
 html[data-theme="dark"] .firebox{background:#2a1215!important;color:#fecaca!important}
+
+#dtb .wbd{grid-column:2/-1;display:inline-block;justify-self:start;margin-top:3px;font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:999px;background:#fff7ed;color:#9a3412;border:1px solid #fed7aa}
+#dtb .wbd.wbf{background:#dc2626;color:#fff;border-color:#dc2626}
+.wlst{background:#fffbeb!important;border-color:#fcd34d!important;color:#78350f!important}
+.wlst>summary{cursor:pointer;font-weight:700}
+.wlst>summary small{font-weight:500}
+html[data-theme="dark"] .wlst{background:#2a2110!important;color:#fde68a!important}
 </style>
 </head>
 <body class="locked">
@@ -1472,7 +1479,7 @@ html[data-theme="dark"] .firebox{background:#2a1215!important;color:#fecaca!impo
  <label class="lrm"><input type="checkbox" id="lrm" checked> ل سەر ڤی ئامێری بمینە (هەتا دەرکەتنێ)</label>
  <button id="lb" type="submit"><span>چوونەژوور</span><b>←</b></button>
  <div id="le" class="bad"></div>
- <div class="lgf">غیابا کرێکاران · © ALKO Company · <span dir="ltr" class="appvl">v2026.12.03-4</span><br><span class="ownr">👑 ئەدمینێ سەرەکی: <b dir="ltr">Zewar</b></span></div>
+ <div class="lgf">غیابا کرێکاران · © ALKO Company · <span dir="ltr" class="appvl">v2026.12.03-5</span><br><span class="ownr">👑 ئەدمینێ سەرەکی: <b dir="ltr">Zewar</b></span></div>
 </form></div>
 <main>
 <header class="top"><div class="brand"><span class="clogo"><img src="logo.png" alt="ALKO Aluminum"></span><div><h1>غیابا کرێکاران</h1><span class="ownb" title="ئەدمینێ سەرەکی">👑 ئەدمین: <b dir="ltr">Zewar</b></span><p class="sub"><b class="alkot">ALKO</b> Company · <span id="secn">غیاب، زێدە و ڕێکخستنا هەفتیێ</span></p></div></div>
@@ -1650,7 +1657,7 @@ html[data-theme="dark"] .firebox{background:#2a1215!important;color:#fecaca!impo
  <div class="bar" style="margin:0"><button type="submit" id="dws" class="danger" style="background:#dc2626;color:#fff">ژێبرن</button><button type="button" class="off" id="dwx2">بەتالکرن</button></div>
 </form></div>
 <div id="pr"></div>
-<div class="appv" dir="ltr">ALKO · <span class="appvl">v2026.12.03-4</span></div>
+<div class="appv" dir="ltr">ALKO · <span class="appvl">v2026.12.03-5</span></div>
 </main>
 <script>
 const $=id=>document.getElementById(id);
@@ -2628,6 +2635,7 @@ function renderDFil(d){
 function whoL(w,d){const k=w.id+"_"+d;let o=null;try{o=S.ad&&S.ad[k]?JSON.parse(S.ad[k]):null}catch(e){}
  const cur=[S.bp[k],S.by[k],S.bl[k],S.bo[k]].filter(Boolean),first=o?o.o:cur[0];
  let h=first?`<span class="wby">👤 داخل کری: <b>${esc(first)}</b></span>`:"";
+ const wa=wLast(w);if(wa){const f=FIRE().has(w.id);h+=`<span class="wbd${f?" wbf":""}">${f?"⛔ پێدڤی ب فەسلێ یە — ":""}✍️ ئاگەهدارکری ${dmy(wa.d)}</span>`}
  if(o)h+=`<span class="wad">✏️ ئەدمین <b>${esc(o.u)}</b> گوهۆڕی: <s>${esc(o.f)}</s> ← <b>${esc(o.t)}</b>${o.at?` <small dir="ltr">${esc(o.at)}</small>`:""}</span>`;
  return h}
 function dRow(w,d){const out=outside(w,d),av=absOf(w,d),a=asgOf(w,d),sub=[a[0]?"#"+a[0]:"",w.code?"کۆد "+w.code:"",a[1],a[2]].filter(Boolean).map(esc).join(" · ");const k0=w.id+"_"+d,ex=!out&&((av>0&&av<dayH(w))||S.ot[k0]||S.lw[k0]),op=OPN.has(w.id)||ex;return`<tr data-w="${w.id}" class="${out?"outr":av?"absr":""}${op?" open":""}${S.lv[k0]&&!out?" lvr":""}${S.pr[k0]&&!out?" prr":""}${!out&&ndue(w,d)?" nod":""}"><td class="c-sq">${esc(a[0]||"")}</td><td class="c-cd">${esc(w.code||"")}</td><td class="nm c-nm"><span class="av" style="--h:${avH(w.id)}">${esc((w.name||"?").trim().charAt(0))}</span><span class="wn">${esc(w.name)}${rb(w)}</span>${sub?`<span class="mo">${sub}</span>`:""}${out?"":whoL(w,d)}<span class="ndl">⚠ نەهاتیە داخلکرن</span>${out?"":`<button type="button" class="mxb" data-id="${w.id}">${op?"▴ کێمتر":"⋯ زێدەتر"}</button>`}${out?` <small>(ل ڤێ ڕۆژێ ل کار نینە، ${dayH(w)}:00 دهێتە حسابکرن)</small>`:""}${out?"":`<button type="button" class="off lvw" data-id="${w.id}" title="ئەڤ کرێکارە کار هێلا">🚪 کار هێلا</button>`}</td><td class="c-pl">${esc(a[1]||"")}${a[2]?` <small>${esc(a[2])}</small>`:""}</td><td class="c-ab">${out?"":`<button type="button" class="prb${S.pr[k0]?" on":""}" data-id="${w.id}" title="کرێکار هاتیە">✓ هاتیە</button>${S.pr[k0]&&S.bp[k0]?`<span class="byl pbyl">👤 ${esc(S.bp[k0])}</span>`:""}`}<label class="abt${S.lv[k0]?" dis":""}"><input type="checkbox" class="ab" data-id="${w.id}" title="نەهاتیە = ${dayH(w)} کاتژمێر"${!out&&av>=dayH(w)?" checked":""}${S.lv[k0]?" disabled":""}><span>نەهاتیە <small>(${dayH(w)} کاتژمێر)</small></span></label>${out?"":`<input type="text" class="nt" data-id="${w.id}" maxlength="200" autocomplete="off" placeholder="💬 بۆچی نەهاتیە؟" value="${esc(S.nt[w.id+"_"+d]||"").replace(/"/g,"&quot;")}">${av&&S.by[w.id+"_"+d]?`<span class="byl">👤 تۆمارکر: ${esc(S.by[w.id+"_"+d])}</span>`:""}`}</td><td class="c-h" data-l="کاتژمێرێن نەهاتنێ"><input type="text" inputmode="none" readonly class="h pk" data-id="${w.id}" value="${fh(av)}" placeholder="0:00 ⏱"${S.lv[k0]?' disabled title="ل مۆلەتێ یە"':""}></td><td class="c-ot" data-l="کاتژمێرێن زێدە">${lwOn(k0)?`<span class="lwn ok" title="ل ڕۆژا مۆلەتێ هاتیە">= +${fh(lwOf(w,d))} (ڕۆژا مۆلەتێ)</span>`:`<input type="text" inputmode="none" readonly class="h ot pk" data-id="${w.id}" value="${fh(S.ot[w.id+"_"+d])}" placeholder="0:00 ➕">`}${(S.ot[w.id+"_"+d]||S.lw[w.id+"_"+d])&&S.bo[w.id+"_"+d]?`<span class="byl">👤 ${esc(S.bo[w.id+"_"+d])}</span>`:""}</td><td class="c-lv"><label class="lvt"><input type="checkbox" class="lv" data-id="${w.id}"${S.lv[w.id+"_"+d]?" checked":""}><span>مۆلەت</span></label>${S.lv[w.id+"_"+d]&&S.bl[w.id+"_"+d]?`<span class="byl">👤 ${esc(S.bl[w.id+"_"+d])}</span>`:""}</td><td class="c-lw" data-l="ل ڕۆژا مۆلەتێ هاتیە (×1.5)">${lwCell(w,d)}</td></tr>`}
@@ -2643,6 +2651,7 @@ function renderDOT(d){
 }
 document.addEventListener("click",e=>{const b=e.target.closest(".dotgo");if(!b)return;DST=DST==="o"?"":"o";renderD()});
 function updRow(id){
+ {const w0=S.workers.find(x=>x.id===id);if(w0&&wLast(w0)){FIREC=null;const f=FIRE().has(id);if(f&&!FIRE0.has(id))msg("⛔ "+w0.name+": پشتی ئاگەهداریێ د ڤێ مانگێ دا 2 ڕۆژ نەهاتیە — پێدڤی ب فەسلێ یە. ئەدمین ئاگەهدار بکە.");FIRE0=new Set(FIRE())}}
  const d=$("dt").value,tr=$("dl").querySelector(`tr[data-w="${id}"]`),w=S.workers.find(x=>x.id===id);
  if(!tr||!w||DST){renderD();return}
  const t=document.createElement("tbody");t.innerHTML=dRow(w,d);const nr=t.firstElementChild;tr.replaceWith(nr);
@@ -3720,12 +3729,19 @@ function renderWarn(){
 }
 // ===== warnings: after a worker signs a warning, if in any calendar month after it he is absent 2+ full days, he should be dismissed =====
 const dmy=d=>d.slice(8)+"/"+d.slice(5,7);
+function pDate(v){v=String(v).trim().replace(/[٠-٩]/g,c=>"٠١٢٣٤٥٦٧٨٩".indexOf(c));let dd;
+ if(/^\d{4}-\d{1,2}-\d{1,2}$/.test(v)){const [a,b,c]=v.split("-");dd=a+"-"+p2(+b)+"-"+p2(+c)}
+ else{const q=v.split(/[\/.\-\s]+/).map(Number);if(q.length>=2&&q[0]>=1&&q[0]<=31&&q[1]>=1&&q[1]<=12){const y=q[2]?(q[2]<100?2000+q[2]:q[2]):+wtoday().slice(0,4);dd=y+"-"+p2(q[1])+"-"+p2(q[0])}}
+ return dd&&!isNaN(new Date(dd+"T00:00:00"))&&dd<=wtoday()?dd:null}
 const wLast=w=>(w.warns&&w.warns.length)?w.warns[w.warns.length-1]:null;
 const wActive=w=>wLast(w);
 function fireList(){const t=wtoday(),out=[];
  SW().forEach(w=>{const a=wLast(w);if(!a)return;const M={};
   for(let d=addD(a.d,1);d<=t;d=addD(d,1))if(fullAbs(w,d))(M[d.slice(0,7)]=M[d.slice(0,7)]||[]).push(d);
   const m=Object.keys(M).sort().find(k=>M[k].length>=2);if(m)out.push({w,a,ds:M[m],m})});return out}
+let FIREC=null,FIRE0=new Set();const FIRE=()=>{if(!FIREC){FIREC=new Set();try{fireList().forEach(x=>FIREC.add(x.w.id))}catch(e){}setTimeout(()=>FIREC=null,0)}return FIREC};
+function warnedHTML(){if(!(ME&&ME.admin))return"";const L=SW().filter(w=>wLast(w));if(!L.length)return"";
+ return`<details class="warnbox wlst"><summary>✍️ کرێکارێن ئاگەهدارکری (${L.length}) <small>— کلیک بکە بۆ دیتن، گوهۆڕینا ڕۆژێ یان ژێبرنێ</small></summary>${L.map(w=>{const a=wLast(w);return`<div class="fri"><span class="awn" data-q="${esc(w.code||w.name)}">${esc(w.name)}${w.code?" ("+esc(w.code)+")":""}</span> <span>✍️ ${dmy(a.d)}/${a.d.slice(0,4)}${a.by?" · "+esc(a.by):""}</span><span style="margin-inline-start:auto;display:flex;gap:6px"><button type="button" class="wrnx" data-wrnd="${w.id}">گوهۆڕینا ڕۆژێ</button><button type="button" class="wrnx" data-wrnx="${w.id}">ژێبرن</button></span></div>`}).join("")}</details>`}
 function fireHTML(){if(!(ME&&ME.admin))return"";try{const ws=SW().map(wLast).filter(Boolean).map(a=>a.d);if(ws.length)needFrom(ws.sort()[0])}catch(e){}
  const L=fireList();if(!L.length)return"";
  return`<div class="warnbox firebox">⛔ <b>فەسل بکە:</b> ئەڤ کرێکارە ئاگەهداری ئیمزا کربوو، و پشتی هینگێ د مانگەکێ دا 2 ڕۆژ یان پتر نەهاتینە:${L.map(x=>`<div class="fri"><span class="awn" data-q="${esc(x.w.code||x.w.name)}">${esc(x.w.name)}${x.w.code?" ("+esc(x.w.code)+")":""}</span> <span>✍️ ئاگەهدارکری ${dmy(x.a.d)}${x.a.by?" · "+esc(x.a.by):""}</span> <span class="frd">❌ مانگا ${+x.m.slice(5)}: نەهاتی ${x.ds.map(dmy).join("، ")}</span> <button type="button" class="wrnx" data-wrnx="${x.w.id}">ژێبرنا ئاگەهداریێ</button></div>`).join("")}</div>`}
@@ -3734,20 +3750,19 @@ document.addEventListener("click",e=>{
  if(b){const w=S.workers.find(x=>x.id===b.dataset.wrn);if(!w||!(ME&&ME.admin))return;
   const df=b.closest("#mw")&&$("mo").value&&MR().days[MR().days.length-1]<wtoday()?MR().days[MR().days.length-1]:wtoday();
   let v=prompt(w.name+"\nڕۆژا ئیمزاکرنا ئاگەهداریێ بنڤیسە (ڕۆژ/مانگ/ساڵ):\nپشتی ڤێ ڕۆژێ، ئەگەر د هەر مانگەکێ دا 2 ڕۆژ یان پتر نەهێت، سیستەم دێ بێژیت فەسل بکە.",df.split("-").reverse().join("/"));
-  if(v==null)return;v=v.trim().replace(/[٠-٩]/g,c=>"٠١٢٣٤٥٦٧٨٩".indexOf(c));let dd;
-  if(/^\d{4}-\d{1,2}-\d{1,2}$/.test(v)){const [a,b2,c]=v.split("-");dd=a+"-"+p2(+b2)+"-"+p2(+c)}
-  else{const q=v.split(/[\/.\-\s]+/).map(Number);if(q.length>=2&&q[0]>=1&&q[0]<=31&&q[1]>=1&&q[1]<=12){const y=q[2]?(q[2]<100?2000+q[2]:q[2]):+wtoday().slice(0,4);dd=y+"-"+p2(q[1])+"-"+p2(q[0])}}
-  if(!dd||isNaN(new Date(dd+"T00:00:00"))||dd>wtoday()){alert("ڕۆژ نە دروستە");return}
+  if(v==null)return;const dd=pDate(v);if(!dd){alert("ڕۆژ نە دروستە");return}
   w.warns=(w.warns||[]).concat([{d:dd,by:ME.u,at:new Date().toISOString()}]);save();msg("✍️ ئاگەهداری هاتە تۆمارکرن");all();return}
+ const c=e.target.closest("[data-wrnd]");
+ if(c){const w=S.workers.find(y=>y.id===c.dataset.wrnd),a=w&&wLast(w);if(!a||!(ME&&ME.admin))return;let v=prompt(w.name+"\nڕۆژا ئیمزاکرنا ئاگەهداریێ (ڕۆژ/مانگ/ساڵ):",a.d.split("-").reverse().join("/"));if(v==null)return;const dd=pDate(v);if(!dd){alert("ڕۆژ نە دروستە");return}a.d=dd;a.by=ME.u;save();all();return}
  const x=e.target.closest("[data-wrnx]");
  if(x){const w=S.workers.find(y=>y.id===x.dataset.wrnx);if(!w||!(ME&&ME.admin))return;if(!confirm("ئاگەهداریا "+w.name+" ژێببە؟"))return;w.warns=(w.warns||[]).slice(0,-1);if(!w.warns.length)delete w.warns;save();all()}
 });
 function renderAW(){
- const el=$("aw");if(!ADMQ()||!$("dt").value){el.innerHTML=fireHTML();return}
+ const el=$("aw");if(!ADMQ()||!$("dt").value){el.innerHTML=fireHTML()+warnedHTML();return}
  const w0=weekOf($("dt").value),DS=wkIds(w0);
  const L=absList(DS,2);
  el.innerHTML=L.length?`<div class="warnbox">🚨 <b>تەنێ بۆ ئەدمینی:</b> ئەڤ کرێکارە د هەفتیا ${w0} هەتا ${DS[6]} دا 2 ڕۆژ یان پتر نەهاتینە:<br>${L.map(x=>{const a=wActive(x.w);return`<span class="awi"><span class="awn" data-q="${esc(x.w.code||x.w.name)}" title="کلیک = دیتنا داتایێن وی">${esc(x.w.name)}${x.w.code?" ("+esc(x.w.code)+")":""} — ${x.n} ڕۆژ</span>${a?`<span class="wrnd" title="ئاگەهدارکری ژ لایێ ${esc(a.by||"")}">✍️ ئاگەهدارکری ${dmy(a.d)}</span>`:`<button type="button" class="wrnb" data-wrn="${x.w.id}">✍️ ئاگەهدار کر</button>`}</span>`}).join("")}<div style="margin-top:8px"><button type="button" class="sec" id="awpdf">📄 PDF: ڕۆژ و تێبینی</button></div></div>`:"";
- el.innerHTML=fireHTML()+el.innerHTML;
+ el.innerHTML=fireHTML()+el.innerHTML+warnedHTML();
 }
 $("sdf").addEventListener("click",e=>{const b=e.target.closest(".awn");if(!b)return;$("q").value=b.dataset.q;all()});
 $("aw").addEventListener("click",e=>{if(e.target.closest("#awpdf")){const w0=weekOf($("dt").value),DS=wkIds(w0);absPdf("absence-week-"+w0+".pdf","Absence Report — Week "+DS[0]+" to "+DS[6],"Workers absent 2 or more full days this week",absList(DS,2),w0);return}const b=e.target.closest(".awn");if(!b)return;$("q").value=b.dataset.q;all()});
@@ -3802,7 +3817,7 @@ document.querySelectorAll("#login .eye").forEach(b=>b.onclick=()=>{const i=$(b.d
 showLogin();all();load();
 if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
 // ===== new-version check: tell open pages when a newer version is published =====
-const APPV="2026.12.03-4";document.querySelectorAll(".appvl").forEach(x=>x.textContent="v"+APPV);
+const APPV="2026.12.03-5";document.querySelectorAll(".appvl").forEach(x=>x.textContent="v"+APPV);
 // new version check: the page URL can be served stale by GitHub's CDN for ~10 min after an update,
 // so updates load through a unique URL; at start-up / when the app comes back to the screen it updates by itself.
 try{if(/[?&]v=\d/.test(location.search))history.replaceState(null,"",location.pathname+location.hash)}catch(e){}
