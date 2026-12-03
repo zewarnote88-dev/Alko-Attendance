@@ -1466,6 +1466,38 @@ html[data-theme="dark"] .firebox{background:#2a1215!important;color:#fecaca!impo
 .wlst>summary{cursor:pointer;font-weight:700}
 .wlst>summary small{font-weight:500}
 html[data-theme="dark"] .wlst{background:#2a2110!important;color:#fde68a!important}
+
+.admbox{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:12px;margin:0 0 12px;box-shadow:0 1px 2px rgba(16,24,40,.05)}
+.admbox>p{margin:4px 2px 10px;color:var(--mu);font-size:13px}
+.admh,.admbox>summary{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:15px}
+.admbox>summary{cursor:pointer;list-style:none;font-weight:700}
+.admbox>summary::-webkit-details-marker{display:none}
+.admbox>summary::after{content:"▾";margin-inline-start:auto;color:var(--mu)}
+.admbox[open]>summary{margin-bottom:10px}
+.admbox small{color:var(--mu);font-weight:500;font-size:12px}
+.admc{display:inline-grid;place-items:center;min-width:24px;height:22px;padding:0 7px;border-radius:999px;background:#fee2e2;color:#b91c1c;font-size:12.5px;font-weight:800}
+.admtw{overflow:auto;max-height:420px;border:1px solid var(--bd);border-radius:12px}
+.admt{width:100%;border-collapse:collapse;font-size:13.5px}
+.admt th{position:sticky;top:0;background:var(--thbg,#f3f5f8);color:var(--mu);font-weight:700;font-size:12px;text-align:start;padding:8px 10px;border-bottom:1px solid var(--bd);white-space:nowrap}
+.admt td{padding:7px 10px;border-bottom:1px solid var(--bd);vertical-align:middle}
+.admt tbody tr:last-child td{border-bottom:0}
+.admt tbody tr:nth-child(even) td{background:var(--rowalt,#f7f9fb)}
+.admt td.n{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--mu)}
+.admt .awn{background:none!important;border:0!important;padding:0!important;margin:0!important;color:var(--tx)!important;font-weight:700;cursor:pointer}
+.admt .awn:hover{text-decoration:underline}
+.admd{display:inline-grid;place-items:center;min-width:26px;height:24px;border-radius:8px;background:#fee2e2;color:#b91c1c}
+.admt td.act{white-space:nowrap;text-align:end}
+.admt td.act .wrnx+.wrnx{margin-inline-start:6px}
+.admf{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.firebox{border-color:#fca5a5!important;background:#fff5f5!important}
+.firebox .admh{color:#991b1b}
+.wlst .admc{background:#fef3c7;color:#92400e}
+html[data-theme="dark"] .firebox{background:#241315!important;border-color:#7f1d1d!important}
+html[data-theme="dark"] .admc,html[data-theme="dark"] .admd{background:rgba(239,68,68,.18);color:#fca5a5}
+.admbox.firebox,.admbox.wlst{color:var(--tx)!important}
+.admbox.wlst{background:var(--card)!important;border-color:#fcd34d!important}
+html[data-theme="dark"] .admbox.wlst{background:var(--card)!important}
+@media (max-width:600px){.admt .hm{display:none}.admt th,.admt td{padding:7px 6px}.admt{font-size:13px}.admbox{padding:10px}.admt .wrnb,.admt .wrnd{white-space:nowrap}}
 </style>
 </head>
 <body class="locked">
@@ -1479,7 +1511,7 @@ html[data-theme="dark"] .wlst{background:#2a2110!important;color:#fde68a!importa
  <label class="lrm"><input type="checkbox" id="lrm" checked> ل سەر ڤی ئامێری بمینە (هەتا دەرکەتنێ)</label>
  <button id="lb" type="submit"><span>چوونەژوور</span><b>←</b></button>
  <div id="le" class="bad"></div>
- <div class="lgf">غیابا کرێکاران · © ALKO Company · <span dir="ltr" class="appvl">v2026.12.03-7</span><br><span class="ownr">👑 ئەدمینێ سەرەکی: <b dir="ltr">Zewar</b></span></div>
+ <div class="lgf">غیابا کرێکاران · © ALKO Company · <span dir="ltr" class="appvl">v2026.12.03-8</span><br><span class="ownr">👑 ئەدمینێ سەرەکی: <b dir="ltr">Zewar</b></span></div>
 </form></div>
 <main>
 <header class="top"><div class="brand"><span class="clogo"><img src="logo.png" alt="ALKO Aluminum"></span><div><h1>غیابا کرێکاران</h1><span class="ownb" title="ئەدمینێ سەرەکی">👑 ئەدمین: <b dir="ltr">Zewar</b></span><p class="sub"><b class="alkot">ALKO</b> Company · <span id="secn">غیاب، زێدە و ڕێکخستنا هەفتیێ</span></p></div></div>
@@ -1657,7 +1689,7 @@ html[data-theme="dark"] .wlst{background:#2a2110!important;color:#fde68a!importa
  <div class="bar" style="margin:0"><button type="submit" id="dws" class="danger" style="background:#dc2626;color:#fff">ژێبرن</button><button type="button" class="off" id="dwx2">بەتالکرن</button></div>
 </form></div>
 <div id="pr"></div>
-<div class="appv" dir="ltr">ALKO · <span class="appvl">v2026.12.03-7</span></div>
+<div class="appv" dir="ltr">ALKO · <span class="appvl">v2026.12.03-8</span></div>
 </main>
 <script>
 const $=id=>document.getElementById(id);
@@ -3704,7 +3736,7 @@ function renderMW(){
  const el=$("mw");if(!el)return;if(!ADMQ()||!$("mo").value){el.innerHTML="";return}
  const days=MR().days;
  const L=afterWarn(absList(days,3),3);
- el.innerHTML=(L.length?`<div class="warnbox">🚨 <b>تەنێ بۆ ئەدمینی:</b> ئەڤ کرێکارە ${MR().cus?"د ڤێ ماوەیێ دا ("+MR().lab+")":"د ڤێ مانگێ دا"} پتر ژ 2 ڕۆژان نەهاتینە:<br>${L.map(x=>{const a=wActive(x.w);return`<span class="awi"><span class="awn" data-q="${esc(x.w.code||x.w.name)}">${esc(x.w.name)}${x.w.code?" ("+esc(x.w.code)+")":""} — ${x.n} ڕۆژ <small dir="ltr">(${x.rows.map(r=>dmy(r.d)).join("، ")})</small></span>${a?`<span class="wrnd" title="ئاگەهدارکری ژ لایێ ${esc(a.by||"")}">✍️ ئاگەهدارکری ${dmy(a.d)}</span>`:`<button type="button" class="wrnb" data-wrn="${x.w.id}">✍️ ئاگەهدار کر</button>`}</span>`}).join(" ")}<div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="sec" id="mwpdf">📄 PDF: ڕۆژ و تێبینی</button><button type="button" id="mwntc">📝 ئاگەهداری بۆ ئیمزاکرنێ (هەر کرێکار ئێک پەڕ)</button></div></div>`:"");
+ el.innerHTML=(L.length?`<div class="admbox"><div class="admh">🚨 <b>${MR().cus?MR().lab:"مانگا "+(+$("mo").value.slice(5))}</b><span class="admc">${L.length}</span><small>تنێ بۆ ئەدمینی</small></div><p>ئەڤ کرێکارە پتر ژ 2 ڕۆژان ب تەمامی نەهاتینە.</p>${absTable(L)}<div class="admf"><button type="button" class="sec" id="mwpdf">📄 PDF: ڕۆژ و تێبینی</button><button type="button" id="mwntc">📝 ئاگەهداری بۆ ئیمزاکرنێ (هەر کرێکار ئێک پەڕ)</button></div></div>`:"");
 }
 $("mw").addEventListener("click",e=>{
  if(e.target.closest("#mwntc")){noticePdf();return}
@@ -3742,11 +3774,15 @@ function fireList(){const t=wtoday(),out=[];
   for(let d=addD(a.d,1);d<=t;d=addD(d,1))if(fullAbs(w,d))(M[d.slice(0,7)]=M[d.slice(0,7)]||[]).push(d);
   const m=Object.keys(M).sort().find(k=>M[k].length>=2);if(m)out.push({w,a,ds:M[m],m})});return out}
 let FIREC=null,FIRE0=new Set();const FIRE=()=>{if(!FIREC){FIREC=new Set();try{fireList().forEach(x=>FIREC.add(x.w.id))}catch(e){}setTimeout(()=>FIREC=null,0)}return FIREC};
-function warnedHTML(){if(!(ME&&ME.admin))return"";const L=SW().filter(w=>wLast(w));if(!L.length)return"";
- return`<details class="warnbox wlst"><summary>✍️ کرێکارێن ئاگەهدارکری (${L.length}) <small>— کلیک بکە بۆ دیتن، گوهۆڕینا ڕۆژێ یان ژێبرنێ</small></summary>${L.map(w=>{const a=wLast(w);return`<div class="fri"><span class="awn" data-q="${esc(w.code||w.name)}">${esc(w.name)}${w.code?" ("+esc(w.code)+")":""}</span> <span>✍️ ${dmy(a.d)}/${a.d.slice(0,4)}${a.by?" · "+esc(a.by):""}</span><span style="margin-inline-start:auto;display:flex;gap:6px"><button type="button" class="wrnx" data-wrnd="${w.id}">گوهۆڕینا ڕۆژێ</button><button type="button" class="wrnx" data-wrnx="${w.id}">ژێبرن</button></span></div>`}).join("")}</details>`}
+// ===== admin tables =====
+const wCell=x=>{const a=wActive(x.w);return a?`<span class="wrnd" title="ئاگەهدارکری ژ لایێ ${esc(a.by||"")}">✍️ ${dmy(a.d)}</span>`:`<button type="button" class="wrnb" data-wrn="${x.w.id}">✍️ ئاگەهدار کر</button>`};
+const nmCell=w=>`<span class="awn" data-q="${esc(w.code||w.name)}" title="کلیک = دیتنا داتایێن وی">${esc(w.name)}</span>`;
+const absTable=L=>`<div class="admtw"><table class="admt"><thead><tr><th class="hm">#</th><th>ناڤ</th><th>کۆد</th><th>ڕۆژ</th><th class="hm">دەمژمێر</th><th>ئاگەهداری</th></tr></thead><tbody>${L.map((x,i)=>`<tr><td class="n hm">${i+1}</td><td>${nmCell(x.w)}</td><td class="n">${esc(x.w.code||"")}</td><td class="n"><b class="admd">${x.n}</b></td><td class="n hm">${fh(x.h)}</td><td>${wCell(x)}</td></tr>`).join("")}</tbody></table></div>`;
+function warnedHTML(){if(!(ME&&ME.admin))return"";const L=SW().filter(w=>wLast(w)).sort((a,b)=>wLast(b).d<wLast(a).d?-1:1);if(!L.length)return"";
+ return`<details class="admbox wlst"><summary>✍️ کرێکارێن ئاگەهدارکری <span class="admc">${L.length}</span><small>کلیک بکە بۆ دیتن، گوهۆڕینا ڕۆژێ یان ژێبرنێ</small></summary><div class="admtw"><table class="admt"><thead><tr><th>ناڤ</th><th>کۆد</th><th>ڕۆژا ئاگەهداریێ</th><th class="hm">ژ لایێ</th><th></th></tr></thead><tbody>${L.map(w=>{const a=wLast(w);return`<tr><td>${nmCell(w)}</td><td class="n">${esc(w.code||"")}</td><td class="n">${dmy(a.d)}/${a.d.slice(0,4)}</td><td class="hm">${esc(a.by||"")}</td><td class="act"><button type="button" class="wrnx" data-wrnd="${w.id}" title="گوهۆڕینا ڕۆژێ">✏️<span class="hm"> گوهۆڕینا ڕۆژێ</span></button><button type="button" class="wrnx" data-wrnx="${w.id}" title="ژێبرن">🗑<span class="hm"> ژێبرن</span></button></td></tr>`}).join("")}</tbody></table></div></details>`}
 function fireHTML(){if(!(ME&&ME.admin))return"";try{const ws=SW().map(wLast).filter(Boolean).map(a=>a.d);if(ws.length)needFrom(ws.sort()[0])}catch(e){}
  const L=fireList();if(!L.length)return"";
- return`<div class="warnbox firebox">⛔ <b>فەسل بکە:</b> ئەڤ کرێکارە ئاگەهداری ئیمزا کربوو، و پشتی هینگێ د مانگەکێ دا 2 ڕۆژ یان پتر نەهاتینە:${L.map(x=>`<div class="fri"><span class="awn" data-q="${esc(x.w.code||x.w.name)}">${esc(x.w.name)}${x.w.code?" ("+esc(x.w.code)+")":""}</span> <span>✍️ ئاگەهدارکری ${dmy(x.a.d)}${x.a.by?" · "+esc(x.a.by):""}</span> <span class="frd">❌ مانگا ${+x.m.slice(5)}: نەهاتی ${x.ds.map(dmy).join("، ")}</span> <button type="button" class="wrnx" data-wrnx="${x.w.id}">ژێبرنا ئاگەهداریێ</button></div>`).join("")}</div>`}
+ return`<div class="admbox firebox"><div class="admh">⛔ <b>فەسل بکە</b><span class="admc">${L.length}</span></div><p>ئەڤ کرێکارە ئاگەهداری ئیمزا کربوو، و پشتی هینگێ د مانگەکێ دا 2 ڕۆژ یان پتر نەهاتینە.</p><div class="admtw"><table class="admt"><thead><tr><th>ناڤ</th><th>کۆد</th><th>ئاگەهدارکری</th><th class="hm">مانگ</th><th>ڕۆژ</th><th></th></tr></thead><tbody>${L.map(x=>`<tr><td>${nmCell(x.w)}</td><td class="n">${esc(x.w.code||"")}</td><td class="n">${dmy(x.a.d)}</td><td class="n hm">${+x.m.slice(5)}</td><td class="n"><b class="admd">${x.ds.length}</b></td><td class="act"><button type="button" class="wrnx" data-wrnx="${x.w.id}" title="ژێبرنا ئاگەهداریێ">🗑<span class="hm"> ژێبرنا ئاگەهداریێ</span></button></td></tr>`).join("")}</tbody></table></div></div>`}
 document.addEventListener("click",e=>{
  const b=e.target.closest("[data-wrn]");
  if(b){const w=S.workers.find(x=>x.id===b.dataset.wrn);if(!w||!(ME&&ME.admin))return;
@@ -3763,7 +3799,7 @@ function renderAW(){
  const el=$("aw");if(!ADMQ()||!$("dt").value){el.innerHTML=fireHTML()+warnedHTML();return}
  const w0=weekOf($("dt").value),DS=wkIds(w0);
  const L=afterWarn(absList(DS,2),2);
- el.innerHTML=L.length?`<div class="warnbox">🚨 <b>تەنێ بۆ ئەدمینی:</b> ئەڤ کرێکارە د هەفتیا ${w0} هەتا ${DS[6]} دا 2 ڕۆژ یان پتر نەهاتینە:<br>${L.map(x=>{const a=wActive(x.w);return`<span class="awi"><span class="awn" data-q="${esc(x.w.code||x.w.name)}" title="کلیک = دیتنا داتایێن وی">${esc(x.w.name)}${x.w.code?" ("+esc(x.w.code)+")":""} — ${x.n} ڕۆژ <small dir="ltr">(${x.rows.map(r=>dmy(r.d)).join("، ")})</small></span>${a?`<span class="wrnd" title="ئاگەهدارکری ژ لایێ ${esc(a.by||"")}">✍️ ئاگەهدارکری ${dmy(a.d)}</span>`:`<button type="button" class="wrnb" data-wrn="${x.w.id}">✍️ ئاگەهدار کر</button>`}</span>`}).join("")}<div style="margin-top:8px"><button type="button" class="sec" id="awpdf">📄 PDF: ڕۆژ و تێبینی</button></div></div>`:"";
+ el.innerHTML=L.length?`<div class="admbox"><div class="admh">🚨 <b>هەفتی ${dmy(DS[0])} — ${dmy(DS[6])}</b><span class="admc">${L.length}</span><small>تنێ بۆ ئەدمینی</small></div><p>ئەڤ کرێکارە 2 ڕۆژ یان پتر ب تەمامی نەهاتینە.</p>${absTable(L)}<div class="admf"><button type="button" class="sec" id="awpdf">📄 PDF: ڕۆژ و تێبینی</button></div></div>`:"";
  el.innerHTML=fireHTML()+el.innerHTML+warnedHTML();
 }
 $("sdf").addEventListener("click",e=>{const b=e.target.closest(".awn");if(!b)return;$("q").value=b.dataset.q;all()});
@@ -3819,7 +3855,7 @@ document.querySelectorAll("#login .eye").forEach(b=>b.onclick=()=>{const i=$(b.d
 showLogin();all();load();
 if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
 // ===== new-version check: tell open pages when a newer version is published =====
-const APPV="2026.12.03-7";document.querySelectorAll(".appvl").forEach(x=>x.textContent="v"+APPV);
+const APPV="2026.12.03-8";document.querySelectorAll(".appvl").forEach(x=>x.textContent="v"+APPV);
 // new version check: the page URL can be served stale by GitHub's CDN for ~10 min after an update,
 // so updates load through a unique URL; at start-up / when the app comes back to the screen it updates by itself.
 try{if(/[?&]v=\d/.test(location.search))history.replaceState(null,"",location.pathname+location.hash)}catch(e){}
