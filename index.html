@@ -1472,7 +1472,7 @@ html[data-theme="dark"] .firebox{background:#2a1215!important;color:#fecaca!impo
  <label class="lrm"><input type="checkbox" id="lrm" checked> ل سەر ڤی ئامێری بمینە (هەتا دەرکەتنێ)</label>
  <button id="lb" type="submit"><span>چوونەژوور</span><b>←</b></button>
  <div id="le" class="bad"></div>
- <div class="lgf">غیابا کرێکاران · © ALKO Company · <span dir="ltr" class="appvl">v2026.12.03-2</span><br><span class="ownr">👑 ئەدمینێ سەرەکی: <b dir="ltr">Zewar</b></span></div>
+ <div class="lgf">غیابا کرێکاران · © ALKO Company · <span dir="ltr" class="appvl">v2026.12.03-3</span><br><span class="ownr">👑 ئەدمینێ سەرەکی: <b dir="ltr">Zewar</b></span></div>
 </form></div>
 <main>
 <header class="top"><div class="brand"><span class="clogo"><img src="logo.png" alt="ALKO Aluminum"></span><div><h1>غیابا کرێکاران</h1><span class="ownb" title="ئەدمینێ سەرەکی">👑 ئەدمین: <b dir="ltr">Zewar</b></span><p class="sub"><b class="alkot">ALKO</b> Company · <span id="secn">غیاب، زێدە و ڕێکخستنا هەفتیێ</span></p></div></div>
@@ -1650,7 +1650,7 @@ html[data-theme="dark"] .firebox{background:#2a1215!important;color:#fecaca!impo
  <div class="bar" style="margin:0"><button type="submit" id="dws" class="danger" style="background:#dc2626;color:#fff">ژێبرن</button><button type="button" class="off" id="dwx2">بەتالکرن</button></div>
 </form></div>
 <div id="pr"></div>
-<div class="appv" dir="ltr">ALKO · <span class="appvl">v2026.12.03-2</span></div>
+<div class="appv" dir="ltr">ALKO · <span class="appvl">v2026.12.03-3</span></div>
 </main>
 <script>
 const $=id=>document.getElementById(id);
@@ -3624,10 +3624,11 @@ $("mpdf").onclick=async()=>{
 };
 
 // ===== Absence report PDF (weekly 2+ days / monthly >2 days) =====
-const fullAbs=(w,d)=>!outside(w,d)&&!S.lv[w.id+"_"+d]&&(S.abs[w.id+"_"+d]||0)>=dayH(w);
+// an absence counts as a day only when it is more than (day length − 1) hours, e.g. more than 7 hours for an 8-hour worker
+const fullAbs=(w,d)=>!outside(w,d)&&!S.lv[w.id+"_"+d]&&(S.abs[w.id+"_"+d]||0)>dayH(w)-1;
 function absList(days,minDays){
  return SW().filter(w=>inR(w,days[0],days[days.length-1])).map(w=>{
-  const rows=days.filter(d=>!outside(w,d)&&!S.lv[w.id+"_"+d]&&(S.abs[w.id+"_"+d]||0)>0).map(d=>{const k=w.id+"_"+d;return{d,h:S.abs[k],note:S.nt[k]||"",by:S.by[k]||""}});
+  const rows=days.filter(d=>fullAbs(w,d)).map(d=>{const k=w.id+"_"+d;return{d,h:S.abs[k],note:S.nt[k]||"",by:S.by[k]||""}});
   return{w,n:days.filter(d=>fullAbs(w,d)).length,h:rows.reduce((s,r)=>s+r.h,0),rows}}).filter(x=>x.n>=minDays).sort((a,b)=>b.n-a.n||b.h-a.h);
 }
 function absReportPages(title,sub,L,asgWeek){
@@ -3797,7 +3798,7 @@ document.querySelectorAll("#login .eye").forEach(b=>b.onclick=()=>{const i=$(b.d
 showLogin();all();load();
 if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
 // ===== new-version check: tell open pages when a newer version is published =====
-const APPV="2026.12.03-2";document.querySelectorAll(".appvl").forEach(x=>x.textContent="v"+APPV);
+const APPV="2026.12.03-3";document.querySelectorAll(".appvl").forEach(x=>x.textContent="v"+APPV);
 // new version check: the page URL can be served stale by GitHub's CDN for ~10 min after an update,
 // so updates load through a unique URL; at start-up / when the app comes back to the screen it updates by itself.
 try{if(/[?&]v=\d/.test(location.search))history.replaceState(null,"",location.pathname+location.hash)}catch(e){}
