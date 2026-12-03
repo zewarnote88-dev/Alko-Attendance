@@ -110,6 +110,7 @@ if (MODE === "diag") {
 }
 if (MODE === "daily" && !test) { try { await cleanup(false); } catch (e) { console.error("cleanup failed", e); } }
 if (MODE === "shift" && !test) { await shiftMode(); process.exit(0); }
+if (MODE === "daily" && !test) { try { await fireMode(); } catch (e) { console.error("fire check failed", e); } }
 let sent = 0, gone = 0;
 for (const r of subs) {
   const s = r.data || {}; if (!s.sub || !s.u) continue;
@@ -171,4 +172,55 @@ async function shiftMode() {
     catch (e) { console.log("fail", s.u, e.statusCode); if (e.statusCode === 404 || e.statusCode === 410) await sb.from("docs").delete().eq("path", r.path); }
   }
   console.log("sent", sent);
+}
+
+// ===== Dismissal alert: a worker signed a warning; in some calendar month after it he was absent 2+ full days =====
+// Full day = absence over (day length − 1) hours, not on leave. Sent once per worker + warning + month to the admin,
+// the section admins, and the users who entered those absences.
+async function fireMode() {
+  const ROLES = ["کرێکار", "هۆستا", "مراقب", "هۆستایێ بەشەکی"];
+  const isK = w => ["کرێکار", "هۆستایێ بەشەکی"].includes(ROLES.includes(w.role) ? w.role : "کرێکار");
+  const dayH = w => { const c = secById(secOf(w)); return c.type === "day" ? (+c.h || 8) : (isK(w) ? 8 : 12); };
+  const W = (cfg.workers || []).filter(w => w.warns && w.warns.length);
+  if (!W.length) { console.log("fire: no warned workers"); return; }
+  const last = w => w.warns[w.warns.length - 1];
+  const from = W.map(w => last(w).d).sort()[0];
+  const docs = await rows(sb.from("docs").select("path,data").gt("path", "days/" + from).lte("path", "days/" + d));
+  const DAY = new Map(docs.map(r => [r.path.slice(5), r.data || {}]));
+  const note = (await rows(sb.from("docs").select("data").eq("path", "note/fire")))[0]?.data || {};
+  const out = [];
+  for (const w of W) {
+    const a = last(w), M = {};
+    for (const [dt, X] of DAY) {
+      if (dt <= a.d || (w.start && dt < w.start) || (w.end && dt > w.end)) continue;
+      if (X.lv && X.lv[w.id]) continue;
+      const h = (X.abs && X.abs[w.id]) || 0;
+      if (h > dayH(w) - 1) (M[dt.slice(0, 7)] = M[dt.slice(0, 7)] || []).push({ dt, by: (X.by && X.by[w.id]) || "" });
+    }
+    const m = Object.keys(M).sort().find(k => M[k].length >= 2);
+    if (!m) continue;
+    const key = w.id + "|" + a.d + "|" + m;
+    if (note[key]) continue;
+    out.push({ w, a, m, L: M[m].sort((x, y) => x.dt < y.dt ? -1 : 1), key });
+  }
+  console.log("fire: warned", W.length, "new alerts", out.length);
+  if (!out.length) return;
+  let sent = 0;
+  for (const f of out) {
+    const sec = secOf(f.w);
+    const to = new Set([ADM, f.a.by, ...f.L.map(x => x.by), ...users.filter(u => u.sadm && ((u.sec || "sabgh") === sec || u.sec === "*")).map(u => u.u)].filter(Boolean));
+    const payload = {
+      title: `⛔ فەسل بکە: ${f.w.name}${f.w.code ? " (" + f.w.code + ")" : ""}`,
+      body: `ئاگەهداری ئیمزا کربوو ل ${dm(f.a.d)}، و د مانگا ${+f.m.slice(5)} دا ${f.L.length} ڕۆژ نەهاتیە: ${f.L.map(x => dm(x.dt)).join("، ")}`,
+      tag: "alko-fire-" + f.key, url: APP
+    };
+    for (const r of subs) {
+      const s = r.data || {}; if (!s.sub || !to.has(s.u)) continue;
+      try { await webpush.sendNotification(s.sub, JSON.stringify(payload), { TTL: 24 * 3600 }); sent++; }
+      catch (e) { console.log("fail", e.statusCode); if (e.statusCode === 404 || e.statusCode === 410) await sb.from("docs").delete().eq("path", r.path); }
+    }
+    note[f.key] = day;
+  }
+  const { error } = await sb.from("docs").upsert({ path: "note/fire", data: note });
+  console.log("fire: sent", sent, error ? "note save ERROR " + error.message : "note saved");
 }
