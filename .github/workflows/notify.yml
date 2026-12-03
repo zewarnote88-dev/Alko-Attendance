@@ -8,7 +8,7 @@ on:
       mode:
         description: "daily or shift"
         type: choice
-        options: [daily, shift, cleanup, diag]
+        options: [daily, shift, cleanup, diag, firecheck]
         default: daily
       test:
         description: "Send a test notification to every device"

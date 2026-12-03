@@ -90,6 +90,7 @@ function scopeOf(u) {
 
 const test = String(process.env.TEST) === "true";
 if (MODE === "cleanup") { await cleanup(true); process.exit(0); }
+if (MODE === "firecheck") { await fireMode(true); process.exit(0); }
 if (MODE === "diag") {
   for (const pre of ["app/", "days/", "weeks/", "log/", "bak/", "push/"]) {
     const { data, error, count } = await sb.from("docs").select("path", { count: "exact" }).like("path", pre + "%").order("path", { ascending: false }).limit(5);
@@ -177,7 +178,7 @@ async function shiftMode() {
 // ===== Dismissal alert: a worker signed a warning; in some calendar month after it he was absent 2+ full days =====
 // Full day = absence over (day length − 1) hours, not on leave. Sent once per worker + warning + month to the admin,
 // the section admins, and the users who entered those absences.
-async function fireMode() {
+async function fireMode(dry) {
   const ROLES = ["کرێکار", "هۆستا", "مراقب", "هۆستایێ بەشەکی"];
   const isK = w => ["کرێکار", "هۆستایێ بەشەکی"].includes(ROLES.includes(w.role) ? w.role : "کرێکار");
   const dayH = w => { const c = secById(secOf(w)); return c.type === "day" ? (+c.h || 8) : (isK(w) ? 8 : 12); };
@@ -204,7 +205,7 @@ async function fireMode() {
     out.push({ w, a, m, L: M[m].sort((x, y) => x.dt < y.dt ? -1 : 1), key });
   }
   console.log("fire: warned", W.length, "new alerts", out.length);
-  if (!out.length) return;
+  if (!out.length || dry) return;
   let sent = 0;
   for (const f of out) {
     const sec = secOf(f.w);
