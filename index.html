@@ -1530,7 +1530,7 @@ html[data-theme="dark"] .admbox.wlst{background:var(--card)!important}
  <label class="lrm"><input type="checkbox" id="lrm" checked> ل سەر ڤی ئامێری بمینە (هەتا دەرکەتنێ)</label>
  <button id="lb" type="submit"><span>چوونەژوور</span><b>←</b></button>
  <div id="le" class="bad"></div>
- <div class="lgf">غیابا کرێکاران · © ALKO Company · <span dir="ltr" class="appvl">v2026.12.03-11</span><br><span class="ownr">👑 ئەدمینێ سەرەکی: <b dir="ltr">Zewar</b></span></div>
+ <div class="lgf">غیابا کرێکاران · © ALKO Company · <span dir="ltr" class="appvl">v2026.12.08-1</span><br><span class="ownr">👑 ئەدمینێ سەرەکی: <b dir="ltr">Zewar</b></span></div>
 </form></div>
 <main>
 <header class="top"><div class="brand"><span class="clogo"><img src="logo.png" alt="ALKO Aluminum"></span><div><h1>غیابا کرێکاران</h1><span class="ownb" title="ئەدمینێ سەرەکی">👑 ئەدمین: <b dir="ltr">Zewar</b></span><p class="sub"><b class="alkot">ALKO</b> Company · <span id="secn">غیاب، زێدە و ڕێکخستنا هەفتیێ</span></p></div></div>
@@ -1709,7 +1709,7 @@ html[data-theme="dark"] .admbox.wlst{background:var(--card)!important}
  <div class="bar" style="margin:0"><button type="submit" id="dws" class="danger" style="background:#dc2626;color:#fff">ژێبرن</button><button type="button" class="off" id="dwx2">بەتالکرن</button></div>
 </form></div>
 <div id="pr"></div>
-<div class="appv" dir="ltr">ALKO · <span class="appvl">v2026.12.03-11</span></div>
+<div class="appv" dir="ltr">ALKO · <span class="appvl">v2026.12.08-1</span></div>
 </main>
 <script>
 const $=id=>document.getElementById(id);
@@ -1751,7 +1751,7 @@ function sbDB(sb){
  const docSnap=p=>({exists:cache.has(p),data:()=>cache.get(p)});
  const colSnap=c=>({docs:[...cache].filter(([p])=>colOf(p)===c).map(([p,d])=>({id:idOf(p),data:()=>d}))});
  let pst=0;const persist=()=>{clearTimeout(pst);pst=setTimeout(()=>{try{if(!ME||NODU()){if(ME)IDB.del("docs");return}IDB.set("docs",[...cache])}catch(e){}},2500)};
- const notify=p=>{subs.forEach(x=>{if(x.t==="d"&&x.k===p)x.cb(docSnap(p));else if(x.t==="c"&&x.k===colOf(p))x.cb(colSnap(x.k))});persist()};
+ const notify=p=>{subs.forEach(x=>{if(x.t==="d"&&x.k===p)x.cb(docSnap(p));else if(x.t==="c"&&x.k===colOf(p))x.cb(colSnap(x.k),p)});persist()};
  const notifyAll=()=>{subs.forEach(x=>x.cb(x.t==="d"?docSnap(x.k):colSnap(x.k)));persist()};
  let ready=null;const pend={},stale={};
  // while our own writes to a path are in flight, ignore echoes for it (they can be older than what we show);
@@ -1824,10 +1824,20 @@ function startLive(){
   S.workers=clone(d.workers||[]);S.places=clone(d.places||[]);S.users=clone(d.users||[]);S.admin=d.admin?clone(d.admin):null;S.locks=clone(d.locks||[]);S.opened=clone(d.opened||[]);S.sections=clone(d.sections||[]);
   if(BASE)Object.assign(BASE,clone(cfgOf(S)));got.c=1;after();
  },fail);
- DB.collection("days").onSnapshot(q=>{
-  KEYS.forEach(k=>S[k]={});
-  q.docs.forEach(doc=>{const d=doc.data()||{},dt=doc.id;KEYS.forEach(k=>{const m=d[k]||{};for(const wid in m)if(m[wid]!=null&&m[wid]!==0)S[k][wid+"_"+dt]=m[wid]})});
-  if(BASE)KEYS.forEach(k=>BASE[k]=clone(S[k]));nodScrub();got.d=1;after();
+ // one changed day doc (a save or a realtime update) updates only that day; anything else rebuilds everything
+ const DAYD={},dkeys=d=>{const o={};KEYS.forEach(k=>{if(d[k])o[k]=Object.keys(d[k])});return o};
+ DB.collection("days").onSnapshot((q,chg)=>{
+  const dtc=chg&&chg.indexOf("days/")===0?chg.slice(5):null,dd=dtc&&q.docs.find(x=>x.id===dtc);
+  if(dtc&&BASE&&got.d){
+   const old=DAYD[dtc]||{},d=dd?(dd.data()||{}):{};
+   KEYS.forEach(k=>{const om=old[k]||[];for(const wid of om){delete S[k][wid+"_"+dtc];delete BASE[k][wid+"_"+dtc]}const m=d[k]||{};for(const wid in m)if(m[wid]!=null&&m[wid]!==0){S[k][wid+"_"+dtc]=m[wid];BASE[k][wid+"_"+dtc]=typeof m[wid]==="object"?clone(m[wid]):m[wid]}});
+   if(dd)DAYD[dtc]=dkeys(d);else delete DAYD[dtc];
+  }else{
+   KEYS.forEach(k=>S[k]={});for(const k in DAYD)delete DAYD[k];
+   q.docs.forEach(doc=>{const d=doc.data()||{},dt=doc.id;DAYD[dt]=dkeys(d);KEYS.forEach(k=>{const m=d[k]||{};for(const wid in m)if(m[wid]!=null&&m[wid]!==0)S[k][wid+"_"+dt]=m[wid]})});
+   if(BASE)KEYS.forEach(k=>BASE[k]=clone(S[k]));
+  }
+  nodScrub();got.d=1;after();
  },fail);
  DB.collection("weeks").onSnapshot(q=>{
   S.asg={};
@@ -2832,7 +2842,9 @@ $("dws").onclick=async()=>{
 };
 const show=n=>{["0","1","2","3","4","5","6","7"].forEach(k=>{$("p"+k).classList.toggle("hide",k!==n);$("t"+k).classList.toggle("off",k!==n)});try{const mb=$("tmore");if(mb)mb.classList.toggle("off",!$("t"+n).classList.contains("tx"))}catch(e){}placeQ(n);rp(n);if(n==="7")try{renderAdminX()}catch(e){console.error(e)}};
 function placeQ(n){const sr=document.querySelector(".srch"),card=n==="7"?null:$("p"+n).querySelector(".card.scroll");if(card){card.before(sr);sr.classList.remove("hide")}else sr.classList.add("hide")}
-["0","1","2","3","4","5","6","7"].forEach(k=>$("t"+k).onclick=()=>{if(!can(k))return;show(k);renderS();renderX();if(k==="7")renderU();if(k==="0")renderHome();scrollTo(0,0)});
+["0","1","2","3","4","5","6","7"].forEach(k=>$("t"+k).onclick=()=>{if(!can(k))return;show(k);if(k==="7")renderU();scrollTo(0,0)});
+// render only the page that is on screen: a call for a hidden page just marks it stale; show()/rp() renders it when it opens
+[["renderHome","0"],["renderD","1"],["renderM","2"],["renderW","3"],["renderA","4"],["renderS","5"],["renderX","6"]].forEach(([n,k])=>{const f=window[n];if(typeof f!=="function")return;window[n]=function(...a){if(curP()!==k){STALE.add(k);return}return f.apply(this,a)}});
 const mv=n=>{const d=new Date($("dt").value+"T00:00:00");d.setDate(d.getDate()+n);$("dt").value=iso(d);renderD()};
 $("dp").onclick=()=>mv(-1);$("dn").onclick=()=>mv(1);
 {let qt=0;const qrun=()=>{clearTimeout(qt);qt=setTimeout(()=>{try{all()}catch(e){console.error(e)}},60)};["input","keyup","compositionupdate","compositionend","change","search"].forEach(ev=>$("q").addEventListener(ev,qrun));$("q").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("q").blur();qrun()}})}$("qx").onclick=()=>{$("q").value="";all();$("q").focus()};
@@ -3920,7 +3932,7 @@ document.querySelectorAll("#login .eye").forEach(b=>b.onclick=()=>{const i=$(b.d
 showLogin();all();load();
 if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
 // ===== new-version check: tell open pages when a newer version is published =====
-const APPV="2026.12.03-11";document.querySelectorAll(".appvl").forEach(x=>x.textContent="v"+APPV);
+const APPV="2026.12.08-1";document.querySelectorAll(".appvl").forEach(x=>x.textContent="v"+APPV);
 // new version check: the page URL can be served stale by GitHub's CDN for ~10 min after an update,
 // so updates load through a unique URL; at start-up / when the app comes back to the screen it updates by itself.
 try{if(/[?&]v=\d/.test(location.search))history.replaceState(null,"",location.pathname+location.hash)}catch(e){}
