@@ -266,6 +266,18 @@ details.help>div{line-height:1.9}
 }
 </style>
 <script>try{if(localStorage.getItem("absMig")!=="5"){Object.keys(localStorage).forEach(function(k){if(k==="absTheme"||k.indexOf("absStyle")===0)localStorage.removeItem(k)});localStorage.setItem("absMig","5")}document.documentElement.dataset.theme=localStorage.getItem("absTheme")||"light";var _s=localStorage.getItem("absStyle")||"flat";if(_s!=="glass"&&_s!=="aurora")_s="flat";if(_s==="aurora"){_s="glass";document.documentElement.dataset.aurora="1";document.documentElement.dataset.theme="dark"}document.documentElement.dataset.style=_s;if(_s==="alko")document.documentElement.dataset.theme="dark";if(_s==="taste"){var _t=localStorage.getItem("absTColor")||"blue";document.documentElement.dataset.theme=(_t==="night"||_t==="navy")?"dark":"light";document.documentElement.dataset.font=localStorage.getItem("absFont")||"nsans";document.documentElement.dataset.fs=localStorage.getItem("absFs")||"m"}if(_s==="dash")document.documentElement.dataset.theme="light"}catch(e){document.documentElement.dataset.theme="light"}</script>
+<style id="selq">
+.selq{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px;margin:8px 0 10px}
+.selq .sqt{flex-basis:100%;font-size:13px;color:var(--mu);margin:0 2px -2px}
+.selq button.sq{min-width:92px;min-height:60px;padding:8px 12px;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:var(--card)!important;color:var(--tx)!important;border:1px solid var(--bd)!important;box-shadow:0 1px 2px rgba(0,0,0,.05);font-weight:700;line-height:1.25}
+.selq button.sq small{font-weight:600;font-size:12px;color:var(--mu)}
+.selq button.sq.on{background:var(--ac)!important;color:#fff!important;border-color:var(--ac)!important;box-shadow:0 6px 16px -6px var(--ac)}
+.selq button.sq.on small{color:rgba(255,255,255,.85)}
+html[data-aurora="1"] .selq button.sq{background:rgba(255,255,255,.04)!important;border-color:rgba(255,255,255,.09)!important}
+html[data-aurora="1"] .selq button.sq.on{background:linear-gradient(180deg,#58e0d9,#2bb7bd)!important;color:#061012!important}
+html[data-aurora="1"] .selq button.sq.on small{color:#0b3a40}
+@media (max-width:700px){.selq{gap:6px}.selq button.sq{min-width:72px;min-height:54px;flex:1 1 72px;padding:6px 8px}}
+</style>
 <style id="aurora">
 /* ===== 🌌 ئاورۆرا: dark glass dashboard (optional style; the others are unchanged) ===== */
 html[data-aurora="1"]{--bg:#071113;--bg2:rgba(27,42,46,.55);--card:rgba(17,30,33,.62);--tx:#eaf2f2;--mu:#8fa3a5;--bd:rgba(255,255,255,.09);--thbg:rgba(255,255,255,.05);--hl:rgba(242,112,127,.18);--bad:#ff8a96;
@@ -1655,16 +1667,15 @@ html[data-theme="dark"] .admbox.wlst{background:var(--card)!important}
   <button class="sec" id="wn">هەفتیا پاشی</button>
   <button class="sec" id="wc" title="دەوام دهێنە گوهۆڕین: سپێدە ← ئێڤار، ئێڤار ← شەڤ، شەڤ ← سپێدە">🔄 کۆپیکرن ژ هەفتیا بەری (دەوام دزڤڕن)</button><select id="wcm" class="sh2only"><option value="swap">🔁 شفت بگوهۆڕە (1 ↔ 2)</option><option value="keep">= شفت وەک خۆ بمینن</option></select>
   <select id="so" title="ڕێزکرنا لیستێ"><option value="">↕ ڕێزکرن: ئاسایی</option><option value="seq">↕ ڕێزکرن: ژمارا ڕێزێ</option><option value="name">↕ ڕێزکرن: ناڤ (ئەلف بێ)</option><option value="code">↕ ڕێزکرن: کۆد</option><option value="sh">↕ ڕێزکرن: دەوام (سپێدە، ئێڤار، شەڤ)</option></select>
-  <select id="pf"></select>
-  <select id="sf"><option value="">هەمی دەوامان</option><option value="سپێدە">سپێدە</option><option value="ئێڤار">ئێڤار</option><option value="شەڤ">شەڤ</option><option value="*none">بێ دەوام</option></select>
+  <select id="pf" class="hide"></select>
+  <select id="sf" class="hide"><option value="">هەمی دەوامان</option><option value="سپێدە">سپێدە</option><option value="ئێڤار">ئێڤار</option><option value="شەڤ">شەڤ</option><option value="*none">بێ دەوام</option></select>
   <button id="pp">PDF بۆ جهی</button>
   <button id="plst" title="لیستەکا ساناهی: ناڤ، جهێ کاری و ڕۆژا مۆلەتێ — A4 ستوونی">📄 لیستا جه، دەوام و مۆلەت</button>
   <button id="xlA">📥 ئێکسل</button>
  </div>
  <div id="alk"></div>
- <div class="card"><div><b>جهێن کاری</b> <small>(وەک جهاز-١ یان حوض)</small></div>
-  <div class="bar" style="margin-top:8px"><input id="pn" placeholder="ناڤێ جهێ کاری"><button id="pa">زێدەکرنا جهی</button></div>
-  <div id="pc2" class="bar"></div></div>
+ <div id="pfc" class="selq" aria-label="جهێ کاری"></div>
+ <div id="sfc" class="selq sfq" aria-label="دەوام"></div>
  <div id="am"></div>
  <div id="wr" style="margin-bottom:8px;color:var(--mu)"></div>
  <div class="card scroll"><table id="atb"><thead id="ah"></thead><tbody id="al"></tbody></table></div>
@@ -1698,7 +1709,9 @@ html[data-theme="dark"] .admbox.wlst{background:var(--card)!important}
  <div id="xact" class="card xact"></div>
  <div class="card scroll"><table id="xtb"><thead id="xh"></thead><tbody id="xb"></tbody><tfoot id="xt"></tfoot></table></div>
 </section>
-<section id="p7" class="hide"><details class="help"><summary>💡 ڕێنمایی</summary><div>ل ڤێرێ بەکارهێنەران زێدە بکە و دیار بکە هەر ئێک دشێت کیژان بەشان ببینیت و کار تێدا بکەت. نموونە: بۆ ئەوێ تەنێ غیابا ڕۆژانە داخل دکەت، تەنێ «ڕۆژانە» چێک بکە. ئەڤ بەشە تەنێ بۆ ئەدمینی (zewar) و ئەدمینێن بەشان دیار دبیت؛ ئەدمینێ بەشی تنێ بەکارهێنەرێن بەشێ خۆ دبینیت.</div></details>
+<section id="p7" class="hide"> <div class="card" id="plcard"><div><b>جهێن کاری</b> <small>(وەک جهاز-١ یان حوض) — ل «🧭 ڕێکخستنا هەفتیێ» دیار دبن</small></div>
+  <div class="bar" style="margin-top:8px"><input id="pn" placeholder="ناڤێ جهێ کاری"><button id="pa">زێدەکرنا جهی</button></div>
+  <div id="pc2" class="bar"></div></div><details class="help"><summary>💡 ڕێنمایی</summary><div>ل ڤێرێ بەکارهێنەران زێدە بکە و دیار بکە هەر ئێک دشێت کیژان بەشان ببینیت و کار تێدا بکەت. نموونە: بۆ ئەوێ تەنێ غیابا ڕۆژانە داخل دکەت، تەنێ «ڕۆژانە» چێک بکە. ئەڤ بەشە تەنێ بۆ ئەدمینی (zewar) و ئەدمینێن بەشان دیار دبیت؛ ئەدمینێ بەشی تنێ بەکارهێنەرێن بەشێ خۆ دبینیت.</div></details>
  <div class="card"><b>بەکارهێنەرەکێ نوی</b>
   <div class="grid" style="margin-top:8px"><label>ناڤێ بەکارهێنەری<input id="nu" autocomplete="off" dir="ltr"></label><label>پەیڤا نهێنی<input id="np" autocomplete="new-password" dir="ltr"></label><label>بەش<select id="nsec"></select></label></div>
   <div style="margin-top:10px"><b>دەستهەلات:</b><div id="npm" class="bar" style="margin-top:6px"></div></div>
@@ -2143,7 +2156,7 @@ function enter(){
 }
 function renderU(){const y=scrollY;try{renderU0()}finally{if(Math.abs(scrollY-y)>1)scrollTo(0,y);requestAnimationFrame(()=>{if(Math.abs(scrollY-y)>1)scrollTo(0,y)})}}
 function renderU0(){
- if(!ADMQ())return;
+ if(!ADMQ())return;try{fillPl()}catch(e){}
  const SA=SADM();
  $("nsec").innerHTML=SA?`<option value="${ME.sec}">${esc(secById(ME.sec).name)}</option>`:SECS().map(c=>`<option value="${c.id}"${c.id===mySec()?" selected":""}>${esc(c.name)}</option>`).join("")+(SECS().length>1?`<option value="*">👁 هەمی بەش (بۆ ئیدارێ)</option>`:"");
  $("nsec").disabled=SA;$("nsadmw").classList.toggle("hide",SA);
@@ -3008,7 +3021,7 @@ function renderA(){
  $("al").querySelectorAll(`input.alv[data-d="${DS[0]}"]`).forEach(x=>{x.disabled=true;x.title="ئیجازا ڤێ ئەینیێ د جەدوەلا هەفتیا بەری دا هاتیە دانان"});
  if(LKA){$("al").querySelectorAll("input.alv").forEach(x=>x.disabled=true);if(!UNL)$("al").querySelectorAll("input,select").forEach(x=>x.disabled=true)}
  $("atb").classList.toggle("lka",LKA&&!UNL);
- fillPl();$("wr").textContent+=" — ژمارا کرێکاران: "+L.length;
+ fillPl();try{selChips()}catch(e){console.error(e)}$("wr").textContent+=" — ژمارا کرێکاران: "+L.length;
 }
 $("al").addEventListener("change",e=>{
  const t=e.target,id=t.dataset.id;if(!id)return;{const w0=wsK();if(wkLocked(w0)&&(t.classList.contains("alv")||!(ADMQ()&&UNLA===w0))){msg("🔒 ئەڤ هەفتیە دەست پێ کریە، ڕێکخستن ناهێتە گوهۆڕین");renderA();return}}if(t.classList.contains("alv")){if(mLock(t.dataset.d)){msg("🔒 ئەڤ مانگە یا قفلکری یە");renderA();return}if(lockD(t.dataset.d)||t.dataset.d===aDays8(wsK())[0]){msg("🔒 ئیجازا ئەینیا ئێکێ د جەدوەلا هەفتیا بەری دا هاتیە دانان، ل ڤێرە ناهێتە گوهۆڕین");renderA();return}const kk=id+"_"+t.dataset.d;if(t.checked&&lvOther(S.workers.find(x=>x.id===id),t.dataset.d).length){renderA();lvAsk(S.workers.find(x=>x.id===id),t.dataset.d).then(r=>{if(!r)return;S.lv[kk]=1;save();renderA();renderD();renderX()});return}if(t.checked)S.lv[kk]=1;else{delete S.lv[kk];delete S.lw[kk]}save();renderA();renderM();renderS();renderD();return}
@@ -3028,9 +3041,20 @@ $("so").onchange=()=>{try{localStorage.setItem("absSortA",$("so").value)}catch(e
 function fillPf(){const s=$("pf"),cur=s.value;s.innerHTML='<option value="">هەمی جهان</option>'+PL().map(p=>`<option value="${esc(p)}">${esc(p)}</option>`).join("")+'<option value="*none">بێ جه</option>';s.value=[...s.options].some(o=>o.value===cur)?cur:""}
 $("pf").onchange=()=>{sortA=false;renderA()};
 $("sf").onchange=()=>{sortA=false;renderA()};
+// place / shift filters as big square buttons (with how many workers are there this week)
+function selChips(){
+ const w0=wsK();if(!w0)return;const A=W().filter(w=>inA(w,w0)).map(w=>S.asg[w0+"_"+w.id]||["","",""]),A0=A;
+ const pv=$("pf").value,AP=pv===""?A:pv==="*none"?A.filter(a=>!a[1]):A.filter(a=>a[1]===pv);
+ const box=(sid,bid,ix,ttl)=>{const s=$(sid),b=$(bid);if(!s||!b)return;const A=ix===2?AP:A0;
+  const n=v=>v===""?A.length:v==="*none"?A.filter(a=>!a[ix]).length:A.filter(a=>a[ix]===v).length;
+  b.innerHTML=`<b class="sqt">${ttl}</b>`+[...s.options].map(o=>`<button type="button" class="sq${o.value===s.value?" on":""}" data-v="${esc(o.value)}"><span>${esc(o.value===""?"هەمی":o.textContent)}</span><small>${n(o.value)}</small></button>`).join("")};
+ box("pf","pfc",1,"جه");box("sf","sfc",2,"دەوام");
+}
+["pfc","sfc"].forEach(id=>$(id).addEventListener("click",e=>{const b=e.target.closest("[data-v]");if(!b)return;const s=$(id==="pfc"?"pf":"sf");if(s.value===b.dataset.v)return;s.value=b.dataset.v;s.dispatchEvent(new Event("change"))}));
 const opts=cur=>["",...PL(),...(cur&&!PL().includes(cur)?[cur]:[])].map(p=>`<option value="${esc(p)}"${p===cur?" selected":""}>${esc(p)||"—"}</option>`).join("");
-$("pa").onclick=()=>{const p=$("pn").value.trim();if(!p||PL().includes(p))return;PL().push(p);$("pn").value="";save();renderA()};
-$("pc2").addEventListener("click",e=>{const b=e.target.closest("[data-p]");if(!b)return;PL().splice(+b.dataset.p,1);save();renderA()});
+$("pa").onclick=()=>{const p=$("pn").value.trim();if(!p||PL().includes(p))return msg(p?"ئەڤ جهە بەری نوکە هەیە":"ناڤێ جهی بنڤیسە");PL().push(p);$("pn").value="";save();fillPl();renderA();msg("✅ جهێ «"+p+"» هاتە زێدەکرن")};
+$("pn").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("pa").click()}});
+$("pc2").addEventListener("click",e=>{const b=e.target.closest("[data-p]");if(!b)return;if(!b.dataset.a){b.dataset.a=1;b.textContent="ژێبرن؟";setTimeout(()=>{if(b.isConnected){delete b.dataset.a;b.textContent="×"}},3000);return}PL().splice(+b.dataset.p,1);save();fillPl();renderA()});
 $("wc").onclick=()=>{
  if(wkLocked(wsK())){msg("🔒 ئەڤ هەفتیە دەست پێ کریە، کۆپیکرن ناهێتە کرن");return}
  const c=wsK(),d=new Date(c+"T00:00:00");d.setDate(d.getDate()-7);const p=iso(d);
@@ -4050,7 +4074,7 @@ document.querySelectorAll("#login .eye").forEach(b=>b.onclick=()=>{const i=$(b.d
 showLogin();all();load();
 if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
 // ===== new-version check: tell open pages when a newer version is published =====
-const APPV="2026.12.10-4";document.querySelectorAll(".appvl").forEach(x=>x.textContent="v"+APPV);
+const APPV="2026.12.10-5";document.querySelectorAll(".appvl").forEach(x=>x.textContent="v"+APPV);
 // new version check: the page URL can be served stale by GitHub's CDN for ~10 min after an update,
 // so updates load through a unique URL; at start-up / when the app comes back to the screen it updates by itself.
 try{if(/[?&]v=\d/.test(location.search))history.replaceState(null,"",location.pathname+location.hash)}catch(e){}
