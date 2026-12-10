@@ -1818,7 +1818,7 @@ async function sbInit(){
  return sbDB(sb);
 }
 const setMe=me=>{ME=me&&me.admin?{u:ADM,admin:true}:me};
-const pwErr=e=>e&&e.message==="too_many"?"گەلەک جاران پەیڤا نهێنی خەلەت هاتە نڤیسین. 15 خولەکان چاڤەڕێ بە.":null;
+const pwErr=e=>e&&e.message==="too_many"?"3 جاران پەیڤا نهێنی خەلەت هاتە نڤیسین. 5 خولەکان چاڤەڕێ بە.":null;
 async function load(){
  try{DB=await sbInit();STAT=await AUTH.status()}catch(e){
   console.error(e);
@@ -3972,7 +3972,7 @@ document.querySelectorAll("#login .eye").forEach(b=>b.onclick=()=>{const i=$(b.d
 showLogin();all();load();
 if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
 // ===== new-version check: tell open pages when a newer version is published =====
-const APPV="2026.12.10-1";document.querySelectorAll(".appvl").forEach(x=>x.textContent="v"+APPV);
+const APPV="2026.12.10-2";document.querySelectorAll(".appvl").forEach(x=>x.textContent="v"+APPV);
 // new version check: the page URL can be served stale by GitHub's CDN for ~10 min after an update,
 // so updates load through a unique URL; at start-up / when the app comes back to the screen it updates by itself.
 try{if(/[?&]v=\d/.test(location.search))history.replaceState(null,"",location.pathname+location.hash)}catch(e){}
