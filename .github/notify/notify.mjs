@@ -6,7 +6,9 @@ const { createClient } = require("@supabase/supabase-js");
 const webpush = require("web-push");
 
 const SB_URL = "https://bkusrcbotmboazzhdwxo.supabase.co";
-const SB_KEY = "sb_publishable_0LrbeEfUoZLZdArhHPIRZw_ogxJlu9T";
+// The secret key (GitHub → Settings → Secrets and variables → Actions → SB_SECRET) reaches the closed "docs" table.
+// Until it is added, the old public-key login is used (works only before supabase-security-2-lock.sql is run).
+const SB_KEY = process.env.SB_SECRET || "sb_publishable_0LrbeEfUoZLZdArhHPIRZw_ogxJlu9T";
 const VAPID_PUBLIC = "BDfsd6KRd4wqVAzJ5D6-FDB4CLIZCTt9N3L-LNoOA2GFz_i_-YhoHjs3_MPu5_t4gUaqvrnisOuL7O0yzhh2JGg";
 const ADM = "zewar";
 const APP = "https://zewarnote88-dev.github.io/Alko-Attendance/";
@@ -25,9 +27,12 @@ const wtoday = () => iso(new Date(Date.now() + 3 * 3600e3 - 8 * 3600e3));
 const dm = d => d.slice(8) + "/" + d.slice(5, 7);
 const DN = ["یەکشەمب", "دووشەمب", "سێشەمب", "چارشەمب", "پێنجشەمب", "ئەینی", "شەمبی"];
 
-const sb = createClient(SB_URL, SB_KEY, { auth: { persistSession: false } });
-const { error: ae } = await sb.auth.signInAnonymously();
-if (ae) throw ae;
+const sb = createClient(SB_URL, SB_KEY, { auth: { persistSession: false, autoRefreshToken: false } });
+if (!process.env.SB_SECRET) {
+  console.warn("SB_SECRET is not set — add it in GitHub → Settings → Secrets and variables → Actions");
+  const { error: ae } = await sb.auth.signInAnonymously();
+  if (ae) throw ae;
+}
 const MODE = process.env.MODE || "daily";
 // ===== retention: keep the current month + the 11 before it; change log 6 months =====
 async function cleanup(probe) {
