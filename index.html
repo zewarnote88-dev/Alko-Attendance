@@ -265,7 +265,49 @@ details.help>div{line-height:1.9}
  #dnx button{width:100%}
 }
 </style>
-<script>try{if(localStorage.getItem("absMig")!=="5"){Object.keys(localStorage).forEach(function(k){if(k==="absTheme"||k.indexOf("absStyle")===0)localStorage.removeItem(k)});localStorage.setItem("absMig","5")}document.documentElement.dataset.theme=localStorage.getItem("absTheme")||"light";var _s=localStorage.getItem("absStyle")||"flat";if(_s!=="glass")_s="flat";document.documentElement.dataset.style=_s;if(_s==="alko")document.documentElement.dataset.theme="dark";if(_s==="taste"){var _t=localStorage.getItem("absTColor")||"blue";document.documentElement.dataset.theme=(_t==="night"||_t==="navy")?"dark":"light";document.documentElement.dataset.font=localStorage.getItem("absFont")||"nsans";document.documentElement.dataset.fs=localStorage.getItem("absFs")||"m"}if(_s==="dash")document.documentElement.dataset.theme="light"}catch(e){document.documentElement.dataset.theme="light"}</script>
+<script>try{if(localStorage.getItem("absMig")!=="5"){Object.keys(localStorage).forEach(function(k){if(k==="absTheme"||k.indexOf("absStyle")===0)localStorage.removeItem(k)});localStorage.setItem("absMig","5")}document.documentElement.dataset.theme=localStorage.getItem("absTheme")||"light";var _s=localStorage.getItem("absStyle")||"flat";if(_s!=="glass"&&_s!=="aurora")_s="flat";if(_s==="aurora"){_s="glass";document.documentElement.dataset.aurora="1";document.documentElement.dataset.theme="dark"}document.documentElement.dataset.style=_s;if(_s==="alko")document.documentElement.dataset.theme="dark";if(_s==="taste"){var _t=localStorage.getItem("absTColor")||"blue";document.documentElement.dataset.theme=(_t==="night"||_t==="navy")?"dark":"light";document.documentElement.dataset.font=localStorage.getItem("absFont")||"nsans";document.documentElement.dataset.fs=localStorage.getItem("absFs")||"m"}if(_s==="dash")document.documentElement.dataset.theme="light"}catch(e){document.documentElement.dataset.theme="light"}</script>
+<style id="aurora">
+/* ===== 🌌 ئاورۆرا: dark glass dashboard (optional style; the others are unchanged) ===== */
+html[data-aurora="1"]{--bg:#071113;--bg2:rgba(27,42,46,.55);--card:rgba(17,30,33,.62);--tx:#eaf2f2;--mu:#8fa3a5;--bd:rgba(255,255,255,.09);--thbg:rgba(255,255,255,.05);--hl:rgba(242,112,127,.18);--bad:#ff8a96;
+ --sh:0 18px 48px rgba(0,0,0,.42);--gsolid:rgba(10,22,25,.94);--gin:rgba(6,14,16,.62);--au1:#3fd0c9;--au2:#f2707f;color-scheme:dark;background:#071113!important}
+html[data-aurora="1"] body::before{background:radial-gradient(620px 380px at 50% -6%,rgba(56,196,204,.28),transparent 66%),radial-gradient(900px 640px at 105% 105%,rgba(242,112,127,.12),transparent 62%),radial-gradient(900px 640px at -5% 55%,rgba(36,118,128,.16),transparent 62%),#071113!important}
+html[data-aurora="1"] :where(.card,.tabs,.kpi,.tile,details.help,.dfl,#cpop,.srch,.warnbox,.xact){border:1px solid rgba(255,255,255,.08)!important;border-radius:22px;background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.015)),rgba(17,30,33,.62)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 18px 48px rgba(0,0,0,.42)!important}
+html[data-aurora="1"] .top{background:rgba(5,12,14,.6)!important;border:1px solid rgba(255,255,255,.06)!important;box-shadow:0 18px 40px rgba(0,0,0,.4)!important}
+html[data-aurora="1"] .tabs button:not(.off){background:linear-gradient(180deg,#58e0d9,#2bb7bd)!important;color:#061012!important;box-shadow:0 6px 18px -6px rgba(63,208,201,.7)!important}
+html[data-aurora="1"] :is(.tile[data-k="1"],.tile[data-k="6"]){background:linear-gradient(135deg,rgba(63,208,201,.85),rgba(19,99,106,.85))!important;border:1px solid rgba(255,255,255,.18)!important;color:#061012!important}
+html[data-aurora="1"] :is(.tile[data-k="1"],.tile[data-k="6"]) :is(b,small){color:#061012!important}
+html[data-aurora="1"] :is(input,select,textarea):not([type=checkbox]):not([type=radio]){border-radius:12px}
+html[data-aurora="1"] th{color:var(--mu)!important}
+html[data-aurora="1"] #login{background:transparent}
+/* home dashboard */
+.auw{display:none}
+html[data-aurora="1"] .auw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 14px}
+html[data-aurora="1"] .auw>.auc{grid-column:span 2}
+@media (min-width:900px){html[data-aurora="1"] .auw>.auc.half{grid-column:span 1}}
+.auc{position:relative;padding:16px 16px 12px;border-radius:24px;border:1px solid rgba(255,255,255,.08);background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.015)),rgba(17,30,33,.62);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 18px 48px rgba(0,0,0,.42);overflow:hidden;min-width:0}
+.auh{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:12px}.auh b{font-size:16px;color:#eaf2f2}.auh small{color:#8fa3a5;font-size:12.5px;white-space:nowrap}
+.aub{display:flex;align-items:flex-end;gap:6px;height:170px;direction:ltr}
+.aub>div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:0}
+.aub i{display:block;width:100%;max-width:34px;border-radius:12px 12px 6px 6px;background:linear-gradient(180deg,#d77b86,#9c3f4c);min-height:4px}
+.aub>div.on i{background:linear-gradient(180deg,#ff9aa5,#e95d6e);box-shadow:0 0 18px rgba(242,112,127,.45)}
+.aub em{font-style:normal;font-size:11px;color:#8fa3a5;margin-top:6px;height:14px}
+.aub u{text-decoration:none;font-size:11px;color:#eaf2f2;margin-bottom:4px;height:14px}
+.aut{display:flex;align-items:flex-end;gap:10px;height:200px;overflow-x:auto;scrollbar-width:none;padding-top:4px}
+.aut::-webkit-scrollbar{display:none}
+.aut>div{flex:0 0 58px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.aut u{text-decoration:none;font-size:12.5px;color:#eaf2f2;margin-bottom:6px;direction:ltr}
+.aut i{display:block;width:42px;border-radius:14px;background:linear-gradient(180deg,#9ff5ef,#2bb7bd 60%,#16858b);box-shadow:0 0 22px rgba(63,208,201,.32);min-height:6px}
+.aut em{font-style:normal;font-size:11.5px;color:#8fa3a5;margin-top:8px;max-width:58px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.aul svg{display:block;width:100%;height:150px}
+.aul .lx{display:flex;justify-content:space-between;color:#8fa3a5;font-size:11.5px;margin-top:6px;direction:ltr}
+.auk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.auk>div{padding:14px 12px;border-radius:20px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);text-align:center}
+.auk span{display:block;font-size:12px;color:#8fa3a5}.auk b{font-size:26px;color:#eaf2f2;font-weight:700}
+.auk b.c1{color:#7ff0ea;text-shadow:0 0 18px rgba(63,208,201,.45)}.auk b.c2{color:#ff9aa5;text-shadow:0 0 18px rgba(242,112,127,.4)}
+.aue{color:#8fa3a5;font-size:13px;padding:24px 0;text-align:center}
+@media (max-width:700px){html[data-aurora="1"] .auw{grid-template-columns:minmax(0,1fr)}html[data-aurora="1"] .auw>.auc{grid-column:span 1}.auk{grid-template-columns:repeat(2,minmax(0,1fr))}.aub{height:140px;gap:4px}.aub u{font-size:10px}}
+html[data-aurora="1"] #hm .kpis.hk{display:none}
+</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style id="mobile-compact">
 @media (max-width:700px){
@@ -1678,7 +1720,7 @@ html[data-theme="dark"] .admbox.wlst{background:var(--card)!important}
  <div class="card gonly"><b>گوهۆڕینا پەیڤا نهێنی یا ئەدمینی (zewar)</b>
   <div class="bar" style="margin-top:8px"><input id="ap" type="password" placeholder="پەیڤا نهێنی یا نوی" autocomplete="new-password" dir="ltr"><input id="ap2" type="password" placeholder="دووبارە بنڤیسە" autocomplete="new-password" dir="ltr"><button id="apb">گوهۆڕین</button></div></div>
 </section>
-<div id="cpop" class="hide"><div class="cph"><b>🎨 ڕەنگێ پرۆگرامی</b><button id="cpx" class="off" type="button">✕</button></div><div id="csw" class="csw"></div><div class="cph cmdm" style="margin-top:12px"><b>ڕەنگێ پاشبنەمێ</b></div><div class="cmd cmdm"><button type="button" class="sec" data-m="light">☀️ ڕۆناهی</button><button type="button" class="sec" data-m="dark">🌙 تاری</button></div><div class="cph" style="margin-top:12px"><b>شێوە</b></div><div class="cmd c3" style="grid-template-columns:1fr 1fr"><button type="button" class="sec" data-s="flat">▢ ئاسایی</button><button type="button" class="sec" data-s="glass">🔮 شووشە</button></div><div class="cph" style="margin-top:12px"><b>فۆنت</b></div><div class="cmd c3 fpk"><button type="button" class="sec" data-f="nsans" style="font-family:'Noto Sans Arabic'">نۆتۆ</button><button type="button" class="sec" data-f="vazir" style="font-family:Vazirmatn">ڤەزیر</button><button type="button" class="sec" data-f="kufi" style="font-family:'Noto Kufi Arabic'">کووفی</button></div><div class="cph" style="margin-top:12px"><b>قەبارێ نڤیسینێ</b></div><div class="cmd c3 fpk"><button type="button" class="sec" data-z="s" style="font-size:12px">بچووک</button><button type="button" class="sec" data-z="m" style="font-size:14px">ناڤین</button><button type="button" class="sec" data-z="l" style="font-size:16px">مەزن</button></div><small>ئەڤ هەلبژارتنە تنێ بۆ تە یە و ل سەر ڤی ئامێری دمینیت.</small></div>
+<div id="cpop" class="hide"><div class="cph"><b>🎨 ڕەنگێ پرۆگرامی</b><button id="cpx" class="off" type="button">✕</button></div><div id="csw" class="csw"></div><div class="cph cmdm" style="margin-top:12px"><b>ڕەنگێ پاشبنەمێ</b></div><div class="cmd cmdm"><button type="button" class="sec" data-m="light">☀️ ڕۆناهی</button><button type="button" class="sec" data-m="dark">🌙 تاری</button></div><div class="cph" style="margin-top:12px"><b>شێوە</b></div><div class="cmd c3" style="grid-template-columns:1fr 1fr 1fr"><button type="button" class="sec" data-s="flat">▢ ئاسایی</button><button type="button" class="sec" data-s="glass">🔮 شووشە</button><button type="button" class="sec" data-s="aurora">🌌 ئاورۆرا</button></div><div class="cph" style="margin-top:12px"><b>فۆنت</b></div><div class="cmd c3 fpk"><button type="button" class="sec" data-f="nsans" style="font-family:'Noto Sans Arabic'">نۆتۆ</button><button type="button" class="sec" data-f="vazir" style="font-family:Vazirmatn">ڤەزیر</button><button type="button" class="sec" data-f="kufi" style="font-family:'Noto Kufi Arabic'">کووفی</button></div><div class="cph" style="margin-top:12px"><b>قەبارێ نڤیسینێ</b></div><div class="cmd c3 fpk"><button type="button" class="sec" data-z="s" style="font-size:12px">بچووک</button><button type="button" class="sec" data-z="m" style="font-size:14px">ناڤین</button><button type="button" class="sec" data-z="l" style="font-size:16px">مەزن</button></div><small>ئەڤ هەلبژارتنە تنێ بۆ تە یە و ل سەر ڤی ئامێری دمینیت.</small></div>
 <div id="ntp" class="hide"><div class="ntbox"><b>💬 بۆچی نەهاتیە؟</b><small id="ntt"></small><input id="nti" maxlength="200" autocomplete="off" placeholder="وەک: نەخۆش بوو"><div class="bar" style="margin:0"><button id="nts" type="button">پاشەکەفتکرن</button><button id="ntc" type="button" class="off">بەتالکرن</button></div></div></div>
 <div id="acp" class="hide"><form class="acbox" onsubmit="return false">
  <div class="cph"><b>👤 ئەکاونتێ من</b><button type="button" class="off" id="acx">✕</button></div>
@@ -1955,7 +1997,7 @@ const PAL={
 const ckey=()=>"absColor"+(ME&&ME.u?":"+ME.u:"");
 const skey=()=>"absStyle"+(ME&&ME.u?":"+ME.u:"");
 function setStyle(v){try{localStorage.setItem(skey(),v);localStorage.setItem("absStyle",v)}catch(x){}}
-function getStyle(){let v="flat";try{v=localStorage.getItem(skey())||localStorage.getItem("absStyle")||"flat"}catch(e){}return["flat","glass"].includes(v)?v:"flat"}
+function getStyle(){let v="flat";try{v=localStorage.getItem(skey())||localStorage.getItem("absStyle")||"flat"}catch(e){}return["flat","glass","aurora"].includes(v)?v:"flat"}
 // "نوی" style palettes, from tasteskill's library: [name, ground, surface, ink, muted, accent, accent-ink, dark, card]
 const TPAL={
  blue:["شین","#eef2f8","#e1e8f3","#0f1b33","#55627a","#1d5bd8","#ffffff",0,"#ffffff"],
@@ -1973,7 +2015,7 @@ function setTColor(c){try{localStorage.setItem(tkey(),c);localStorage.setItem("a
 const TVARS=["--bg","--bg2","--card","--tx","--mu","--bd","--thbg","--aci","--gin","--gsolid"];
 function getColor(){let c="alko";try{c=localStorage.getItem(ckey())||localStorage.getItem("absColor")||"alko"}catch(e){}return PAL[c]?c:"alko"}
 function applyColor(c){
- const sy=getStyle();document.documentElement.dataset.style=sy;if(sy==="alko")document.documentElement.dataset.theme="dark";if(sy==="dash")document.documentElement.dataset.theme="light";
+ const sy=getStyle(),AU=sy==="aurora";document.documentElement.dataset.style=AU?"glass":sy;if(AU){document.documentElement.dataset.aurora="1";document.documentElement.dataset.theme="dark"}else delete document.documentElement.dataset.aurora;if(sy==="alko")document.documentElement.dataset.theme="dark";if(sy==="dash")document.documentElement.dataset.theme="light";
  const st=document.documentElement.style;
  if(sy==="taste"){
   const k=getTColor(),T=TPAL[k];document.documentElement.dataset.theme=T[7]?"dark":"light";
@@ -1988,7 +2030,8 @@ function applyColor(c){
  TVARS.forEach(n=>st.removeProperty(n));document.querySelectorAll("#cpop .cmdm").forEach(x=>x.classList.remove("hide"));{const sw=$("csw");if(sw)sw.className="csw"}
  c=PAL[c]?c:getColor();const P=PAL[c]||PAL.alko,dk=document.documentElement.dataset.theme==="dark",a=dk?P[2]:P[1];
  st.setProperty("--ac",a[0]);st.setProperty("--ac2",a[1]);st.setProperty("--g1",P[3][0]);st.setProperty("--g2",P[3][1]);st.setProperty("--g3",P[3][2]);
- const m=document.querySelector('meta[name="theme-color"]')||document.head.appendChild(Object.assign(document.createElement("meta"),{name:"theme-color"}));m.content=sy==="flat"?(dk?"#0a0e13":"#1c2836"):P[3][1];
+ if(AU){[["--ac","#168f8a"],["--ac2","#2bb7bd"],["--g1","#0b3a40"],["--g2","#13636a"],["--g3","#2bb7bd"]].forEach(([n,v])=>st.setProperty(n,v))}
+ const m=document.querySelector('meta[name="theme-color"]')||document.head.appendChild(Object.assign(document.createElement("meta"),{name:"theme-color"}));m.content=AU?"#071113":sy==="flat"?(dk?"#0a0e13":"#1c2836"):P[3][1];
  const sw=$("csw");if(sw)sw.innerHTML=Object.entries(PAL).map(([k,v])=>`<button type="button" class="cs${k===c?" on":""}" data-c="${k}" style="background:linear-gradient(135deg,${v[3][1]},${v[3][2]})" title="${v[0]}"><span>${v[0]}</span></button>`).join("");
  document.querySelectorAll("#cpop [data-m]").forEach(b=>b.classList.toggle("on",sy!=="alko"&&sy!=="dash"&&b.dataset.m===(dk?"dark":"light")));
  document.querySelectorAll("#cpop [data-s]").forEach(b=>b.classList.toggle("on",b.dataset.s===sy));
@@ -1999,10 +2042,10 @@ $("cpx").onclick=()=>$("cpop").classList.add("hide");
 function applyFont(){const R=document.documentElement;let f="nsans",z="m";try{f=localStorage.getItem("absFont")||"nsans";z=localStorage.getItem("absFs")||"m"}catch(e){}R.dataset.font=f;R.dataset.fs=z;document.querySelectorAll("#cpop [data-f]").forEach(b=>b.classList.toggle("on",b.dataset.f===f));document.querySelectorAll("#cpop [data-z]").forEach(b=>b.classList.toggle("on",b.dataset.z===z))}
 $("cpop").addEventListener("click",e=>{e.stopPropagation();const fb=e.target.closest("[data-f]"),zb=e.target.closest("[data-z]");if(fb||zb){try{if(fb)localStorage.setItem("absFont",fb.dataset.f);if(zb)localStorage.setItem("absFs",zb.dataset.z)}catch(x){}applyFont();return}const tc=e.target.closest("[data-tc]");if(tc){setTColor(tc.dataset.tc);applyColor();return}const c=e.target.closest("[data-c]"),m=e.target.closest("[data-m]");
  if(c){try{localStorage.setItem(ckey(),c.dataset.c);localStorage.setItem("absColor",c.dataset.c)}catch(x){}applyColor(c.dataset.c)}
- if(m){if(getStyle()==="alko"||getStyle()==="dash")setStyle("flat");setTheme(m.dataset.m)}
- const sb=e.target.closest("[data-s]");if(sb){const was=getStyle();setStyle(sb.dataset.s);if((was==="alko"||was==="dash"||was==="taste")&&sb.dataset.s!=="alko"&&sb.dataset.s!=="dash"){let t="light";try{t=localStorage.getItem("absTheme")||"light"}catch(x){}setTheme(t)}else applyColor()}});
+ if(m){if(getStyle()==="alko"||getStyle()==="dash"||getStyle()==="aurora")setStyle("flat");setTheme(m.dataset.m)}
+ const sb=e.target.closest("[data-s]");if(sb){const was=getStyle();setStyle(sb.dataset.s);if((was==="alko"||was==="dash"||was==="taste"||was==="aurora")&&sb.dataset.s!=="alko"&&sb.dataset.s!=="dash"){let t="light";try{t=localStorage.getItem("absTheme")||"light"}catch(x){}setTheme(t,true)}else applyColor();try{renderHome()}catch(x){}}});
 document.addEventListener("click",()=>$("cpop").classList.add("hide"));
-document.querySelectorAll(".thb").forEach(b=>b.onclick=()=>{if(getStyle()==="taste"){setTColor(TPAL[getTColor()][7]?"blue":"night");applyColor();return}if(getStyle()==="alko"||getStyle()==="dash"){setStyle("flat");setTheme(getStyle()==="alko"?"light":"dark");return}setTheme(document.documentElement.dataset.theme==="dark"?"light":"dark")});
+document.querySelectorAll(".thb").forEach(b=>b.onclick=()=>{if(getStyle()==="taste"){setTColor(TPAL[getTColor()][7]?"blue":"night");applyColor();return}if(getStyle()==="aurora"){setStyle("flat");setTheme("light");try{renderHome()}catch(x){}return}if(getStyle()==="alko"||getStyle()==="dash"){setStyle("flat");setTheme(getStyle()==="alko"?"light":"dark");return}setTheme(document.documentElement.dataset.theme==="dark"?"light":"dark")});
 setTheme(document.documentElement.dataset.theme||"light",true);
 if(innerWidth>700)document.querySelectorAll("details.help").forEach(x=>x.open=true);
 const PERMS=[["1","📝 ڕۆژانە"],["2","📅 مانگانە"],["3","👷 کرێکار"],["4","🧭 ڕێکخستنا هەفتیێ"],["5","📊 کورتکرنا هەفتیێ"],["6","📋 غیابا هەفتیێ"]];
@@ -2538,12 +2581,35 @@ function kpiHTML(d){
 }
 document.addEventListener("click",e=>{const g=e.target.closest("#hm [data-gd]");if(g&&can("1")){DST=g.dataset.gd;DSH="";DPL="";$("t1").click();return}});
 document.addEventListener("click",e=>{const k=e.target.closest(".k[data-go]");if(k&&can(k.dataset.go))$("t"+k.dataset.go).click()});
+// 🌌 aurora home: KPIs, 14-day absence bars, most absence hours this month, 30-day overtime curve
+function auCurve(v,W,H){const n=v.length,mx=Math.max(1e-9,...v),pts=v.map((y,i)=>[i*(W/(n-1||1)),H-6-(y/mx)*(H-16)]);
+ let d=`M${pts[0][0].toFixed(1)},${pts[0][1].toFixed(1)}`;for(let i=0;i<n-1;i++){const p0=pts[i-1]||pts[i],p1=pts[i],p2=pts[i+1],p3=pts[i+2]||p2;
+  d+=` C${(p1[0]+(p2[0]-p0[0])/6).toFixed(1)},${Math.min(H-2,p1[1]+(p2[1]-p0[1])/6).toFixed(1)} ${(p2[0]-(p3[0]-p1[0])/6).toFixed(1)},${Math.min(H-2,p2[1]-(p3[1]-p1[1])/6).toFixed(1)} ${p2[0].toFixed(1)},${p2[1].toFixed(1)}`}return d}
+function auHome(d,act,ab,lv){
+ if(getStyle()!=="aurora")return"";
+ const pr=act.length?Math.round(100*(act.length-ab-lv)/act.length):0;
+ const K=`<section class="auc"><div class="auk"><div><span>کرێکار</span><b>${act.length}</b></div><div><span>ئامادە ئەڤرۆ</span><b class="c1">${Math.max(0,act.length-ab-lv)}</b></div><div><span>نەهاتی ئەڤرۆ</span><b class="c2">${ab}</b></div><div><span>ڕێژا ئامادەبوونێ</span><b>${pr}%</b></div></div></section>`;
+ if(NODU())return`<div class="auw">${K}</div>`;
+ const W=SW(),days=[];for(let i=13;i>=0;i--)days.push(addD(d,-i));
+ const cnt=days.map(x=>W.filter(w=>!outside(w,x)&&(S.abs[w.id+"_"+x]||0)>0).length),mx=Math.max(1,...cnt),avg=cnt.reduce((a,b)=>a+b,0)/days.length;
+ const B=`<section class="auc half"><div class="auh"><b>نەهاتی — 14 ڕۆژ</b><small>ناڤنجی ${avg.toFixed(1)} ل ڕۆژێ</small></div><div class="aub">${days.map((x,i)=>`<div class="${x===d?"on":""}" title="${x}: ${cnt[i]}"><u>${cnt[i]||""}</u><i style="height:${Math.max(3,Math.round(cnt[i]/mx*100))}%"></i><em>${i%3===0||x===d?+x.slice(8):""}</em></div>`).join("")}</div></section>`;
+ let T="";
+ if(ME.admin||SADM()||can("2")||can("6")){
+  const m0=d.slice(0,8)+"01",tot=W.map(w=>{let h=0;for(let x=m0;x<=d;x=addD(x,1))h+=S.abs[w.id+"_"+x]||0;return[w,h]}).filter(r=>r[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,10),tm=Math.max(1e-9,...tot.map(r=>r[1]));
+  T=`<section class="auc half"><div class="auh"><b>زێدەترین غیاب — ئەڤ مەهە</b><small>کاتژمێر</small></div>${tot.length?`<div class="aut">${tot.map(([w,h])=>`<div title="${esc(w.name)}: ${fh(h)}"><u>${fh(h)}</u><i style="height:${Math.max(4,Math.round(h/tm*140))}px"></i><em>${esc(w.name)}</em></div>`).join("")}</div>`:'<div class="aue">ئەڤ مەهە چ غیاب نینن ✨</div>'}</section>`;
+ }
+ const ds=[];for(let i=29;i>=0;i--)ds.push(addD(d,-i));
+ const ot=ds.map(x=>W.reduce((a,w)=>a+(+S.ot[w.id+"_"+x]||0),0)),sum=ot.reduce((a,b)=>a+b,0),Wd=600,Hd=150,path=auCurve(ot,Wd,Hd);
+ const L=`<section class="auc aul"><div class="auh"><b>ئیزافە — 30 ڕۆژ</b><small dir="ltr">${fh(sum)||"0:00"} h</small></div><svg viewBox="0 0 ${Wd} ${Hd}" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="aug" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fd0c9" stop-opacity=".35"/><stop offset="1" stop-color="#3fd0c9" stop-opacity="0"/></linearGradient></defs>${[.25,.5,.75].map(f=>`<line x1="0" x2="${Wd}" y1="${Hd*f}" y2="${Hd*f}" stroke="rgba(255,255,255,.07)" stroke-dasharray="4 6"/>`).join("")}<path d="${path} L${Wd},${Hd} L0,${Hd} Z" fill="url(#aug)"/><path d="${path}" fill="none" stroke="#3fd0c9" stroke-width="3" vector-effect="non-scaling-stroke" stroke-linecap="round"/></svg><div class="lx"><span>${ds[0].split("-").reverse().join("/")}</span><span>${d.split("-").reverse().join("/")}</span></div></section>`;
+ return`<div class="auw">${K}${B}${T}${L}</div>`;
+}
 function renderHome(){
  const el=$("hm");if(!el||!ME)return;
  const d=wtoday(),act=SW().filter(w=>!outside(w,d)),ab=act.filter(w=>(S.abs[w.id+"_"+d]||0)>0).length,lv=act.filter(w=>S.lv[w.id+"_"+d]).length;
  el.innerHTML=`<div class="hhi">سڵاڤ <b dir="ltr">${esc(ME.u)}</b> 👋 <small>${DN[new Date(d+"T00:00:00").getDay()]} ${d}</small></div>
  <div id="hsa">${saHTML()}</div>
  <div id="hent">${entHTML()}</div>
+ ${auHome(d,act,ab,lv)}
  <div class="kpis hk"><div class="kpi" data-gd=""><span>کرێکار</span><b>${act.length}</b></div><div class="kpi" data-gd="a"><span>نەهاتی ئەڤرۆ</span><b class="${ab?"bad":"ok"}">${ab}</b></div><div class="kpi"><span>مۆلەت ئەڤرۆ</span><b>${lv}</b></div></div>
  <div class="tiles">${HO.filter(can).map(k=>`<button class="tile" data-k="${k}"><span class="ti tc${k}">${ico(k)}</span><b>${HT[k][1]}</b><small>${HT[k][2]}</small></button>`).join("")}</div>`;
 }
@@ -3972,7 +4038,7 @@ document.querySelectorAll("#login .eye").forEach(b=>b.onclick=()=>{const i=$(b.d
 showLogin();all();load();
 if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
 // ===== new-version check: tell open pages when a newer version is published =====
-const APPV="2026.12.10-2";document.querySelectorAll(".appvl").forEach(x=>x.textContent="v"+APPV);
+const APPV="2026.12.10-3";document.querySelectorAll(".appvl").forEach(x=>x.textContent="v"+APPV);
 // new version check: the page URL can be served stale by GitHub's CDN for ~10 min after an update,
 // so updates load through a unique URL; at start-up / when the app comes back to the screen it updates by itself.
 try{if(/[?&]v=\d/.test(location.search))history.replaceState(null,"",location.pathname+location.hash)}catch(e){}
