@@ -1756,62 +1756,87 @@ function sbDB(sb){
  let ready=null;const pend={},stale={};
  // while our own writes to a path are in flight, ignore echoes for it (they can be older than what we show);
  // when the last write finishes, re-read that row once so changes by others are not lost.
- const track=async(p,fn)=>{pend[p]=(pend[p]||0)+1;try{return await fn()}finally{if(!--pend[p]){delete pend[p];if(stale[p]){delete stale[p];try{const {data}=await sb.from("docs").select("path,data").eq("path",p).maybeSingle();if(data&&!pend[p]){cache.set(p,data.data);notify(p)}}catch(e){}}}}};
+ const call=async(fn,args)=>{const {data,error}=await sb.rpc(fn,Object.assign({p_token:TOK},args||{}));if(error){if(error.code==="28000")authLost();throw error}return data};
+ const track=async(p,fn)=>{pend[p]=(pend[p]||0)+1;try{return await fn()}finally{if(!--pend[p]){delete pend[p];if(stale[p]){delete stale[p];try{const x=await call("alko_get",{p_path:p});if(x!=null&&!pend[p]){cache.set(p,x);notify(p)}}catch(e){}}}}};
  let from=LOADF0(),loading=null;
  const loadFrom=d=>{d=d<KEEPF()?KEEPF():d;if(d>=from)return Promise.resolve(false);if(loading)return loading;const to=from;
-  return loading=(async()=>{try{const R=await Promise.all([sb.from("docs").select("path,data").gte("path","days/"+d).lt("path","days/"+to),sb.from("docs").select("path,data").gte("path","weeks/"+addD(d,-7)).lt("path","weeks/"+addD(to,-7))]);
-   R.forEach(r=>{if(r.error)throw r.error;r.data.forEach(x=>{if(!pend[x.path])cache.set(x.path,x.data)})});from=d;notifyAll();return true}finally{loading=null}})()};
+  return loading=(async()=>{try{const R=await Promise.all([call("alko_range",{p_lo:"days/"+d,p_hi:"days/"+to}),call("alko_range",{p_lo:"weeks/"+addD(d,-7),p_hi:"weeks/"+addD(to,-7)})]);
+   R.forEach(r=>{(r||[]).forEach(x=>{if(!pend[x.path])cache.set(x.path,x.data)})});from=d;notifyAll();return true}finally{loading=null}})()};
+ // changes by others: ask the server every few seconds what changed since the last answer
+ let since=null,polling=false;
+ const apply=r=>{if(!r||!r.path||/^(log|bak|push)\//.test(r.path))return;if(pend[r.path]){stale[r.path]=1;return}
+  if(cache.has(r.path)&&JSON.stringify(cache.get(r.path))===JSON.stringify(r.data))return;cache.set(r.path,r.data);notify(r.path)};
+ const poll=async()=>{if(polling||!TOK||since===null)return;polling=true;try{const r=await call("alko_since",{p_since:since});since=r.now;(r.rows||[]).forEach(apply)}catch(e){console.error(e)}finally{polling=false}};
+ setInterval(()=>{if(document.visibilityState!=="hidden")poll()},6000);
+ document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")poll()});
  const init=()=>ready||(ready=(async()=>{
-  sb.channel("docs-live").on("postgres_changes",{event:"*",schema:"public",table:"docs"},pl=>{
-   if(pl.eventType==="DELETE"){const p=pl.old&&pl.old.path;if(p&&cache.has(p)){cache.delete(p);notify(p)}return}
-   const r=pl.new;if(!r||!r.path||/^(log|bak|push)\//.test(r.path))return;if(pend[r.path]){stale[r.path]=1;return}cache.set(r.path,r.data);notify(r.path);
-  }).subscribe();
   // at start only the current + previous month are downloaded; older months come on demand (loadFrom)
   const fresh=(async()=>{
-   const qs=[sb.from("docs").select("path,data").not("path","like","log/%").not("path","like","bak/%").not("path","like","push/%").not("path","like","days/%").not("path","like","weeks/%"),
-    sb.from("docs").select("path,data").gte("path","days/"+from).lt("path","days/9999-99-99"),
-    sb.from("docs").select("path,data").gte("path","weeks/"+addD(from,-7)).lt("path","weeks/9999-99-99")];
-   const R=await Promise.all(qs);R.forEach(r=>{if(r.error)throw r.error});
-   const seen=new Set();R.forEach(r=>r.data.forEach(x=>{seen.add(x.path);if(!pend[x.path])cache.set(x.path,x.data)}));
+   const L=await call("alko_load",{p_days_from:from,p_weeks_from:addD(from,-7)});since=L.now;
+   const seen=new Set();(L.rows||[]).forEach(x=>{seen.add(x.path);if(!pend[x.path])cache.set(x.path,x.data)});
    [...cache.keys()].forEach(p=>{if(seen.has(p)||pend[p])return;const m=p.match(/^(days|weeks)\/(\d{4}-\d{2}-\d{2})$/);if(!m||m[2]>=(m[1]==="days"?from:addD(from,-7))||m[2]<KEEPF())cache.delete(p)});
   })();
   const old=await Promise.race([IDB.get("docs"),new Promise(r=>setTimeout(()=>r(null),1500))]);
   if(Array.isArray(old)&&old.length){old.forEach(([p,d])=>{const m=p.match(/^(days|weeks)\/(\d{4}-\d{2}-\d{2})$/);if(m&&m[2]<KEEPF())return;if(!cache.has(p))cache.set(p,d)});CACHED=true;fresh.then(()=>{CACHED=false;notifyAll();try{netInfo()}catch(e){}},e=>console.error(e));return}
   await fresh;persist();
  })());
- const chk=({error})=>{if(error)throw error};
  const doc=p=>({
   onSnapshot(cb,fail){subs.push({t:"d",k:p,cb});init().then(()=>cb(docSnap(p)),fail)},
   async get(){await init();return docSnap(p)},
   async set(data,o){
-   if(o&&o.merge){cache.set(p,dmerge(cache.get(p)||{},data));notify(p);await track(p,async()=>chk(await sb.rpc("merge_doc",{p_path:p,p_data:data})))}
-   else{cache.set(p,data);notify(p);await track(p,async()=>chk(await sb.from("docs").upsert({path:p,data,updated_at:new Date().toISOString()})))}
+   if(o&&o.merge){cache.set(p,dmerge(cache.get(p)||{},data));notify(p);await track(p,()=>call("alko_merge",{p_path:p,p_data:data}))}
+   else{cache.set(p,data);notify(p);await track(p,()=>call("alko_put",{p_path:p,p_data:data}))}
   }
  });
  // side storage (logs, backups): not cached, not loaded at start
- const put=async(p,data)=>chk(await sb.from("docs").upsert({path:p,data,updated_at:new Date().toISOString()}));
- const list=async(prefix,cols,n)=>{const {data,error}=await sb.from("docs").select(cols||"path,data").like("path",prefix+"%").order("path",{ascending:false}).limit(n||1000);if(error)throw error;return data||[]};
- const getRaw=async p=>{const {data,error}=await sb.from("docs").select("path,data").eq("path",p).maybeSingle();if(error)throw error;return data&&data.data};
+ const put=async(p,data)=>{await call("alko_put",{p_path:p,p_data:data})};
+ // cols like "path,at:data->>at,by:data->>by" → only those top-level values (no big data)
+ const list=async(prefix,cols,n)=>{const ks=!cols||cols==="path,data"?null:cols.split(",").slice(1).map(c=>c.split(":")[0]);return(await call("alko_list",{p_prefix:prefix,p_keys:ks,p_n:n||1000}))||[]};
+ const getRaw=async p=>(await call("alko_get",{p_path:p}))||null;
  return{put,list,getRaw,loadFrom,loadedFrom:()=>from,loading:()=>!!loading,doc,collection:c=>({onSnapshot(cb,fail){subs.push({t:"c",k:c,cb});init().then(()=>cb(colSnap(c)),fail)}})};
 }
+// login lives on the server: the browser only keeps a session token (never a password hash)
+let TOK=null,STAT=null,AUTH=null,LIVE=false;
+const tokGet=()=>{try{return sessionStorage.getItem("alkoTok")||localStorage.getItem("alkoTok")}catch(e){return null}};
+const tokSet=(t,long)=>{try{sessionStorage.removeItem("alkoTok");localStorage.removeItem("alkoTok");if(t)(long?localStorage:sessionStorage).setItem("alkoTok",t)}catch(e){}};
+try{localStorage.removeItem("absRem")}catch(e){}
+function authLost(){if(authLost.d)return;authLost.d=1;tokSet(null);TOK=null;if(ME){IDB.del("docs").finally(()=>location.reload())}else{authLost.d=0;showLogin()}}
 async function sbInit(){
  if(!window.supabase)throw{code:"no-sdk"};
- const sb=supabase.createClient(SB_URL,SB_KEY);
- const {data:{session}}=await sb.auth.getSession();
- if(!session){const {error}=await sb.auth.signInAnonymously();if(error)throw error}
+ const sb=supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});
+ const rpc=async(fn,args)=>{const {data,error}=await sb.rpc(fn,args||{});if(error){if(error.code==="28000"&&TOK)authLost();throw error}return data};
+ AUTH={
+  status:()=>rpc("alko_status"),
+  login:(u,p,long)=>rpc("alko_login",{p_u:u,p_pw:p,p_long:!!long}),
+  setup:(p,long)=>rpc("alko_setup",{p_pw:p,p_long:!!long}),
+  me:()=>rpc("alko_me",{p_token:TOK}),
+  logout:()=>rpc("alko_logout",{p_token:TOK}),
+  check:(who,pw)=>rpc("alko_check",{p_token:TOK,p_who:who,p_pw:pw}),
+  updateSelf:(cur,nu,np)=>rpc("alko_update_self",{p_token:TOK,p_cur:cur,p_newu:nu,p_newpw:np}),
+  adminPw:p=>rpc("alko_admin_pw",{p_token:TOK,p_pw:p})
+ };
  return sbDB(sb);
 }
+const setMe=me=>{ME=me&&me.admin?{u:ADM,admin:true}:me};
+const pwErr=e=>e&&e.message==="too_many"?"گەلەک جاران پەیڤا نهێنی خەلەت هاتە نڤیسین. 15 خولەکان چاڤەڕێ بە.":null;
 async function load(){
- try{DB=await sbInit()}catch(e){
+ try{DB=await sbInit();STAT=await AUTH.status()}catch(e){
   console.error(e);
   const c=e&&(e.code||e.message)||"";
-  $("lgt").textContent=c==="no-sdk"?"ئینتەرنێت نینە. ئینتەرنێتێ پشکنە و پەیجێ دووبارە ڤەکە.":/anonymous/i.test(c)?"ل Supabase «Allow anonymous sign-ins» چالاک نەکریە.":"پەیوەندی ب Supabase ڤە سەرنەکەفت ("+c+"). پەیجێ دووبارە ڤەکە.";
+  $("lgt").textContent=c==="no-sdk"?"ئینتەرنێت نینە. ئینتەرنێتێ پشکنە و پەیجێ دووبارە ڤەکە.":/PGRST202|alko_status/.test(c+" "+(e&&e.message||""))?"کۆدا SQL یا پاراستنێ (supabase-security-1.sql) ل Supabase نەهاتیە Run کرن.":"پەیوەندی ب Supabase ڤە سەرنەکەفت ("+c+"). پەیجێ دووبارە ڤەکە.";
   return;
  }
- startLive();
+ TOK=tokGet();
+ if(TOK){
+  try{const me=await AUTH.me();if(me){setMe(me);$("lgt").textContent="⏳ داتا دهێنە ئینان…";startLive();return}}
+  catch(e){if(!(e&&e.code==="28000")){console.error(e);$("lgt").textContent="پەیوەندی ب Supabase ڤە سەرنەکەفت. ئینتەرنێتێ پشکنە و پەیجێ دووبارە ڤەکە.";return}}
+  TOK=null;tokSet(null);
+ }
+ showLogin();
 }
 function netInfo(){const n=$("net");if(n){n.innerHTML=DB?'<i class="dot"></i><em> ئۆنلاین</em>':"💾<em> تەنێ ل سەر ڤی ئامێری</em>";n.title=DB?"داتا ل سەر ئینتەرنێتێ دهێتە پاشکەفتکرن و هەمی بەکارهێنەر دبینن":"داتا تەنێ د ڤی براوسەری دا دهێتە پاشکەفتکرن"}}
 function startLive(){
+ if(LIVE)return;LIVE=true;
  const got={c:0,d:0,w:0};
  let FAILED=false;const tm=setTimeout(()=>{if(!READY&&!FAILED)$("lgt").textContent="هێشتا پەیوەندی ب داتایێ ڤە نەبوویە. ئینتەرنێتێ پشکنە."},10000);
  const fail=e=>{console.error(e);FAILED=true;const c=e&&e.code||"";const t=/^(42501|42P01|PGRST20[0-9])$/.test(c)||/docs/.test(e&&e.message||"")?"خشتەیێ docs ل Supabase نینە یان دەستهەلات نە دروستن. کۆدا SQL ل SQL Editor دووبارە Run بکە. ("+c+")":"پەیوەندی ب داتایێ ڤە سەرنەکەفت ("+(c||e&&e.message||"")+"). پەیجێ دووبارە ڤەکە.";msg(t);$("lgt").textContent=t};
@@ -1847,10 +1872,9 @@ function startLive(){
 }
 function refreshMe(){
  if(!ME)return;
- const r=remGet();if(r&&r.u===ME.u&&hOf(ME.u)!==r.h){remSet(null);ses("");ME=null;showLogin();return}
- if(ME.admin){if(!S.admin){ses("");ME=null;showLogin()}return}
+ if(ME.admin){if(!S.admin)authLost();return}
  const x=S.users.find(v=>v.u===ME.u);
- if(!x){ses("");remSet(null);ME=null;showLogin();return}
+ if(!x){authLost();return}
  if(!!x.nod!==!!ME.nod){location.reload();return}const ch=JSON.stringify(x.perms)!==JSON.stringify(ME.perms)||!!x.noFri!==!!ME.noFri||(x.sec||"")!==(ME.sec||"")||!!x.sadm!==!!ME.sadm||JSON.stringify(x.pls||[])!==JSON.stringify(ME.pls||[]);ME=x;if(ch)enter();
 }
 let LASTF=0;document.addEventListener("focusin",e=>{if(/^(INPUT|TEXTAREA)$/.test(e.target.tagName)&&e.target.type!=="checkbox")LASTF=Date.now()});
@@ -1991,44 +2015,40 @@ const fwin=()=>{const n=new Date(),g=n.getDay();return g===5||(g===6&&n.getHours
 const can=k=>!!ME&&!(k==="4"&&!isShiftSec())&&(FRU()?(k==="1"&&!!fwin()):(k==="0"||ME.admin||SADM()||(k!=="7"&&(ME.perms||[]).includes(k))));
 const rnd=()=>{try{return[...crypto.getRandomValues(new Uint8Array(16))].map(x=>x.toString(16).padStart(2,"0")).join("")}catch(e){return Math.random().toString(36).slice(2)+Date.now().toString(36)}};
 async function hsh(salt,pw){const t=new TextEncoder().encode(salt+":"+pw);try{const b=await crypto.subtle.digest("SHA-256",t);return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}catch(e){let h=2166136261;for(const c of t){h^=c;h=Math.imul(h,16777619)>>>0}return"f"+h.toString(16)}}
-const ses=(v)=>{try{if(v===undefined)return sessionStorage.getItem("absUser");if(v)sessionStorage.setItem("absUser",v);else sessionStorage.removeItem("absUser")}catch(e){return null}};
-const remGet=()=>{try{return JSON.parse(localStorage.getItem("absRem")||"null")}catch(e){return null}};
-const remSet=v=>{try{v?localStorage.setItem("absRem",JSON.stringify(v)):localStorage.removeItem("absRem")}catch(e){}};
-const hOf=u=>u===ADM?(S.admin&&S.admin.h):((S.users.find(x=>x.u===u)||{}).h);
 function gate(){
- let u=ME&&ME.u;
- if(!u){const r=remGet();if(r&&r.u&&r.h&&hOf(r.u)===r.h)u=r.u;else if(r)remSet(null)}
+ const u=ME&&ME.u;
  ME=u===ADM&&S.admin?{u:ADM,admin:true}:(S.users.find(x=>x.u===u)||null);
- if(ME)enter();else showLogin();
+ if(ME)enter();else authLost();
 }
 function showLogin(){
  document.body.classList.add("locked");
- const setup=READY&&!S.admin;
- $("lb").disabled=!READY;$("lb").style.opacity=READY?"":".6";
+ const setup=!!STAT&&!STAT.admin;
+ $("lb").disabled=!STAT;$("lb").style.opacity=STAT?"":".6";
  $("lp2w").classList.toggle("hide",!setup);
- $("lgt").textContent=!READY?"چاڤەڕێ بە...":setup?"جارا ئێکێ: پەیڤەکا نهێنی بۆ ئەدمینی (zewar) دابنە (4 پیت یان پتر).":"بۆ چوونەژوورێ ناڤ و پەیڤا نهێنی بنڤیسە";
+ $("lgt").textContent=!STAT?"چاڤەڕێ بە...":setup?"جارا ئێکێ: پەیڤەکا نهێنی بۆ ئەدمینی (zewar) دابنە (4 پیت یان پتر).":"بۆ چوونەژوورێ ناڤ و پەیڤا نهێنی بنڤیسە";
  const clr=()=>{if(setup){$("lu").value=ADM;$("lu").readOnly=true}else{$("lu").readOnly=false;$("lu").value=""}$("lp").value="";$("lp2").value=""};clr();setTimeout(clr,300);
  $("lb").innerHTML="<span>"+(setup?"دانان و چوونەژوور":"چوونەژوور")+"</span><b>←</b>";
  setTimeout(()=>(setup?$("lp"):$("lu")).focus(),50);
 }
 $("lb").onclick=async()=>{
- if(!READY)return;
- const u=$("lu").value.trim().toLowerCase(),p=$("lp").value,er=t=>{$("le").textContent=t};er("");
- if(!S.admin){
-  if(p.length<4)return er("پەیڤا نهێنی دڤێت 4 پیت یان پتر بن");
-  if(p!==$("lp2").value)return er("هەردوو پەیڤێن نهێنی نە وەک ئێکن");
-  const salt=rnd();S.admin={salt,h:await hsh(salt,p)};await save();ME={u:ADM,admin:true};
- }else if(u===ADM){
-  if(await hsh(S.admin.salt,p)!==S.admin.h)return er("ناڤ یان پەیڤا نهێنی خەلەتە");
-  ME={u:ADM,admin:true};
- }else{
-  const x=S.users.find(v=>v.u===u);
-  if(!x||await hsh(x.salt,p)!==x.h)return er("ناڤ یان پەیڤا نهێنی خەلەتە");
-  ME=x;
- }
- ses(ME.u);remSet($("lrm").checked?{u:ME.u,h:hOf(ME.u)}:null);$("lp").value="";$("lp2").value="";enter();
+ if(!STAT||$("lb").dataset.busy)return;
+ const u=$("lu").value.trim().toLowerCase(),p=$("lp").value,long=$("lrm").checked,er=t=>{$("le").textContent=t};er("");
+ let r=null;$("lb").dataset.busy=1;
+ try{
+  if(!STAT.admin){
+   if(p.length<4)return er("پەیڤا نهێنی دڤێت 4 پیت یان پتر بن");
+   if(p!==$("lp2").value)return er("هەردوو پەیڤێن نهێنی نە وەک ئێکن");
+   r=await AUTH.setup(p,long);STAT.admin=true;
+  }else{
+   if(!u||!p)return er("ناڤ و پەیڤا نهێنی بنڤیسە");
+   r=await AUTH.login(u,p,long);if(!r)return er("ناڤ یان پەیڤا نهێنی خەلەتە");
+  }
+ }catch(e){console.error(e);return er(pwErr(e)||"چوونەژوور سەرنەکەفت. ئینتەرنێتێ پشکنە.")}
+ finally{delete $("lb").dataset.busy}
+ TOK=r.token;tokSet(TOK,long);setMe(r.me);$("lp").value="";$("lp2").value="";
+ if(READY)gate();else{$("lgt").textContent="⏳ داتا دهێنە ئینان…";$("lb").disabled=true;startLive()}
 };
-$("lo").onclick=()=>{const wasN=NODU();ses("");remSet(null);ME=null;if(wasN){location.reload();return}renderAW();$("lu").value="";showLogin()};
+$("lo").onclick=async()=>{try{if(TOK)await AUTH.logout()}catch(e){}tokSet(null);TOK=null;ME=null;try{await IDB.del("docs")}catch(e){}location.reload()};
 // ===== phone bottom bar for the "نوی" style: up to 5 slots, the rest in a sheet =====
 const TSHORT={0:"سەرەکی",1:"ڕۆژانە",2:"مانگانە",3:"کرێکار",4:"ڕێکخستن",5:"کورتی",6:"غیاب",7:"ئەدمین"},TPRI=["0","1","6","5","2","4","3","7"];
 function secRow(){const sel=$("secsel"),top=document.querySelector("header.top");if(!sel||!top)return;const ph=innerWidth<=700;let bar=$("secbar");
@@ -2458,17 +2478,18 @@ $("acs").onclick=async()=>{
  const er=t=>{$("ace").textContent=t};er("");if(!ME)return;
  const cur=$("acc").value,np=$("acn").value,np2=$("acn2").value,nu=ME.admin?ADM:$("acu").value.trim().toLowerCase();
  const rec=ME.admin?S.admin:S.users.find(v=>v.u===ME.u);if(!rec)return er("ئەکاونت نەهاتە دیتن");
- if(await hsh(rec.salt,cur)!==rec.h)return er("پەیڤا نهێنی یا نوکە خەلەتە");
+ if(!cur)return er("پەیڤا نهێنی یا نوکە بنڤیسە");
  if(!ME.admin){if(nu.length<2)return er("ناڤ دڤێت 2 پیت یان پتر بن");if(nu===ADM||S.users.some(v=>v.u===nu&&v!==rec))return er("ئەڤ ناڤە بەری نوکە هەیە")}
  if(np||np2){if(np.length<4)return er("پەیڤا نهێنی دڤێت 4 پیت یان پتر بن");if(np!==np2)return er("هەردوو پەیڤێن نهێنی یێن نوی نە وەک ئێکن")}
  if(nu===ME.u&&!np)return er("چ گوهۆڕین نەهاتنە کرن");
  const old=ME.u;
- if(np){const salt=rnd(),h=await hsh(salt,np);if(ME.admin)S.admin={salt,h};else{rec.salt=salt;rec.h=h}}
- if(nu!==old){rec.u=nu;["by","bo","bl","bp"].forEach(m=>{for(const k in S[m])if(S[m][k]===old)S[m][k]=nu})}
- if(!ME.admin)ME=rec;ses(ME.u);{const r=remGet();if(r)remSet({u:ME.u,h:hOf(ME.u)})}
+ try{await AUTH.updateSelf(cur,ME.admin?"":nu,np||"")}
+ catch(e){console.error(e);return er(e&&e.code==="28P01"?"پەیڤا نهێنی یا نوکە خەلەتە":e&&e.code==="23505"?"ئەڤ ناڤە بەری نوکە هەیە":pwErr(e)||"سەرنەکەفت. ئینتەرنێتێ پشکنە.")}
+ if(nu!==old){rec.u=nu;const b=BASE&&(BASE.users||[]).find(v=>v.u===old);if(b)b.u=nu;["by","bo","bl","bp"].forEach(m=>{for(const k in S[m])if(S[m][k]===old)S[m][k]=nu})}
+ if(!ME.admin)ME=rec;
  await save();closeAcc();enter();msg("✅ ئەکاونتێ تە هاتە نویکرن"+(nu!==old?" — ناڤێ نوی: "+nu:""));
 };
-$("apb").onclick=async()=>{if(!ME||!ME.admin)return msg("تنێ ئەدمینێ گشتی (zewar)");const p=$("ap").value;if(p.length<4)return msg("پەیڤا نهێنی دڤێت 4 پیت یان پتر بن");if(p!==$("ap2").value)return msg("هەردوو پەیڤێن نهێنی نە وەک ئێکن");const salt=rnd();S.admin={salt,h:await hsh(salt,p)};{const r=remGet();if(r&&r.u===ADM)remSet({u:ADM,h:S.admin.h})}$("ap").value="";$("ap2").value="";await save();msg("پەیڤا نهێنی یا ئەدمینی هاتە گوهۆڕین")};
+$("apb").onclick=async()=>{if(!ME||!ME.admin)return msg("تنێ ئەدمینێ گشتی (zewar)");const p=$("ap").value;if(p.length<4)return msg("پەیڤا نهێنی دڤێت 4 پیت یان پتر بن");if(p!==$("ap2").value)return msg("هەردوو پەیڤێن نهێنی نە وەک ئێکن");try{await AUTH.adminPw(p)}catch(e){console.error(e);return msg("سەرنەکەفت. ئینتەرنێتێ پشکنە.")}$("ap").value="";$("ap2").value="";msg("پەیڤا نهێنی یا ئەدمینی هاتە گوهۆڕین")};
 // search normaliser: Arabic and Kurdish keyboards write the same names with different letters
 const nq=x=>String(x||"").replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632).replace(/[۰-۹]/g,c=>c.charCodeAt(0)-1776).replace(/[يىێ]/g,"ی").replace(/ك/g,"ک").replace(/[ةەھ]/g,"ه").replace(/[أإآٱ]/g,"ا").replace(/ڕ/g,"ر").replace(/ۆ/g,"و").replace(/ڵ/g,"ل").replace(/ڤ/g,"ف").replace(/ؤ/g,"و").replace(/[\u064B-\u065F\u0640\u200c\u200d\u200f\u200e]/g,"").replace(/\s+/g," ").toLowerCase().trim();
 // ===== sections (قاعة الصبغ = shift section; others = day sections) =====
@@ -2855,7 +2876,8 @@ const dwClose=v=>{$("dwp").classList.add("hide");$("dwpw").value="";const r=ASKR
 $("dwx").onclick=()=>dwClose(false);$("dwx2").onclick=()=>dwClose(false);$("dwp").addEventListener("click",e=>{if(e.target.id==="dwp")dwClose(false)});
 $("dws").onclick=async()=>{
  const pw=$("dwpw").value;if(!pw){$("dwe").textContent="پەیڤا نهێنی بنڤیسە";return}
- const okA=S.admin&&S.admin.h&&await hsh(S.admin.salt,pw)===S.admin.h,okS=(SADM()||ASKSELF)&&!!ME.h&&await hsh(ME.salt,pw)===ME.h;if(!okA&&!okS){$("dwe").textContent=ASKSELF?"پەیڤا نهێنی خەلەتە":"پەیڤا نهێنی یا ئەدمینی خەلەتە";$("dwpw").select();return}
+ let okA=false,okS=false;try{okA=!!await AUTH.check("admin",pw);if(!okA&&(SADM()||ASKSELF))okS=!!await AUTH.check("self",pw)}catch(e){console.error(e);$("dwe").textContent=pwErr(e)||"پشکنین سەرنەکەفت. ئینتەرنێتێ پشکنە.";return}
+ if(!okA&&!okS){$("dwe").textContent=ASKSELF?"پەیڤا نهێنی خەلەتە":"پەیڤا نهێنی یا ئەدمینی خەلەتە";$("dwpw").select();return}
  dwClose(true);
 };
 const show=n=>{["0","1","2","3","4","5","6","7"].forEach(k=>{$("p"+k).classList.toggle("hide",k!==n);$("t"+k).classList.toggle("off",k!==n)});try{const mb=$("tmore");if(mb)mb.classList.toggle("off",!$("t"+n).classList.contains("tx"))}catch(e){}placeQ(n);rp(n);if(n==="7")try{renderAdminX()}catch(e){console.error(e)}};

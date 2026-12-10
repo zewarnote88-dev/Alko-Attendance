@@ -29,6 +29,7 @@ jobs:
       - run: node .github/notify/notify.mjs
         env:
           VAPID_PRIVATE: ${{ secrets.VAPID_PRIVATE }}
+          SB_SECRET: ${{ secrets.SB_SECRET }}
           TEST: ${{ inputs.test }}
           CODE: ${{ inputs.code }}
           MODE: ${{ github.event_name == 'schedule' && (github.event.schedule == '17 6 * * *' && 'daily' || 'shift') || inputs.mode }}
