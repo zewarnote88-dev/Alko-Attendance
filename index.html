@@ -2092,7 +2092,7 @@ async function hsh(salt,pw){const t=new TextEncoder().encode(salt+":"+pw);try{co
 function gate(){
  const u=ME&&ME.u;
  ME=u===ADM&&S.admin?{u:ADM,admin:true}:(S.users.find(x=>x.u===u)||null);
- if(ME)enter();else authLost();
+ if(ME){enter();setTimeout(()=>{try{fixEnds()}catch(e){console.error(e)}},1500)}else authLost();
 }
 function showLogin(){
  document.body.classList.add("locked");
@@ -2242,7 +2242,7 @@ $("imv").addEventListener("click",async e=>{
   else if(x.t==="o"){S.ot[k]=Math.min(+x.h||0,24);S.bo[k]="Excel"}
   else if(x.t==="p"){S.pr[k]=1;delete S.abs[k];delete S.lv[k];delete S.lw[k];S.bp[k]="Excel"}
  });
- R.ends.forEach(([w,e])=>{const t=w._new?made.get(w.id):w;if(t){t.end=e;t.endBy=(ME&&ME.u||"")+" · Excel";t.endAt=new Date().toISOString()}});
+ R.ends.forEach(([w,e])=>{const t=w._new?made.get(w.id):w;if(t){const e1=streakEnd(t,e);t.end=e1;if(e1<e)t.endAuto=e;t.endBy=(ME&&ME.u||"")+" · Excel";t.endAt=new Date().toISOString()}});
  NOSTAMP=true;try{await save()}finally{NOSTAMP=false}
  IMP=null;renderImp();all();msg(`✅ ${R.ops.length} داتا ژ Excel هاتنە ئینان${made.size?` و ${made.size} کرێکارێن نوی هاتنە زێدەکرن`:""}${R.ends.length?` · ${R.ends.length} کرێکار کار هێلاینە`:""}`);
 });
@@ -2424,7 +2424,7 @@ function cmpCalc(pg){
   const code=ccode(r[map.code]),w=byCode.get(code);seen.add(code);
   const tn=cnum(r[map.net]),ta=map.abs>=0?Math.abs(cnum(r[map.abs])):null,to=map.ot>=0?cnum(r[map.ot]):null,nm=String(r[map.name]??"");
   if(!w){R.push({st:"x",code,name:nm,tn,ta,to});return}
-  if(pg==="m"&&autoLeft(w,P.days[0],P.days[P.days.length-1]))return;
+  if(pg==="m"&&((w.end&&w.end<P.days[0])||autoLeft(w,P.days[0],P.days[P.days.length-1])))return;
   const inS=secOf(w)===mySec()&&inR(w,P.days[0],P.days[P.days.length-1]);
   const O=ours(w),diff=O.n-tn;
   R.push({st:!inS?"s":Math.abs(diff)<0.01?"ok":"d",w,code,name:w.name,O,tn,ta,to,diff});
@@ -2877,9 +2877,10 @@ $("dl").addEventListener("click",e=>{
  const w=S.workers.find(x=>x.id===b.dataset.id),d=$("dt").value;if(!w)return;
  askAdm("🚪 کار هێلا",`<b>${esc(w.name)}</b>${w.code?` (کۆد ${esc(w.code)})`:""} ژ ڕۆژا <b dir="ltr">${d.slice(5).split("-").reverse().join("/")}</b> کار هێلا؟<br><small>ناڤێ تە دێ ل سەر کورتیا هەفتیێ دیار بیت کو تە ئەڤ تۆمار کریە.</small>`,"🚪 بەلێ، کار هێلا",true).then(ok=>{if(!ok)return;
  const x=new Date(d+"T00:00:00");x.setDate(x.getDate()-1);
- w.end=iso(x);w.endBy=ME.u;w.endAt=new Date().toISOString();
+ const e0=iso(x),e1=streakEnd(w,e0);
+ w.end=e1;w.endBy=ME.u;w.endAt=new Date().toISOString();if(e1<e0)w.endAuto=e0;
  save();all();
- msg("«"+w.name+"» کار هێلا ژ ڕۆژا "+d+". بۆ زڤڕاندنێ: پەرەیا «👷 کرێکار» ← ڕۆژا دەرکەتنێ ڤالا بکە.")});
+ msg("«"+w.name+"» کار هێلا ژ ڕۆژا "+addD(e1,1)+(e1<e0?" (ژ وێ ڕۆژێ ئیدی نەهاتیە، نە ژ "+d+")":"")+". بۆ زڤڕاندنێ: پەرەیا «👷 کرێکار» ← ڕۆژا دەرکەتنێ ڤالا بکە.")});
 });
 function lwCell(w,d){
  const k=w.id+"_"+d,h=S.lw[k];
@@ -2907,7 +2908,7 @@ function MR(){const v=$("mo").value||wtoday().slice(0,7),[y,m]=v.split("-").map(
 function autoLeft(w,a,b){
  if(!a||(w.keepM||[]).includes(a))return false;const t=wtoday(),e=b<t?b:t;if(e<a)return false;let full=0;
  for(let d=a;d<=e;d=addD(d,1)){const k=w.id+"_"+d;if(outside(w,d)){full++;continue}
-  if(S.pr[k]||S.lv[k]||S.lw[k]||otOf(w,d)>0)return false;const v=S.abs[k]||0;if(v>0&&!fullAbs(w,d))return false;if(v>0)full++}
+  if(S.lv[k]&&!S.pr[k]&&!S.lw[k]&&!(otOf(w,d)>0))continue;if(S.pr[k]||S.lw[k]||otOf(w,d)>0)return false;const v=S.abs[k]||0;if(v>0&&!fullAbs(w,d))return false;if(v>0)full++}
  if(!full)return false;
  let p=addD(a,-1),i=0;while(i<7&&!outside(w,p)&&!(S.abs[w.id+"_"+p]>0)&&dayOff(w,p)){p=addD(p,-1);i++}
  return outside(w,p)||fullAbs(w,p)}
@@ -3894,6 +3895,22 @@ $("mpdf").onclick=async()=>{
 // ===== Absence report PDF (weekly 2+ days / monthly >2 days) =====
 // an absence counts as a day only when it is more than (day length − 1) hours, e.g. more than 7 hours for an 8-hour worker
 const fullAbs=(w,d)=>!outside(w,d)&&!S.lv[w.id+"_"+d]&&(S.abs[w.id+"_"+d]||0)>dayH(w)-1;
+// A worker who left: the run of days just before the leave date in which he never came (full absences, with
+// leave days or days off in between) is part of "left work" too. Returns the corrected last working day.
+function streakEnd(w,e){
+ if(!e)return e;let d=e,first=null;
+ for(let i=0;i<70;i++){const k=w.id+"_"+d;if(w.start&&d<w.start)break;
+  if(S.pr[k]||S.lw[k]||otOf(w,d)>0)break;
+  if(!S.lv[k]&&(S.abs[k]||0)>dayH(w)-1)first=d;else if(!S.lv[k]&&!dayOff(w,d))break;
+  d=addD(d,-1)}
+ return first?addD(first,-1):e;
+}
+// fix existing leavers once per session (admin / section admin): move the leave date back over that run
+function fixEnds(){
+ if(!ADMQ()||fixEnds.d)return;fixEnds.d=1;const lim=addD(wtoday(),-120),ch=[];
+ S.workers.forEach(w=>{if(!w.end||w.end<lim||!inSec(w))return;const e=streakEnd(w,w.end);if(e<w.end){ch.push([w,w.end,e]);w.endAuto=w.endAuto||w.end;w.end=e}});
+ if(ch.length){save();all();msg("🚪 "+ch.length+" کرێکار: ڕۆژا کار هێلانێ هاتە ڤەگەڕاندن بۆ وێ ڕۆژا کو ئیدی نەهاتین ("+ch.map(([w,,e])=>w.name+" ← "+addD(e,1).slice(5).split("-").reverse().join("/")).join("، ")+")")}
+}
 function absList(days,minDays){
  return SW().filter(w=>inR(w,days[0],days[days.length-1])).map(w=>{
   const rows=days.filter(d=>fullAbs(w,d)).map(d=>{const k=w.id+"_"+d;return{d,h:S.abs[k],note:S.nt[k]||"",by:S.by[k]||""}});
@@ -4105,7 +4122,7 @@ document.querySelectorAll("#login .eye").forEach(b=>b.onclick=()=>{const i=$(b.d
 showLogin();all();load();
 if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
 // ===== new-version check: tell open pages when a newer version is published =====
-const APPV="2026.12.14-1";document.querySelectorAll(".appvl").forEach(x=>x.textContent="v"+APPV);
+const APPV="2026.12.14-2";document.querySelectorAll(".appvl").forEach(x=>x.textContent="v"+APPV);
 // new version check: the page URL can be served stale by GitHub's CDN for ~10 min after an update,
 // so updates load through a unique URL; at start-up / when the app comes back to the screen it updates by itself.
 try{if(/[?&]v=\d/.test(location.search))history.replaceState(null,"",location.pathname+location.hash)}catch(e){}
