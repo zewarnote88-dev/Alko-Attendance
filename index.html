@@ -2418,7 +2418,7 @@ async function cmpLoad(pg,file){
 }
 function cmpCalc(pg){
  const C=CMP[pg],P=cmpPeriod(pg),{map}=C,byCode=new Map(S.workers.map(w=>[ccode(w.code),w]));
- const ours=w=>{let a=0,o=0;P.days.forEach(d=>{a+=absOf(w,d);if(!outside(w,d))o+=otOf(w,d)});if(pg!=="m")a+=wkAdj(w,P.days[0],P.days[P.days.length-1]).a;return{a,o,n:o-a}};
+ const ours=w=>{let a=0,o=0;P.days.forEach(d=>{a+=absOf(w,d);if(!outside(w,d))o+=otOf(w,d)});if(pg!=="m")a+=wkAdj(w,P.days[0],P.days[P.days.length-1]).a;else a+=m30x(w,P.days[0],P.days[P.days.length-1]);return{a,o,n:o-a}};
  const seen=new Set(),R=[];
  C.rows.forEach(r=>{
   const code=ccode(r[map.code]),w=byCode.get(code);seen.add(code);
@@ -2928,9 +2928,10 @@ function renderM(){try{needFrom(addD(MR().a,-7))}catch(e){}try{renderMW()}catch(
  const m1=R.a,mN=R.b;
  mSort(mWorkers(m1,mN),m1,mN).forEach(w=>{
   let t=0,o=0,n2=0,r=`<tr><td>${esc(w.code||"")}</td><td class="nm" data-wp="${w.id}">${esc(w.name)}${rb(w)}</td>`;
-  for(const ds2 of DD){const out=outside(w,ds2),v=out?dayH(w):S.abs[w.id+"_"+ds2];if(v)t+=v;o+=otOf(w,ds2);const l=S.lv[w.id+"_"+ds2];if(l)n2++;const nn=S.nt[w.id+"_"+ds2],ox=out?0:otOf(w,ds2),lI=!out&&S.lw[w.id+"_"+ds2]?lwInfo(w,ds2):null,sb=lI&&lI.m===1,sa=!out&&v>=dayH(w)?lwSubOf(w,ds2):null,ot=ox?`<span class="mot${sb?" sub":""}"${sb?` title="بەدیل بۆ غیابا ${lI.a.slice(5)}"`:""}> +${fh(ox).replace(/:00$/,"")}</span>`:"";r+=`<td class="${out?oc(w,ds2):v?"a":l?"lvc":ox?"oc":""}${nn&&v&&!out?" hn":""}"${nn&&v&&!out?` title="${esc(nn).replace(/"/g,"&quot;")}"`:""}>${v?(fh(v).endsWith(":00")?`<span class="mvf">${fh(v)}</span><span class="mvs">${fh(v).slice(0,-3)}</span>`:fh(v)):l?"م":""}${ot}${sa?`<span class="msub" title="ئەڤ غیابە ب کارێ ڕۆژا مۆلەتێ ${sa.slice(5)} هاتە پڕکرن">⇄${+sa.slice(8)}</span>`:""}</td>`}
+  for(const ds2 of DD){const out=outside(w,ds2),v=out?outH(w,ds2):S.abs[w.id+"_"+ds2];if(v)t+=v;o+=otOf(w,ds2);const l=S.lv[w.id+"_"+ds2];if(l)n2++;const nn=S.nt[w.id+"_"+ds2],ox=out?0:otOf(w,ds2),lI=!out&&S.lw[w.id+"_"+ds2]?lwInfo(w,ds2):null,sb=lI&&lI.m===1,sa=!out&&v>=dayH(w)?lwSubOf(w,ds2):null,ot=ox?`<span class="mot${sb?" sub":""}"${sb?` title="بەدیل بۆ غیابا ${lI.a.slice(5)}"`:""}> +${fh(ox).replace(/:00$/,"")}</span>`:"";r+=`<td class="${out?oc(w,ds2):v?"a":l?"lvc":ox?"oc":""}${nn&&v&&!out?" hn":""}"${nn&&v&&!out?` title="${esc(nn).replace(/"/g,"&quot;")}"`:""}>${v?(fh(v).endsWith(":00")?`<span class="mvf">${fh(v)}</span><span class="mvs">${fh(v).slice(0,-3)}</span>`:fh(v)):l?"م":""}${ot}${sa?`<span class="msub" title="ئەڤ غیابە ب کارێ ڕۆژا مۆلەتێ ${sa.slice(5)} هاتە پڕکرن">⇄${+sa.slice(8)}</span>`:""}</td>`}
+  const x30=m30x(w,m1,mN);t+=x30;
   const mf=$("mfl").value;if((mf==="a"&&!t)||(mf==="o"&&!o)||(mf==="l"&&!n2))return;
-  h+=r+`<td class="${t?"bad":""}"><b>${fh(t)||"0:00"}</b></td><td class="ok"><b>${fh(o)||"0:00"}</b></td><td><b>${n2}</b></td></tr>`;
+  h+=r+`<td class="${t?"bad":""}"><b>${fh(t)||"0:00"}</b>${x30?`<small class="wadj">+${fh(x30)} (مەه ٣٠ ڕۆژ)</small>`:""}</td><td class="ok"><b>${fh(o)||"0:00"}</b></td><td><b>${n2}</b></td></tr>`;
  });
  $("mt").innerHTML=h;
  try{if(CMP.m)cmpRender("m")}catch(e){}
@@ -3112,7 +3113,7 @@ const sh2=()=>{const c=CS();return c.id!=="sabgh"&&c.type!=="day"&&c.sh2!==false
 const SHL=()=>sh2()?SH2:SH3;
 const shI=v=>{const i=SHL().indexOf(v||"");return i<0?9:i};
 const shopts=cur=>["",...SHL(),...(cur&&!SHL().includes(cur)?[cur]:[])].map(x=>`<option value="${x}"${x===cur?" selected":""}>${x||"—"}</option>`).join("");
-const xv=(w,d,mode)=>outside(w,d)?(mode==="abs"?dayH(w):0):(mode==="abs"&&S.lv[w.id+"_"+d]?0:((mode==="ot"?otOf(w,d):(S.abs[w.id+"_"+d]||0))));
+const xv=(w,d,mode)=>outside(w,d)?(mode==="abs"?outH(w,d):0):(mode==="abs"&&S.lv[w.id+"_"+d]?0:((mode==="ot"?otOf(w,d):(S.abs[w.id+"_"+d]||0))));
 let XT="";
 function renderXW(w0){
  const m=w0.slice(0,7),[y,mo]=m.split("-").map(Number),n=new Date(y,mo,0).getDate(),first=y+"-"+p2(mo)+"-01",last=y+"-"+p2(mo)+"-"+p2(n);
@@ -3495,6 +3496,7 @@ function weekXlsx(w0,src){
    return C(r,d0+i,"",{bg:bb});
   }).join("");
   if(SUM&&!MON&&showA){const J=wkAdj(w,DS[0],DS[DS.length-1]);if(J.a){ta+=J.a;notes.push(...wkAdjAr(J))}}
+  if(MON&&showA){const x=m30x(w,DS[0],DS[DS.length-1]);if(x){ta+=x;notes.push("+"+fh(x)+" (الشهر 30 يوماً بعد ترك العمل)")}}
   TT.a+=ta;TT.o+=to;const net=to-ta;
   let x=C(r,0,a[0]?+a[0]||a[0]:"",{bg:bb,c:"FF6B7280"})+C(r,1,w.code?(/^\d+$/.test(w.code)?+w.code:w.code):"",{bg:bb})+C(r,2,w.name,{b:1,h:"right",bg:showA&&showO&&(to-ta)<0?"FFFECACA":showA&&showO&&(to-ta)>0?"FFBFDBFE":bb,c:showA&&showO&&(to-ta)<0?"FF991B1B":showA&&showO&&(to-ta)>0?"FF1E3A8A":"FF111827"})+C(r,3,roleOf(w),{bg:bb,c:({"کرێکار":"FF1D4ED8","هۆستا":"FFB45309","مراقب":"FF7E22CE","هۆستایێ بەشەکی":"FF0F766E"})[roleOf(w)]||"FF374151",b:1})+C(r,4,a[1]||"",{bg:bb})+C(r,5,a[2]||"",{bg:bb})+cells;
   let c=cA;
@@ -3711,7 +3713,7 @@ function rr(x,X,Y,W,H,r){x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+W,Y,X+W,Y+H,r);
 function monthRows(y,m){
  const R=MR(),n=R.n,m1=R.a,mN=R.b,days=R.days;
  const L=mSort(mWorkers(m1,mN),m1,mN);
- return {n,days,rows:L.map(w=>{let t=0,o=0,l=0;const c=days.map(ds=>{const out=outside(w,ds),v=out?dayH(w):(S.abs[w.id+"_"+ds]||0),lv=!out&&S.lv[w.id+"_"+ds];if(v)t+=v;o+=otOf(w,ds);if(lv)l++;return{out,q:out&&!!(w.end&&ds>w.end),v:out?0:v,lv}});return{w,c,t,o,l}})};
+ return {n,days,rows:L.map(w=>{let t=0,o=0,l=0;const c=days.map(ds=>{const out=outside(w,ds),v=out?outH(w,ds):(S.abs[w.id+"_"+ds]||0),lv=!out&&S.lv[w.id+"_"+ds];if(v)t+=v;o+=otOf(w,ds);if(lv)l++;return{out,q:out&&!!(w.end&&ds>w.end),v:out?0:v,lv}});t+=m30x(w,m1,mN);return{w,c,t,o,l}})};
 }
 function monthPdfPages(y,m){
  const D=monthRows(y,m),RH=38,HH=58,top=PM+96,bottom=PH-PM-58;
@@ -3993,7 +3995,11 @@ $("mw").addEventListener("click",e=>{
 
 const outside=(w,d)=>!!((w.start&&d<w.start)||(w.end&&d>w.end));
 const oc=(w,d)=>"outc"+(w.end&&d>w.end?" qt":"");
-const absOf=(w,d)=>outside(w,d)?(dayOff(w,d)?0:dayH(w)):(S.abs[w.id+"_"+d]||0);
+// after a worker LEFT, the month is always 30 days: every day up to the 30th is absence (days off too),
+// the 31st is not, and a short month (February) gets the missing days added (m30x). Only for leavers.
+const outH=(w,d)=>w.end&&d>w.end?(+d.slice(8)>30?0:dayH(w)):(dayOff(w,d)?0:dayH(w));
+function m30x(w,a,b){if(!w.end)return 0;const L=addD(w.end,1),[y,m]=L.split("-").map(Number),n=new Date(y,m,0).getDate(),me=L.slice(0,8)+p2(n);return n<30&&a<=me&&me<=b?(30-n)*dayH(w):0}
+const absOf=(w,d)=>outside(w,d)?outH(w,d):(S.abs[w.id+"_"+d]||0);
 // Like the administration's weekly report: in the week a worker STARTS, the days of that month before this
 // week (from the 1st) are absence too; in the week a worker LEAVES, every remaining day of that month is absence.
 // Days of another month that fall inside the week are not charged for those two cases.
@@ -4004,6 +4010,7 @@ function wkAdj(w,D0,DN){
   if(mf<D0)R.pre=[mf,addD(D0,-1)]}
  if(w.end&&w.end>=addD(D0,-1)&&w.end<DN){const lv=addD(w.end,1),[y,m]=lv.split("-").map(Number),ml=lv.slice(0,8)+p2(new Date(y,m,0).getDate());
   for(let d=addD(DN,1);d<=ml;d=addD(d,1))add(d,1);for(let d=addD(ml,1);d<=DN;d=addD(d,1))add(d,-1);
+  {const x=m30x(w,D0,ml>DN?ml:DN);if(x){a+=x;n+=Math.round(x/dayH(w))}}
   if(ml>DN)R.post=[addD(DN,1),ml]}
  R.a=a;R.n=n;return R;
 }
@@ -4122,7 +4129,7 @@ document.querySelectorAll("#login .eye").forEach(b=>b.onclick=()=>{const i=$(b.d
 showLogin();all();load();
 if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
 // ===== new-version check: tell open pages when a newer version is published =====
-const APPV="2026.12.14-2";document.querySelectorAll(".appvl").forEach(x=>x.textContent="v"+APPV);
+const APPV="2026.12.14-3";document.querySelectorAll(".appvl").forEach(x=>x.textContent="v"+APPV);
 // new version check: the page URL can be served stale by GitHub's CDN for ~10 min after an update,
 // so updates load through a unique URL; at start-up / when the app comes back to the screen it updates by itself.
 try{if(/[?&]v=\d/.test(location.search))history.replaceState(null,"",location.pathname+location.hash)}catch(e){}
