@@ -265,7 +265,7 @@ details.help>div{line-height:1.9}
  #dnx button{width:100%}
 }
 </style>
-<script>try{if(localStorage.getItem("absMig")!=="5"){Object.keys(localStorage).forEach(function(k){if(k==="absTheme"||k.indexOf("absStyle")===0)localStorage.removeItem(k)});localStorage.setItem("absMig","5")}document.documentElement.dataset.theme=localStorage.getItem("absTheme")||"light";var _s=localStorage.getItem("absStyle")||"flat";if(_s!=="glass"&&_s!=="aurora")_s="flat";if(_s==="aurora"){_s="glass";document.documentElement.dataset.aurora="1";document.documentElement.dataset.theme="dark"}document.documentElement.dataset.style=_s;if(_s==="alko")document.documentElement.dataset.theme="dark";if(_s==="taste"){var _t=localStorage.getItem("absTColor")||"blue";document.documentElement.dataset.theme=(_t==="night"||_t==="navy")?"dark":"light";document.documentElement.dataset.font=localStorage.getItem("absFont")||"nsans";document.documentElement.dataset.fs=localStorage.getItem("absFs")||"m"}if(_s==="dash")document.documentElement.dataset.theme="light"}catch(e){document.documentElement.dataset.theme="light"}</script>
+<script>try{if(localStorage.getItem("absMig")!=="5"){Object.keys(localStorage).forEach(function(k){if(k==="absTheme"||k.indexOf("absStyle")===0)localStorage.removeItem(k)});localStorage.setItem("absMig","5")}document.documentElement.dataset.theme=localStorage.getItem("absTheme")||"light";var _s=localStorage.getItem("absStyle")||"flat";if(_s==="nova"){_s="flat";document.documentElement.dataset.nova="1"}if(_s!=="glass"&&_s!=="aurora")_s="flat";if(_s==="aurora"){_s="glass";document.documentElement.dataset.aurora="1";document.documentElement.dataset.theme="dark"}document.documentElement.dataset.style=_s;if(_s==="alko")document.documentElement.dataset.theme="dark";if(_s==="taste"){var _t=localStorage.getItem("absTColor")||"blue";document.documentElement.dataset.theme=(_t==="night"||_t==="navy")?"dark":"light";document.documentElement.dataset.font=localStorage.getItem("absFont")||"nsans";document.documentElement.dataset.fs=localStorage.getItem("absFs")||"m"}if(_s==="dash")document.documentElement.dataset.theme="light"}catch(e){document.documentElement.dataset.theme="light"}</script>
 <style id="wadj">.wadj{display:block;font-size:11px;font-weight:600;color:var(--mu);margin-top:2px;white-space:normal;line-height:1.3;max-width:220px}</style>
 <style id="selq">
 .selq{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px;margin:8px 0 10px}
@@ -1594,6 +1594,58 @@ html[data-theme="dark"] .admbox.wlst{background:var(--card)!important}
 #stt td.shc small{display:block;font-size:10.5px;color:#7c3aed;font-weight:700;white-space:normal;max-width:120px}
 #stt th.shc small{font-weight:500;font-size:10px;opacity:.8}
 #stt .shm{font-weight:700}
+/* ===== ✦ Nova — optional theme: soft neutral ground tinted by the chosen colour, light surfaces, one accent; light + dark ===== */
+html[data-nova][data-style="flat"][data-theme="light"],html[data-nova][data-style="flat"]:not([data-theme]){--bg:color-mix(in srgb,var(--ac) 5%,#f5f6f8);--bg2:color-mix(in srgb,var(--ac) 10%,#eceef2);--card:#ffffff;--tx:#16181d;--mu:#5b6170;--bd:color-mix(in srgb,var(--ac) 13%,#e3e5ea);--thbg:color-mix(in srgb,var(--ac) 6%,#f6f7f9);--rowalt:color-mix(in srgb,var(--ac) 3%,#fafbfc);--nv-sh:0 1px 2px color-mix(in srgb,var(--ac) 10%,transparent),0 12px 28px -18px color-mix(in srgb,var(--ac) 40%,transparent);--nv-wash:color-mix(in srgb,var(--ac) 14%,#ffffff)}
+html[data-nova][data-style="flat"][data-theme="dark"]{--bg:color-mix(in srgb,var(--ac) 7%,#0d0e12);--bg2:color-mix(in srgb,var(--ac) 12%,#15171c);--card:color-mix(in srgb,var(--ac) 5%,#16181d);--tx:#eef0f4;--mu:#9aa0ad;--bd:color-mix(in srgb,var(--ac) 16%,#272a32);--thbg:color-mix(in srgb,var(--ac) 8%,#1b1e24);--rowalt:color-mix(in srgb,var(--ac) 4%,#181a20);--nv-sh:0 1px 2px rgba(0,0,0,.4),0 14px 30px -20px color-mix(in srgb,var(--ac) 45%,transparent);--nv-wash:color-mix(in srgb,var(--ac) 22%,#16181d)}
+html[data-nova][data-style="flat"] body{background:var(--bg)!important;color:var(--tx)}
+html[data-nova][data-style="flat"] body::before{content:"";position:fixed;inset:-20vh -10vw auto -10vw;height:60vh;z-index:-1;pointer-events:none;background:radial-gradient(60% 60% at 80% 0%,color-mix(in srgb,var(--ac) 16%,transparent),transparent 70%),radial-gradient(50% 50% at 10% 10%,color-mix(in srgb,var(--ac2) 10%,transparent),transparent 70%)}
+/* header */
+html[data-nova][data-style="flat"] body .top{background:linear-gradient(120deg,var(--nv-wash),var(--card) 62%)!important;color:var(--tx)!important;border:1px solid var(--bd)!important;box-shadow:var(--nv-sh)!important}
+html[data-nova][data-style="flat"] body .top h1{color:var(--tx)!important}
+html[data-nova][data-style="flat"] body .top .sub{color:var(--mu)!important}
+html[data-nova][data-style="flat"] body .top .ownb{background:color-mix(in srgb,var(--ac) 12%,var(--card))!important;color:var(--ac)!important;border:1px solid color-mix(in srgb,var(--ac) 30%,transparent)!important}
+html[data-nova][data-style="flat"] body .top .ownb b{color:var(--tx)}
+html[data-nova][data-style="flat"] body .top .ghost,html[data-nova][data-style="flat"] body #who{background:var(--card)!important;border:1px solid var(--bd)!important;color:var(--tx)!important}
+html[data-nova][data-style="flat"] body .top .ghost:hover{background:color-mix(in srgb,var(--ac) 8%,var(--card))!important;color:var(--ac)!important}
+html[data-nova][data-style="flat"] body #who em{color:var(--mu)}
+html[data-nova][data-style="flat"] body .clogo{box-shadow:0 0 0 1px var(--bd)!important}
+/* tabs */
+html[data-nova][data-style="flat"] body .tabs{background:var(--card)!important;border:1px solid var(--bd)!important;box-shadow:var(--nv-sh)!important;border-radius:16px!important}
+html[data-nova][data-style="flat"] body .tabs>button:not(.off){background:var(--ac)!important;color:#fff!important;box-shadow:0 8px 18px -10px var(--ac)!important}
+html[data-nova][data-style="flat"] body .tabs>button.off:hover{background:color-mix(in srgb,var(--ac) 8%,transparent)!important;color:var(--ac)!important}
+/* surfaces */
+html[data-nova][data-style="flat"] body :where(.card,.srch,details.help,.kpi,.ent,.dfl,.admbox,.spmb,.tile,#dtb tbody tr){box-shadow:var(--nv-sh)!important;border-color:var(--bd)!important}
+html[data-nova][data-style="flat"] body :is(.card,.tile,.kpi,.admbox,.dfl){border-radius:18px!important}
+html[data-nova][data-style="flat"] body .hhi{color:var(--tx)}
+html[data-nova][data-style="flat"] body .kpi b{color:var(--tx)}
+html[data-nova][data-style="flat"] body .sg.on{background:var(--ac)!important;border-color:var(--ac)!important;color:#fff!important}
+html[data-nova][data-style="flat"] body button.sec{color:var(--ac)!important}
+html[data-nova][data-style="flat"] body table th{background:var(--thbg)!important}
+html[data-nova][data-style="flat"] body :is(input,select,textarea):focus-visible{outline:2px solid var(--ac)!important;outline-offset:1px}
+@media (max-width:700px){
+ html[data-nova][data-style="flat"] body .top{border-radius:0 0 22px 22px!important;border-top:0!important}
+ html[data-nova][data-style="flat"] body .tabs{position:fixed!important;border-radius:20px 20px 0 0!important;border-bottom:0!important;background:color-mix(in srgb,var(--card) 92%,transparent)!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+ html[data-nova][data-style="flat"] body .tabs>button:not(.off){background:transparent!important;color:var(--ac)!important;box-shadow:none!important}
+ html[data-nova][data-style="flat"] .tabs button:not(.off) i{background:color-mix(in srgb,var(--ac) 16%,transparent)!important}
+}
+/* login */
+html[data-nova][data-style="flat"] body #login{background:radial-gradient(70% 55% at 85% 0%,color-mix(in srgb,var(--ac) 26%,transparent),transparent 70%),radial-gradient(60% 50% at 0% 100%,color-mix(in srgb,var(--ac2) 18%,transparent),transparent 70%),var(--bg)!important;color:var(--tx)}
+html[data-nova][data-style="flat"] body #login .lgbg::before{background:var(--ac)}
+html[data-nova][data-style="flat"] body #login .lgc{background:var(--card)!important;border:1px solid var(--bd)!important;box-shadow:0 30px 60px -30px color-mix(in srgb,var(--ac) 45%,transparent),0 2px 6px rgba(0,0,0,.06)!important}
+html[data-nova][data-style="flat"] body #login h2.lgh{color:var(--tx)!important;-webkit-text-fill-color:var(--tx)!important}
+html[data-nova][data-style="flat"] body #login h2.lgh::after{background:var(--ac)!important}
+html[data-nova][data-style="flat"] body #login :is(#lgt,.lrm,.lgf){color:var(--mu)!important}
+html[data-nova][data-style="flat"] body #login .lf,html[data-nova][data-style="flat"] body #login .lgf b,html[data-nova][data-style="flat"] body #login .ownr{color:var(--tx)!important}
+html[data-nova][data-style="flat"] body #login .fld input{background:var(--bg)!important;border:1px solid var(--bd)!important;color:var(--tx)!important}
+html[data-nova][data-style="flat"] body #login .fld input::placeholder{color:var(--mu)}
+html[data-nova][data-style="flat"] body #login .fld input:focus{border-color:var(--ac)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 22%,transparent)!important}
+html[data-nova][data-style="flat"] body #login .fld .fi,html[data-nova][data-style="flat"] body #login .eye svg{stroke:var(--mu)}
+html[data-nova][data-style="flat"] body #login .fld:focus-within .fi{stroke:var(--ac)}
+html[data-nova][data-style="flat"] body #login #lb{background:var(--ac)!important;box-shadow:0 10px 22px -12px var(--ac)!important}
+html[data-nova][data-style="flat"] body #login #lb:hover{background:var(--ac2)!important}
+html[data-nova][data-style="flat"] body #login .lrm input{accent-color:var(--ac)}
+@media (prefers-reduced-transparency:reduce){html[data-nova] body .tabs{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:var(--card)!important}}
+html[data-nova] body .cmpbtn{border-color:var(--ac)!important;color:var(--ac)!important}
 </style>
 </head>
 <body class="locked">
@@ -1756,7 +1808,7 @@ html[data-theme="dark"] .admbox.wlst{background:var(--card)!important}
  <div class="card gonly"><b>گوهۆڕینا پەیڤا نهێنی یا ئەدمینی (zewar)</b>
   <div class="bar" style="margin-top:8px"><input id="ap" type="password" placeholder="پەیڤا نهێنی یا نوی" autocomplete="new-password" dir="ltr"><input id="ap2" type="password" placeholder="دووبارە بنڤیسە" autocomplete="new-password" dir="ltr"><button id="apb">گوهۆڕین</button></div></div>
 </section>
-<div id="cpop" class="hide"><div class="cph"><b>🎨 ڕەنگێ پرۆگرامی</b><button id="cpx" class="off" type="button">✕</button></div><div id="csw" class="csw"></div><div class="cph cmdm" style="margin-top:12px"><b>ڕەنگێ پاشبنەمێ</b></div><div class="cmd cmdm"><button type="button" class="sec" data-m="light">☀️ ڕۆناهی</button><button type="button" class="sec" data-m="dark">🌙 تاری</button></div><div class="cph" style="margin-top:12px"><b>شێوە</b></div><div class="cmd c3" style="grid-template-columns:1fr 1fr 1fr"><button type="button" class="sec" data-s="flat">▢ ئاسایی</button><button type="button" class="sec" data-s="glass">🔮 شووشە</button><button type="button" class="sec" data-s="aurora">🌌 ئاورۆرا</button></div><div class="cph" style="margin-top:12px"><b>فۆنت</b></div><div class="cmd c3 fpk"><button type="button" class="sec" data-f="nsans" style="font-family:'Noto Sans Arabic'">نۆتۆ</button><button type="button" class="sec" data-f="vazir" style="font-family:Vazirmatn">ڤەزیر</button><button type="button" class="sec" data-f="kufi" style="font-family:'Noto Kufi Arabic'">کووفی</button></div><div class="cph" style="margin-top:12px"><b>قەبارێ نڤیسینێ</b></div><div class="cmd c3 fpk"><button type="button" class="sec" data-z="s" style="font-size:12px">بچووک</button><button type="button" class="sec" data-z="m" style="font-size:14px">ناڤین</button><button type="button" class="sec" data-z="l" style="font-size:16px">مەزن</button></div><small>ئەڤ هەلبژارتنە تنێ بۆ تە یە و ل سەر ڤی ئامێری دمینیت.</small></div>
+<div id="cpop" class="hide"><div class="cph"><b>🎨 ڕەنگێ پرۆگرامی</b><button id="cpx" class="off" type="button">✕</button></div><div id="csw" class="csw"></div><div class="cph cmdm" style="margin-top:12px"><b>ڕەنگێ پاشبنەمێ</b></div><div class="cmd cmdm"><button type="button" class="sec" data-m="light">☀️ ڕۆناهی</button><button type="button" class="sec" data-m="dark">🌙 تاری</button></div><div class="cph" style="margin-top:12px"><b>شێوە</b></div><div class="cmd c3" style="grid-template-columns:1fr 1fr"><button type="button" class="sec" data-s="flat">▢ ئاسایی</button><button type="button" class="sec" data-s="glass">🔮 شووشە</button><button type="button" class="sec" data-s="aurora">🌌 ئاورۆرا</button><button type="button" class="sec" data-s="nova">✦ نۆڤا</button></div><div class="cph" style="margin-top:12px"><b>فۆنت</b></div><div class="cmd c3 fpk"><button type="button" class="sec" data-f="nsans" style="font-family:'Noto Sans Arabic'">نۆتۆ</button><button type="button" class="sec" data-f="vazir" style="font-family:Vazirmatn">ڤەزیر</button><button type="button" class="sec" data-f="kufi" style="font-family:'Noto Kufi Arabic'">کووفی</button></div><div class="cph" style="margin-top:12px"><b>قەبارێ نڤیسینێ</b></div><div class="cmd c3 fpk"><button type="button" class="sec" data-z="s" style="font-size:12px">بچووک</button><button type="button" class="sec" data-z="m" style="font-size:14px">ناڤین</button><button type="button" class="sec" data-z="l" style="font-size:16px">مەزن</button></div><small>ئەڤ هەلبژارتنە تنێ بۆ تە یە و ل سەر ڤی ئامێری دمینیت.</small></div>
 <div id="ntp" class="hide"><div class="ntbox"><b>💬 بۆچی نەهاتیە؟</b><small id="ntt"></small><input id="nti" maxlength="200" autocomplete="off" placeholder="وەک: نەخۆش بوو"><div class="bar" style="margin:0"><button id="nts" type="button">پاشەکەفتکرن</button><button id="ntc" type="button" class="off">بەتالکرن</button></div></div></div>
 <div id="acp" class="hide"><form class="acbox" onsubmit="return false">
  <div class="cph"><b>👤 ئەکاونتێ من</b><button type="button" class="off" id="acx">✕</button></div>
@@ -2028,12 +2080,14 @@ const PAL={
  blue:["شین",["#2563eb","#1d4ed8"],["#60a5fa","#93c5fd"],["#1e3a8a","#2563eb","#38bdf8"]],
  green:["کەسک",["#059669","#047857"],["#34d399","#6ee7b7"],["#064e3b","#059669","#2dd4bf"]],
  rose:["سۆر",["#dc2626","#be123c"],["#f87171","#fda4af"],["#7f1d1d","#dc2626","#fb7185"]],
- slate:["خۆلەمێشی",["#475569","#334155"],["#94a3b8","#cbd5e1"],["#0f172a","#334155","#64748b"]]
+ slate:["خۆلەمێشی",["#475569","#334155"],["#94a3b8","#cbd5e1"],["#0f172a","#334155","#64748b"]],
+ teal:["دەریایی",["#0d9488","#0f766e"],["#2dd4bf","#5eead4"],["#134e4a","#0d9488","#2dd4bf"]],
+ amber:["پرتەقالی",["#c2410c","#9a3412"],["#fb923c","#fdba74"],["#7c2d12","#c2410c","#f59e0b"]]
 };
 const ckey=()=>"absColor"+(ME&&ME.u?":"+ME.u:"");
 const skey=()=>"absStyle"+(ME&&ME.u?":"+ME.u:"");
 function setStyle(v){try{localStorage.setItem(skey(),v);localStorage.setItem("absStyle",v)}catch(x){}}
-function getStyle(){let v="flat";try{v=localStorage.getItem(skey())||localStorage.getItem("absStyle")||"flat"}catch(e){}return["flat","glass","aurora"].includes(v)?v:"flat"}
+function getStyle(){let v="flat";try{v=localStorage.getItem(skey())||localStorage.getItem("absStyle")||"flat"}catch(e){}return["flat","glass","aurora","nova"].includes(v)?v:"flat"}
 // "نوی" style palettes, from tasteskill's library: [name, ground, surface, ink, muted, accent, accent-ink, dark, card]
 const TPAL={
  blue:["شین","#eef2f8","#e1e8f3","#0f1b33","#55627a","#1d5bd8","#ffffff",0,"#ffffff"],
@@ -2051,7 +2105,7 @@ function setTColor(c){try{localStorage.setItem(tkey(),c);localStorage.setItem("a
 const TVARS=["--bg","--bg2","--card","--tx","--mu","--bd","--thbg","--aci","--gin","--gsolid"];
 function getColor(){let c="alko";try{c=localStorage.getItem(ckey())||localStorage.getItem("absColor")||"alko"}catch(e){}return PAL[c]?c:"alko"}
 function applyColor(c){
- const sy=getStyle(),AU=sy==="aurora";document.documentElement.dataset.style=AU?"glass":sy;if(AU){document.documentElement.dataset.aurora="1";document.documentElement.dataset.theme="dark"}else delete document.documentElement.dataset.aurora;if(sy==="alko")document.documentElement.dataset.theme="dark";if(sy==="dash")document.documentElement.dataset.theme="light";
+ const sy=getStyle(),AU=sy==="aurora",NV=sy==="nova";document.documentElement.dataset.style=AU?"glass":NV?"flat":sy;if(NV)document.documentElement.dataset.nova="1";else delete document.documentElement.dataset.nova;if(AU){document.documentElement.dataset.aurora="1";document.documentElement.dataset.theme="dark"}else delete document.documentElement.dataset.aurora;if(sy==="alko")document.documentElement.dataset.theme="dark";if(sy==="dash")document.documentElement.dataset.theme="light";
  const st=document.documentElement.style;
  if(sy==="taste"){
   const k=getTColor(),T=TPAL[k];document.documentElement.dataset.theme=T[7]?"dark":"light";
@@ -2067,7 +2121,7 @@ function applyColor(c){
  c=PAL[c]?c:getColor();const P=PAL[c]||PAL.alko,dk=document.documentElement.dataset.theme==="dark",a=dk?P[2]:P[1];
  st.setProperty("--ac",a[0]);st.setProperty("--ac2",a[1]);st.setProperty("--g1",P[3][0]);st.setProperty("--g2",P[3][1]);st.setProperty("--g3",P[3][2]);
  if(AU){[["--ac","#168f8a"],["--ac2","#2bb7bd"],["--g1","#0b3a40"],["--g2","#13636a"],["--g3","#2bb7bd"]].forEach(([n,v])=>st.setProperty(n,v))}
- const m=document.querySelector('meta[name="theme-color"]')||document.head.appendChild(Object.assign(document.createElement("meta"),{name:"theme-color"}));m.content=AU?"#071113":sy==="flat"?(dk?"#0a0e13":"#1c2836"):P[3][1];
+ const m=document.querySelector('meta[name="theme-color"]')||document.head.appendChild(Object.assign(document.createElement("meta"),{name:"theme-color"}));m.content=AU?"#071113":NV?(dk?"#0d0e12":"#f5f6f8"):sy==="flat"?(dk?"#0a0e13":"#1c2836"):P[3][1];
  const sw=$("csw");if(sw)sw.innerHTML=Object.entries(PAL).map(([k,v])=>`<button type="button" class="cs${k===c?" on":""}" data-c="${k}" style="background:linear-gradient(135deg,${v[3][1]},${v[3][2]})" title="${v[0]}"><span>${v[0]}</span></button>`).join("");
  document.querySelectorAll("#cpop [data-m]").forEach(b=>b.classList.toggle("on",sy!=="alko"&&sy!=="dash"&&b.dataset.m===(dk?"dark":"light")));
  document.querySelectorAll("#cpop [data-s]").forEach(b=>b.classList.toggle("on",b.dataset.s===sy));
@@ -2141,7 +2195,7 @@ function tasteNav(){try{secRow()}catch(e){}
   const sh=document.createElement("div");sh.id="tmsh";sh.className="hide";sh.innerHTML="<div></div>";document.body.appendChild(sh);
   mb.onclick=()=>{const L=[...bar.querySelectorAll("button.tx")];sh.firstChild.innerHTML=L.map(b=>`<button type="button" data-go="${b.id}">${b.querySelector("i")?b.querySelector("i").outerHTML:""}${esc(b.title)}</button>`).join("");sh.classList.remove("hide")};
   sh.onclick=e=>{const g=e.target.closest("[data-go]");sh.classList.add("hide");if(g)$(g.dataset.go).click()}}
- const on=(getStyle()==="taste"||getStyle()==="flat")&&innerWidth<=700,V=TPRI.map(k=>$("t"+k)).filter(b=>b&&!b.classList.contains("hide"));
+ const on=(getStyle()==="taste"||getStyle()==="flat"||getStyle()==="nova")&&innerWidth<=700,V=TPRI.map(k=>$("t"+k)).filter(b=>b&&!b.classList.contains("hide"));
  bar.querySelectorAll("button").forEach(b=>b.classList.remove("tx"));
  V.forEach((b,i)=>{b.style.order=on?i:""});mb.style.order=99;
  const many=on&&V.length>5;mb.classList.toggle("hide",!many);
@@ -4139,7 +4193,7 @@ document.querySelectorAll("#login .eye").forEach(b=>b.onclick=()=>{const i=$(b.d
 showLogin();all();load();
 if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
 // ===== new-version check: tell open pages when a newer version is published =====
-const APPV="2026.12.15-1";document.querySelectorAll(".appvl").forEach(x=>x.textContent="v"+APPV);
+const APPV="2026.12.15-2";document.querySelectorAll(".appvl").forEach(x=>x.textContent="v"+APPV);
 // new version check: the page URL can be served stale by GitHub's CDN for ~10 min after an update,
 // so updates load through a unique URL; at start-up / when the app comes back to the screen it updates by itself.
 try{if(/[?&]v=\d/.test(location.search))history.replaceState(null,"",location.pathname+location.hash)}catch(e){}
