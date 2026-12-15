@@ -1589,6 +1589,11 @@ html[data-theme="dark"] .admbox.wlst{background:var(--card)!important}
 #stt .xmb:not(.man){opacity:.75}
 #stt .xmb.man,#stt .x15.man{background:#c2410c!important;color:#fff!important;border-style:solid!important;border-color:#c2410c!important;opacity:1}
 #stt .xmr{display:block;font-size:11px;color:#9a3412;font-weight:700}
+
+#stt .shc{white-space:nowrap;font-size:12.5px;line-height:1.3;max-width:120px}
+#stt td.shc small{display:block;font-size:10.5px;color:#7c3aed;font-weight:700;white-space:normal;max-width:120px}
+#stt th.shc small{font-weight:500;font-size:10px;opacity:.8}
+#stt .shm{font-weight:700}
 </style>
 </head>
 <body class="locked">
@@ -4097,16 +4102,21 @@ function renderS(){try{if(CMP.s)cmpRender("s")}catch(e){}
  const w0=$("sw").value;if(!w0)return;try{needFrom(w0)}catch(e){}
  const AD=wkIds(w0),ds=sDays(w0).map(x=>new Date(x+"T00:00:00")),DL=ds[ds.length-1];renderSPM(w0);
  $("sr").textContent=(ds.length<7?"بەشەکێ هەفتیێ: ":"هەفتی ژ ")+iso(ds[0])+" هەتا "+iso(DL);
- let h='<tr><th>کۆد</th><th>ناڤ</th><th>جهێ کاری</th>'+ds.map(d=>`<th>${DN[d.getDay()]}<br>${iso(d).slice(5)}</th>`).join("")+'<th>کۆما زێدە</th><th>کۆما غیابێ</th><th>ڕۆژێن مۆلەتێ</th></tr>',TO=0,TA=0,BAD=0,NL=0;
+ const SHI={"سپێدە":"☀️","ئێڤار":"🌇","شەڤ":"🌙"},td0=wtoday(),RD=td0<iso(ds[0])?iso(ds[0]):td0>iso(DL)?iso(DL):td0;
+ // shift on the reference day (today inside this week), plus where it changes during the week (hostas flip after a leave day)
+ const shCell=w=>{const days=ds.map(iso),sh=days.map(d=>asgOf(w,d)[2]||""),cur=sh[days.indexOf(RD)]||sh.find(Boolean)||"";if(!cur)return'<td class="shc">—</td>';
+  const ch=[];for(let i=1;i<sh.length;i++)if(sh[i]&&sh[i]!==sh[i-1])ch.push(`${DN[ds[i].getDay()]}: ${sh[i]}`);
+  return`<td class="shc" title="${esc(days.map((d,i)=>DN[ds[i].getDay()]+" "+d.slice(5)+": "+(sh[i]||"—")).join("\n"))}"><span class="shm">${SHI[cur]||""} ${esc(cur)}</span>${ch.length?`<small>⇄ ${esc(ch.join("، "))}</small>`:""}</td>`};
+ let h='<tr><th>کۆد</th><th>ناڤ</th><th>جهێ کاری</th><th class="shc">دەوام <small>('+(RD===td0?"ئەڤرۆ":dmy(RD))+')</small></th>'+ds.map(d=>`<th>${DN[d.getDay()]}<br>${iso(d).slice(5)}</th>`).join("")+'<th>کۆما زێدە</th><th>کۆما غیابێ</th><th>ڕۆژێن مۆلەتێ</th></tr>',TO=0,TA=0,BAD=0,NL=0;
  const WL=sumList(w0,ds);
  WL.forEach(w=>{
   let o=0,a=0,L=0;
   const c=ds.map(d=>{const k=w.id+"_"+iso(d),x=otOf(w,iso(d)),y=absOf(w,iso(d)),out=outside(w,iso(d)),l=S.lv[k];o+=x;a+=y;if(l)L++;const nn=S.nt[k];return`<td class="${out?oc(w,iso(d)):l?"lvc":""}${nn&&y&&!out?" hn":""}"${nn&&y&&!out?` title="${esc(nn).replace(/"/g,"&quot;")}"`:""}>${l?"مۆلەت ":""}${x?'<span class="ok">+'+fh(x)+'</span> ':""}${y?'<span class="bad">−'+fh(y)+'</span>':""}${!l&&!x&&!y?'<span class="tk" title="ئامادە">✓</span>':""}</td>`});
   const J=wkAdj(w,iso(ds[0]),iso(DL));a+=J.a;
   TO+=o;TA+=a;
-  const FL=AD.some(x=>S.lv[w.id+"_"+x]);const bad=!L&&!a;if(bad)BAD++;const qt=!!(w.end&&w.end<iso(DL)),nL=!FL&&!qt&&isShiftSec();if(nL)NL++;h+=`<tr${nL?' class="nolv"':""}><td>${esc(w.code||"")}</td><td class="nm" data-wp="${w.id}">${esc(w.name)}${rb(w)}${nL?'<span class="nlb">بێ مۆلەت</span>':""}${qt?`<span class="nlb" style="background:#111;color:#fff">🚪 کار هێلا <b dir="ltr">${esc(addD(w.end,1).slice(5).split("-").reverse().join("/"))}</b>${w.endBy?` · 👤 ${esc(w.endBy)}`:""}</span>`:""}</td><td>${esc(plc(w.id,iso(ds[0])))}</td>`+c.join("")+`<td class="ok"><b>${r2(o)}</b>${(()=>{const m=xmOf(w,w0),eff=m!=null?m:(nL?1.5:1);if(!o&&m==null)return"";const tag=`×${eff}`;return(ADMQ()?`<button type="button" class="x15 xmb${m!=null?" man":""}" data-xm="${w.id}" data-def="${nL?1.5:1}" title="کلیک بکە بۆ گوهۆڕینا ڕێژا ئیزافێ">${tag}</button>`:(eff!==1?`<span class="x15${m!=null?" man":""}">${tag}</span>`:""))+(eff!==1&&o?`<small class="xmr">= ${r2(o*eff)}</small>`:"")})()}</td><td class="bad"><b>${r2(a)}</b>${J.a?`<small class="wadj" title="${esc(wkAdjTxt(J))}">${J.a>0?"+":"−"}${fh(Math.abs(J.a))} · ${esc(wkAdjTxt(J))}</small>`:""}</td><td><b>${L}</b></td></tr>`;
+  const FL=AD.some(x=>S.lv[w.id+"_"+x]);const bad=!L&&!a;if(bad)BAD++;const qt=!!(w.end&&w.end<iso(DL)),nL=!FL&&!qt&&isShiftSec();if(nL)NL++;h+=`<tr${nL?' class="nolv"':""}><td>${esc(w.code||"")}</td><td class="nm" data-wp="${w.id}">${esc(w.name)}${rb(w)}${nL?'<span class="nlb">بێ مۆلەت</span>':""}${qt?`<span class="nlb" style="background:#111;color:#fff">🚪 کار هێلا <b dir="ltr">${esc(addD(w.end,1).slice(5).split("-").reverse().join("/"))}</b>${w.endBy?` · 👤 ${esc(w.endBy)}`:""}</span>`:""}</td><td>${esc(plc(w.id,iso(ds[0])))}</td>${shCell(w)}`+c.join("")+`<td class="ok"><b>${r2(o)}</b>${(()=>{const m=xmOf(w,w0),eff=m!=null?m:(nL?1.5:1);if(!o&&m==null)return"";const tag=`×${eff}`;return(ADMQ()?`<button type="button" class="x15 xmb${m!=null?" man":""}" data-xm="${w.id}" data-def="${nL?1.5:1}" title="کلیک بکە بۆ گوهۆڕینا ڕێژا ئیزافێ">${tag}</button>`:(eff!==1?`<span class="x15${m!=null?" man":""}">${tag}</span>`:""))+(eff!==1&&o?`<small class="xmr">= ${r2(o*eff)}</small>`:"")})()}</td><td class="bad"><b>${r2(a)}</b>${J.a?`<small class="wadj" title="${esc(wkAdjTxt(J))}">${J.a>0?"+":"−"}${fh(Math.abs(J.a))} · ${esc(wkAdjTxt(J))}</small>`:""}</td><td><b>${L}</b></td></tr>`;
  });
- h+=`<tr><th colspan="${3+ds.length}">کۆما گشتی</th><th class="ok">${r2(TO)}</th><th class="bad">${r2(TA)}</th><th></th></tr>`;
+ h+=`<tr><th colspan="${4+ds.length}">کۆما گشتی</th><th class="ok">${r2(TO)}</th><th class="bad">${r2(TA)}</th><th></th></tr>`;
  $("kp").innerHTML=`<div class="kpi"><span>کۆما غیابێ</span><b class="bad">${r2(TA)}</b></div><div class="kpi"><span>کۆما زێدە</span><b class="ok">${r2(TO)}</b></div>${isShiftSec()?`<div class="kpi nlk"><span>🟧 بێ مۆلەت (ئیزافە ×1.5)</span><b>${NL}</b></div>`:""}<div class="kpi"><span>بێ مۆلەت و غیاب</span><b class="${BAD?"bad":"ok"}">${BAD}</b></div><div class="kpi"><span>ژمارا کرێکاران</span><b>${WL.filter(w=>!(w.end&&w.end<iso(DL))).length}</b>${WL.some(w=>w.end&&w.end<iso(DL))?`<small style="display:block;color:#64748b;font-size:11px">+ ${WL.filter(w=>w.end&&w.end<iso(DL)).length} 🚪 کار هێلاین</small>`:""}</div>`;
  {const d0=iso(ds[0]),d6=iso(DL),Q=WL.filter(w=>w.end&&w.end<d6).sort((x,y)=>COLL.compare(x.end,y.end)),N=WL.filter(w=>w.start&&w.start>d0&&!(w.end&&w.end<d6)),act=WL.length-Q.length-N.length;
   const li=(w,t)=>`<span class="awn" data-q="${esc(w.code||w.name)}">${esc(w.code?w.code+" · ":"")}${esc(w.name)} — <b dir="ltr">${t.split("-").reverse().join("/")}</b></span>`;
@@ -4129,7 +4139,7 @@ document.querySelectorAll("#login .eye").forEach(b=>b.onclick=()=>{const i=$(b.d
 showLogin();all();load();
 if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
 // ===== new-version check: tell open pages when a newer version is published =====
-const APPV="2026.12.14-3";document.querySelectorAll(".appvl").forEach(x=>x.textContent="v"+APPV);
+const APPV="2026.12.15-1";document.querySelectorAll(".appvl").forEach(x=>x.textContent="v"+APPV);
 // new version check: the page URL can be served stale by GitHub's CDN for ~10 min after an update,
 // so updates load through a unique URL; at start-up / when the app comes back to the screen it updates by itself.
 try{if(/[?&]v=\d/.test(location.search))history.replaceState(null,"",location.pathname+location.hash)}catch(e){}
