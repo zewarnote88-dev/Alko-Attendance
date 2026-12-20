@@ -1648,6 +1648,7 @@ html[data-nova][data-style="flat"] body #login .lrm input{accent-color:var(--ac)
 html[data-nova] body .cmpbtn{border-color:var(--ac)!important;color:var(--ac)!important}
 </style>
 <style id="entw">
+#ahub,.card>.ahead{display:none}
 .pab-c{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto!important}.pab-c input{min-width:0!important;width:100%!important;box-sizing:border-box}.pab-g{grid-template-columns:repeat(4,minmax(0,1fr))!important}.pab-g button{min-width:0!important}
 #mt td.hn{position:relative}#mt td.hn::after{content:"";position:absolute;top:3px;inset-inline-end:3px;width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.75}
 #mtip{position:fixed;z-index:80;max-width:min(280px,calc(100vw - 24px));background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:12px;padding:8px 12px;font-size:13px;line-height:1.5;box-shadow:0 12px 32px -12px rgba(0,0,0,.35);pointer-events:none}
@@ -2213,6 +2214,37 @@ html[data-soft][data-style="flat"] body #pabq .pab-w{margin:0 0 10px!important;f
  html[data-soft][data-style="flat"] body #hm .tiles>.tile{aspect-ratio:auto!important;min-height:150px!important}
 }
 @media (min-width:1600px){html[data-soft][data-style="flat"] body #hm .hcharts .hbars,html[data-soft][data-style="flat"] body #hm .hcharts .hline{height:170px}}
+
+/* --- admin: hub of tiles; each card opens as its own screen with a back button --- */
+html[data-soft][data-style="flat"] body #ahub{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+@media (max-width:1099px){html[data-soft][data-style="flat"] body #ahub{grid-template-columns:repeat(3,minmax(0,1fr))}}
+html[data-soft][data-style="flat"] body.sadm #ahub{grid-template-columns:repeat(3,minmax(0,1fr))}
+html[data-soft][data-style="flat"] body #ahub>.atile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:120px;padding:16px 12px!important;background:var(--card)!important;border:1px solid var(--bd)!important;border-radius:14px!important;box-shadow:var(--sf-hi)!important;color:var(--tx)!important;font:inherit;text-align:center;cursor:pointer}
+html[data-soft][data-style="flat"] body #ahub>.atile:hover{border-color:#b9c1ca!important}
+html[data-soft][data-style="flat"] body #ahub>.atile:focus-visible{outline:2px solid var(--tx);outline-offset:2px}
+html[data-soft][data-style="flat"] body #ahub>.atile b{font-size:13.5px;font-weight:700;line-height:1.4}
+html[data-soft][data-style="flat"] body #ahub .ati{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--bg2);color:var(--tx);box-shadow:inset 0 0 0 1px var(--bd)}
+html[data-soft][data-style="flat"] body #ahub .ati .i8{width:22px;height:22px;background:currentColor}
+html[data-soft][data-style="flat"] body #ahub .ati .aem{font-size:22px;line-height:1}
+html[data-soft][data-style="flat"] body #p7>.card[data-ah]:not(.aopen){display:none!important}
+html[data-soft][data-style="flat"] body #p7>.card.aopen{position:fixed;inset:0;z-index:70;margin:0!important;border-radius:0!important;border:0!important;background:var(--bg)!important;overflow:auto;padding:16px max(16px,calc((100vw - 1100px)/2)) 40px!important;box-shadow:none!important}
+html[data-soft][data-style="flat"] body #p7>.card.aopen>:not(.ahead){background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px 14px;margin:0 0 10px!important}
+html[data-soft][data-style="flat"] body #p7>.card.aopen>.bar,html[data-soft][data-style="flat"] body #p7>.card.aopen>label.pm{display:flex!important}
+html[data-soft][data-style="flat"] body #p7>.card.aopen>.ahead{display:flex!important;align-items:center;gap:12px;margin:0 0 14px!important;position:sticky;top:-16px;z-index:2;background:var(--bg);padding:6px 0}
+html[data-soft][data-style="flat"] body #p7>.card.aopen>.ahead b{font-size:18px;font-weight:800}
+html[data-soft][data-style="flat"] body #p7>.card.aopen>.ahead+b,html[data-soft][data-style="flat"] body #p7>.card.aopen>.ahead+div>b:first-child{display:none}
+html[data-soft][data-style="flat"] body #p7>.card.aopen>.ahead+b+*{margin-top:0!important}
+html[data-soft][data-style="flat"] body #p7 .admback{display:inline-flex;align-items:center;height:40px;padding:0 16px!important;border-radius:999px!important;background:var(--card)!important;border:1px solid var(--bd)!important;color:var(--tx)!important;font-weight:700;font-size:14px;cursor:pointer;flex:none}
+/* permission checkboxes: box first, text beside it */
+html[data-soft][data-style="flat"] body #p7 label.pm{display:flex!important;flex-direction:row!important;align-items:center;gap:10px;width:auto!important;max-width:100%;padding:10px 12px!important;border:1px solid var(--bd)!important;border-radius:12px!important;background:var(--bg2)!important;font-size:13px;line-height:1.5;text-align:start}
+html[data-soft][data-style="flat"] body #p7 label.pm>input[type=checkbox]{order:-1;flex:none;width:18px!important;height:18px!important;margin:0!important;min-height:0!important}
+html[data-soft][data-style="flat"] body #p7 #npm{flex-wrap:wrap;gap:8px!important}
+html[data-soft][data-style="flat"] body #p7 #npm label{display:inline-flex!important;flex-direction:row!important;align-items:center;gap:8px;padding:8px 12px!important;border:1px solid var(--bd)!important;border-radius:999px!important;background:var(--card)!important;font-size:13px}
+html[data-soft][data-style="flat"] body #p7 #npm label input{order:-1;margin:0!important;width:16px!important;height:16px!important}
+html[data-soft][data-style="flat"] body #p7 #plcard .bar{flex-wrap:wrap}
+html[data-soft][data-style="flat"] body #p7>.card.scroll.aopen{padding-inline:16px!important}
+html[data-soft][data-style="flat"] body #p7>.card.scroll.aopen>table{display:block;overflow-x:auto;max-width:100%;padding:0!important}
+@media (max-width:700px){html[data-soft][data-style="flat"] body #ahub{grid-template-columns:1fr 1fr;gap:10px}html[data-soft][data-style="flat"] body #ahub>.atile{min-height:104px}}
 </style>
 </head>
 <body class="locked">
@@ -3307,6 +3339,23 @@ function renderHome(){
  <div class="tiles${HO.filter(can).length%2?" odd":""}" style="--n:${HO.filter(can).length}">${HO.filter(can).map(k=>`<button class="tile" data-k="${k}"><span class="ti tc${k}">${ico(k)}</span><b>${HT[k][1]}</b><small>${HT[k][2]}</small>${tileStat(k,d,act)}</button>`).join("")}</div>${softCharts(d)}`;
 }
 document.addEventListener("click",e=>{const t=e.target.closest(".tile");if(t)$("t"+t.dataset.k).click()});
+// admin page: a hub of tiles; each settings card opens as its own screen (only «ئەلەمنیۆم» shows the hub)
+(function(){const P=$("p7");if(!P)return;const hub=document.createElement("div");hub.id="ahub";P.prepend(hub);
+ const pick=c=>{const b=c.querySelector(":scope>b, :scope>div>b");let ic=b&&b.querySelector(".i8"),t=(b?b.textContent:"").trim().replace(/:$/,"");
+  if(c.querySelector("#utb")){t="لیستا بەکارهێنەران";ic=null}
+  let em="";const m=t.match(/^(\p{Extended_Pictographic}\uFE0F?)\s*/u);if(m){em=m[1];t=t.slice(m[0].length)}
+  t=t.replace(/\s*\([^)]*\)\s*/g," ").replace(/\s+/g," ").trim()||"…";
+  const K=[["جهێن کاری","list"],["بەکارهێنەرەکێ نوی","plus"],["لیستا بەکارهێنەران","team"],["ڤەگوهاستنا","share"],["پاشکەفتێن ئۆتۆماتیکی","refresh"],["پەیڤا نهێنی","password"],["Excel","upload"]].find(x=>t.includes(x[0]));
+  return{t,ic:K?I8(K[1]):ic?ic.outerHTML:(em?`<span class="aem">${em}</span>`:I8("settings"))}};
+ const close=()=>{P.querySelectorAll(":scope>.card.aopen").forEach(c=>c.classList.remove("aopen"));document.body.classList.remove("admscr")};
+ [...P.children].filter(c=>c.classList.contains("card")).forEach((c,i)=>{const {t,ic}=pick(c);c.dataset.ah=i;
+  const b=document.createElement("button");b.type="button";b.className="atile "+[...c.classList].filter(x=>x!=="card"&&x!=="scroll").join(" ");b.dataset.ah=i;b.innerHTML=`<span class="ati">${ic}</span><b>${esc(t)}</b>`;hub.appendChild(b);
+  const bk=document.createElement("div");bk.className="ahead";bk.innerHTML=`<button type="button" class="admback">→ زڤڕین</button><b>${esc(t)}</b>`;c.prepend(bk);
+  bk.firstChild.onclick=()=>{close();if(history.state&&history.state.ah)history.back()};
+  b.onclick=()=>{close();c.classList.add("aopen");document.body.classList.add("admscr");try{history.pushState({ah:1},"")}catch(x){}scrollTo(0,0)}});
+ addEventListener("popstate",close);
+})();
+
 // ===== Daily entry monitor: which section / machine / shift has not entered today's data, and who is responsible =====
 const ENTV=()=>!!ME&&!FRU()&&!NODU()&&(ADMQ()||ME.sec==="*"||can("1"));
 // plain daily users only see the groups they are responsible for (their own section / their own places)
@@ -4848,7 +4897,7 @@ document.querySelectorAll("#login .eye").forEach(b=>b.onclick=()=>{const i=$(b.d
 showLogin();all();load();
 if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
 // ===== new-version check: tell open pages when a newer version is published =====
-const APPV="2026.12.19-1";document.querySelectorAll(".appvl").forEach(x=>x.textContent="v"+APPV);
+const APPV="2026.12.20-1";document.querySelectorAll(".appvl").forEach(x=>x.textContent="v"+APPV);
 // new version check: the page URL can be served stale by GitHub's CDN for ~10 min after an update,
 // so updates load through a unique URL; at start-up / when the app comes back to the screen it updates by itself.
 try{if(/[?&]v=\d/.test(location.search))history.replaceState(null,"",location.pathname+location.hash)}catch(e){}
