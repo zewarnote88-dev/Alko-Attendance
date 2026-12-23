@@ -1,5 +1,5 @@
 // Network-first: always try the latest version online; fall back to the cached copy if offline.
-const CACHE = "alko-v37";
+const CACHE = "alko-v38";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => {
@@ -9,6 +9,7 @@ self.addEventListener("fetch", e => {
   const r = e.request, u = new URL(r.url);
   if (r.method !== "GET" || u.origin !== location.origin) return; // never touch Supabase / CDN requests
   const nav = r.mode === "navigate", key = nav ? "./index.html" : r;
+  if (!nav && u.searchParams.has("v")) return; // the version check uses a new address every time: storing each answer would fill the phone
   e.respondWith(fetch(new Request(r.url, { cache: "no-cache", credentials: "same-origin" })).then(res => { if (res.ok) { const cp = res.clone(); caches.open(CACHE).then(c => c.put(key, cp)); } return res; })
     .catch(() => caches.match(key, { ignoreSearch: true }).then(m => m || caches.match("./index.html"))));
 });
