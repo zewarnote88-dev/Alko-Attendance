@@ -2232,7 +2232,7 @@ html[data-soft][data-style="flat"] body #p7>.card[data-ah]:not(.aopen){display:n
 html[data-soft][data-style="flat"] body #p7>.card.aopen{position:fixed;inset:0;z-index:70;margin:0!important;border-radius:0!important;border:0!important;background:var(--bg)!important;overflow:auto;padding:16px max(16px,calc((100vw - 1100px)/2)) 40px!important;box-shadow:none!important}
 html[data-soft][data-style="flat"] body #p7>.card.aopen>:not(.ahead){background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px 14px;margin:0 0 10px!important}
 html[data-soft][data-style="flat"] body #p7>.card.aopen>.bar,html[data-soft][data-style="flat"] body #p7>.card.aopen>label.pm{display:flex!important}
-html[data-soft][data-style="flat"] body #p7>.card.aopen>.ahead{display:flex!important;align-items:center;gap:12px;margin:0 0 14px!important;position:sticky;top:-16px;z-index:2;background:var(--bg);padding:6px 0}
+html[data-soft][data-style="flat"] body #p7>.card.aopen>.ahead{display:flex!important;align-items:center;gap:12px;margin:0 0 14px!important;position:sticky;top:0;z-index:30;background:var(--bg);padding:6px 0}
 html[data-soft][data-style="flat"] body #p7>.card.aopen>.ahead b{font-size:18px;font-weight:800}
 html[data-soft][data-style="flat"] body #p7>.card.aopen>.ahead+b,html[data-soft][data-style="flat"] body #p7>.card.aopen>.ahead+div>b:first-child{display:none}
 html[data-soft][data-style="flat"] body #p7>.card.aopen>.ahead+b+*{margin-top:0!important}
@@ -2250,7 +2250,7 @@ html[data-soft][data-style="flat"] body #p7>.card.scroll.aopen>table{display:blo
 </style>
 <style id="unsent">#unsv{position:fixed;left:50%;transform:translateX(-50%);bottom:28px;z-index:95;display:flex;align-items:center;gap:10px;width:max-content;max-width:min(560px,calc(100vw - 24px));box-sizing:border-box;padding:11px 16px;border-radius:12px;background:#fff1cc;color:#3f2c00;border:1px solid #e0a800;font-size:13.5px;line-height:1.55;box-shadow:0 14px 34px -14px rgba(10,14,18,.6)}
 #unsv i{flex:none;width:10px;height:10px;border-radius:50%;background:#d97706}@media (max-width:700px){#unsv{bottom:calc(84px + env(safe-area-inset-bottom))}}
-html[data-soft] #dst .sg[data-v="l"] .i8,html[data-style] #dtb .lvt .i8{color:inherit}#hero{display:none}html:not([data-pro]) #cpop :is([data-s],[data-m]).on{outline:2.5px solid currentColor!important;outline-offset:1px}</style>
+html[data-soft] #dst .sg[data-v="l"] .i8,html[data-style] #dtb .lvt .i8{color:inherit}html body #cpop:not(#_a):not(#_b){max-height:calc(100dvh - 84px)!important;overflow-y:auto!important;overscroll-behavior:contain;box-sizing:border-box!important}html{--zm:1}html[data-fs="s"]{--zm:.9}html[data-fs="l"]{--zm:1.1}@media (min-width:701px){html{--zm:.88}html[data-fs="s"]{--zm:.8}html[data-fs="l"]{--zm:1}}#hero{display:none}html:not([data-pro]) #cpop :is([data-s],[data-m]).on{outline:2.5px solid currentColor!important;outline-offset:1px}</style>
 <style id="pro">
 /* ===== «ڕەنگێن صبغێ» (pro): built on top of «soft». Every page wears one deep paint colour (--tone0); other colours only show the state of a worker =====
    present = green, absent = red, some hours missing = orange, leave = yellow (as in the printed sheets), overtime = teal, not entered = hatched */
@@ -2593,7 +2593,7 @@ html[data-pro][data-soft]:not(#_) body #hero .lg span{font-size:13.5px !importan
 html[data-pro][data-soft]:not(#_) body #hero .bgo.tile{display:flex !important;align-items:center !important;justify-content:center !important;aspect-ratio:auto !important;width:100% !important;min-height:54px !important;height:54px !important;margin-top:10px !important;border:0 !important;border-radius:16px !important;background:var(--red) !important;color:#fff !important;font-size:18px !important;font-weight:800 !important;box-shadow:none !important;transform:none !important;padding:0 18px !important}
 html[data-pro][data-soft]:not(#_) body #hero .bgo.tile:hover{background:#c4000d !important;transform:none !important;box-shadow:none !important}
 /* --- sheets under the header --- */
-html[data-pro][data-soft]:not(#_) body main>section:not(.hide){background:var(--bg) !important;display:flex !important;flex-direction:column !important;gap:12px !important;position:relative !important;z-index:1 !important}
+html[data-pro][data-soft]:not(#_) body main>section:not(.hide){background:var(--bg) !important;display:flex !important;flex-direction:column !important;gap:12px !important;position:relative !important}
 html[data-pro][data-soft]:not(#_) body main>section>*{min-width:0 !important}
 html[data-pro][data-soft]:not(#_) body #pgw{display:none !important}
 /* --- home --- */
@@ -2765,8 +2765,8 @@ html[data-pro][data-soft]:not(#_) body #dtb td.emp{grid-column:1/-1 !important;p
  html[data-pro][data-soft]:not(#_) body #hero{margin:-50px -32px 0 !important;padding:14px 32px 58px !important;display:grid !important;grid-template-columns:minmax(0,1fr) !important;gap:20px !important}
  html[data-pro][data-soft]:not(#_) body #hero .ht_{min-height:50px !important}
  html[data-pro][data-soft]:not(#_) body #hero #hnav{margin:0 !important}
- html[data-pro][data-soft]:not(#_) body main>section:not(.hide){margin:-32px -32px 0 !important;padding:26px 32px 40px !important;border-radius:30px 30px 0 0 !important;min-height:calc(100dvh - 250px) !important}
- html[data-pro][data-soft]:not(#_) body .appv{background:var(--bg) !important;margin:0 -32px !important;padding:0 0 24px !important}
+ html[data-pro][data-soft]:not(#_) body main>section:not(.hide){margin:-32px -32px 0 !important;padding:26px 32px 40px !important;border-radius:30px 30px 0 0 !important;min-height:calc(100dvh/var(--zm) - 250px) !important}
+ html[data-pro][data-soft]:not(#_) body .appv{opacity:1 !important;background:var(--bg) !important;margin:0 -32px !important;padding:0 0 24px !important}
 }
 @media (min-width:701px) and (max-width:1099px){
  html[data-pro][data-soft]:not(#_) body .top .clogo img{height:38px !important}
@@ -2855,8 +2855,8 @@ html[data-pro][data-soft]:not(#_) body #dtb td.emp{grid-column:1/-1 !important;p
  html[data-pro][data-soft]:not(#_) body #hero .lg{padding:9px 8px 8px !important}html[data-pro][data-soft]:not(#_) body #hero .lg span{font-size:13px !important}
  html[data-pro][data-soft]:not(#_) body #hsub{max-width:34ch !important}
  html[data-pro][data-soft]:not(#_) body .shs{gap:14px !important}html[data-pro][data-soft]:not(#_) body .shs header b{font-size:22px !important}
- html[data-pro][data-soft]:not(#_) body main>section:not(.hide){margin:-26px -14px 0 !important;padding:16px 14px calc(112px + env(safe-area-inset-bottom)) !important;border-radius:26px 26px 0 0 !important;min-height:calc(100dvh - 220px) !important}
- html[data-pro][data-soft]:not(#_) body .appv{background:var(--bg) !important;margin:0 -14px !important;padding:0 0 calc(110px + env(safe-area-inset-bottom)) !important}
+ html[data-pro][data-soft]:not(#_) body main>section:not(.hide){margin:-26px -14px 0 !important;padding:16px 14px calc(112px + env(safe-area-inset-bottom)) !important;border-radius:26px 26px 0 0 !important;min-height:calc(100dvh/var(--zm) - 220px) !important}
+ html[data-pro][data-soft]:not(#_) body .appv{opacity:1 !important;background:var(--bg) !important;margin:0 -14px !important;padding:0 0 calc(110px + env(safe-area-inset-bottom)) !important}
  html[data-pro][data-soft]:not(#_) body #hkp .wsts{display:grid !important;grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:12px 10px !important}
  html[data-pro][data-soft]:not(#_) body #hkp .wst b,html[data-pro][data-soft]:not(#_) body #hkp .wst b:is(.ok,.bad){font-size:23px !important}
  html[data-pro][data-soft]:not(#_) body .tabs{position:fixed !important;left:12px !important;right:12px !important;bottom:calc(10px + env(safe-area-inset-bottom)) !important;width:auto !important;margin:0 !important;border:0 !important;border-radius:24px !important;padding:7px 6px !important;gap:0 !important;background:var(--card) !important;box-shadow:0 12px 34px -8px rgba(8,16,24,.45),0 0 0 1px rgba(8,16,24,.06) !important;display:flex !important;z-index:40 !important}
@@ -3080,6 +3080,19 @@ html[data-pro][data-soft]:not(#_) body #ahub .ati{width:46px !important;height:4
 html[data-pro][data-soft]:not(#_) body #ahub>.atile:nth-child(5n+1) .ati{background:#e3ecff !important;color:#1b3f9c !important}html[data-pro][data-soft]:not(#_) body #ahub>.atile:nth-child(5n+2) .ati{background:#dff3e7 !important;color:#1c4f36 !important}html[data-pro][data-soft]:not(#_) body #ahub>.atile:nth-child(5n+3) .ati{background:#fde7e3 !important;color:#7a2c21 !important}html[data-pro][data-soft]:not(#_) body #ahub>.atile:nth-child(5n+4) .ati{background:#efe6f6 !important;color:#4c2a66 !important}html[data-pro][data-soft]:not(#_) body #ahub>.atile:nth-child(5n+5) .ati{background:#fdf0d6 !important;color:#6a430f !important}
 html[data-pro][data-soft]:not(#_) body #ahub .ati .i8{width:24px !important;height:24px !important;background:currentColor !important}
 html[data-pro][data-soft]:not(#_) body #csw,html[data-pro][data-soft]:not(#_) body #cpop>.cph:first-child b{display:none !important}
+/* an admin card opened as its own screen keeps the painted frame */
+html[data-pro][data-soft]:not(#_) body #p7>.card.aopen:not(#_t){--px:max(16px,calc((100vw - 1100px)/2));border-radius:0 !important;box-shadow:none !important;background:var(--bg) !important;padding:0 var(--px) 40px !important;scrollbar-gutter:auto !important}
+html[data-pro][data-soft]:not(#_) body #p7>.card.scroll.aopen:not(#_t){--px:16px}
+html[data-pro][data-soft]:not(#_) body #p7>.card.aopen:not(#_t)>.ahead{display:flex !important;align-items:center !important;gap:14px !important;margin:0 calc(-1*var(--px)) 16px !important;padding:12px var(--px) !important;border:0 !important;border-radius:0 !important;background:var(--tone) !important;color:#fff !important;top:0 !important}
+html[data-pro][data-soft]:not(#_) body #p7>.card.aopen:not(#_t)>.ahead b{color:#fff !important;font-size:22px !important;font-weight:800 !important}
+html[data-pro][data-soft]:not(#_) body #p7>.card.aopen:not(#_t)>.ahead .admback:not(#_u):not(#_v){background:rgba(255,255,255,.16) !important;color:#fff !important;border:0 !important;border-radius:13px !important;height:44px !important;min-height:44px !important;padding:0 16px !important;font-size:16px !important;font-weight:700 !important;box-shadow:none !important}
+html[data-pro][data-soft]:not(#_) body #p7>.card.aopen:not(#_t)>.ahead .admback:not(#_u):not(#_v):hover{background:rgba(255,255,255,.28) !important}
+/* the monthly warning lists open the same way */
+html[data-pro][data-soft]:not(#_) body #mw>details.admbox[open]:not(#_t){--px:max(16px,calc((100vw - 1100px)/2));border-radius:0 !important;box-shadow:none !important;background:var(--bg) !important;padding:0 var(--px) 40px !important}
+html[data-pro][data-soft]:not(#_) body #mw>details.admbox[open]:not(#_t)>summary{margin:0 calc(-1*var(--px)) 6px !important;padding:0 var(--px) !important;padding-inline-end:calc(var(--px) + 110px) !important;min-height:68px !important;box-sizing:border-box !important;border:0 !important;border-radius:0 !important;background:var(--tone) !important;color:#fff !important;font-size:20px !important;font-weight:800 !important;position:sticky !important;top:0 !important;z-index:30 !important}
+html[data-pro][data-soft]:not(#_) body #mw>details.admbox[open]:not(#_t)>summary :is(.i8,b){color:#fff !important}
+html[data-pro][data-soft]:not(#_) body #mw>details.admbox[open]:not(#_t)>summary .admc{background:rgba(255,255,255,.16) !important;color:#fff !important}
+html[data-pro][data-soft]:not(#_) body #mw>details.admbox[open]:not(#_t)>.admback:not(#_u){position:fixed !important;z-index:31 !important;top:12px !important;inset-inline-end:var(--px) !important;background:rgba(255,255,255,.16) !important;color:#fff !important;border:0 !important;border-radius:13px !important;height:44px !important;min-height:44px !important;padding:0 16px !important;font-size:16px !important;font-weight:700 !important;box-shadow:none !important}
 /* --- messages --- */
 html[data-pro][data-soft]:not(#_) body #msg{border-radius:16px !important;font-size:16px !important;font-weight:700 !important;background:#11181f !important}
 @media (max-width:700px){html[data-pro][data-soft]:not(#_) body #msg{bottom:calc(98px + env(safe-area-inset-bottom)) !important}}
@@ -5963,7 +5976,7 @@ document.querySelectorAll("#login .eye").forEach(b=>b.onclick=()=>{const i=$(b.d
 showLogin();all();load();
 if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
 // ===== new-version check: tell open pages when a newer version is published =====
-const APPV="2026.12.26-3";document.querySelectorAll(".appvl").forEach(x=>x.textContent="v"+APPV);
+const APPV="2026.12.26-4";document.querySelectorAll(".appvl").forEach(x=>x.textContent="v"+APPV);
 // new version check: the page URL can be served stale by GitHub's CDN for ~10 min after an update,
 // so updates load through a unique URL; at start-up / when the app comes back to the screen it updates by itself.
 try{if(/[?&]v=\d/.test(location.search))history.replaceState(null,"",location.pathname+location.hash)}catch(e){}
