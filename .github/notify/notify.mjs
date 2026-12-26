@@ -66,6 +66,8 @@ const secById = id => SECS.find(x => x.id === id) || SEC0;
 const outside = w => (w.start && d < w.start) || (w.end && d > w.end);
 const dayOff = w => { const s = secById(secOf(w)); return s.type === "day" && s.fri !== false && dow(d) === 5; };
 const has = (k, w) => D[k] && D[k][w.id] != null && D[k][w.id] !== 0;
+// length of a worker's day on a date: his own dated setting (w.hs = [[from, hours], …], set on the workers page), else the usual one
+const hrsOn = (w, day, base) => { let h = 0; for (const x of w.hs || []) if (x[0] <= day) h = +x[1]; return h || base; };
 const hasData = w => has("pr", w) || (D.abs && D.abs[w.id] > 0) || has("lv", w);
 const users = cfg.users || [];
 
@@ -156,16 +158,22 @@ async function shiftMode() {
   const ROLES = ["کرێکار", "هۆستا", "مراقب", "هۆستایێ بەشەکی"];
   const roleOf = w => ROLES.includes(w.role) ? w.role : "کرێکار";
   const isK = w => ["کرێکار", "هۆستایێ بەشەکی"].includes(roleOf(w));
-  const dayH = (w, c) => c.type === "day" ? (+c.h || 8) : (isK(w) ? 8 : 12);
+  const dayH = (w, c, on = d) => hrsOn(w, on, c.type === "day" ? (+c.h || 8) : (isK(w) ? 8 : 12));
+  // hosta and 12h workers switch day <-> night after each leave day of the schedule week (same rule as the app)
+  const FLIP = { "سپێدە": "شەڤ", "شەڤ": "سپێدە" }, fixed = p => /[صس][اآ]ج|saj|خ[ەا]?د[ەا]?م[اە]ت|خزم[ەا]ت|service/i.test(p || "");
+  const wk = await rows(sb.from("docs").select("path,data").gte("path", "days/" + addD(aKey(d), -1)).lt("path", "days/" + d));
+  const swaps = (w, c, on) => roleOf(w) === "هۆستا" || (isK(w) && dayH(w, c, on) === 12);
+  const shOf = (w, c, a) => FLIP[a[2]] && !fixed(a[1]) && swaps(w, c, d)
+    && wk.filter(r => r.data && r.data.lv && r.data.lv[w.id] && swaps(w, c, r.path.slice(5))).length % 2 ? FLIP[a[2]] : a[2];
   const endOf = (w, c, sh) => c.type === "day" ? 8 + dayH(w, c)
     : sh === "سپێدە" ? 8 + dayH(w, c) : sh === "ئێڤار" ? 16 + dayH(w, c) : sh === "شەڤ" ? 32
     : sh === "شفتی 1" ? 20 : sh === "شفتی 2" ? 32 : null;
   const pend = [];   // workers whose shift ends within the next ~2 hours and still have no data
   for (const w of (cfg.workers || [])) {
     if (outside(w) || dayOff(w) || hasData(w)) continue;
-    const c = secById(secOf(w)), a = A[w.id] || ["", "", ""], end = endOf(w, c, a[2]);
+    const c = secById(secOf(w)), a = A[w.id] || ["", "", ""], sh = shOf(w, c, a), end = endOf(w, c, sh);
     if (end == null || end <= hrs || end > hrs + 2) continue;
-    pend.push({ w, c, pl: a[1] || "", sh: a[2] || "", end });
+    pend.push({ w, c, pl: a[1] || "", sh: sh || "", end });
   }
   console.log("shift mode", d, "hrs", hrs.toFixed(2), "pending", pend.length);
   if (!pend.length) return;
@@ -194,7 +202,7 @@ async function shiftMode() {
 async function fireMode(dry) {
   const ROLES = ["کرێکار", "هۆستا", "مراقب", "هۆستایێ بەشەکی"];
   const isK = w => ["کرێکار", "هۆستایێ بەشەکی"].includes(ROLES.includes(w.role) ? w.role : "کرێکار");
-  const dayH = w => { const c = secById(secOf(w)); return c.type === "day" ? (+c.h || 8) : (isK(w) ? 8 : 12); };
+  const dayH = (w, dt) => { const c = secById(secOf(w)); return hrsOn(w, dt, c.type === "day" ? (+c.h || 8) : (isK(w) ? 8 : 12)); };
   const W = (cfg.workers || []).filter(w => w.warns && w.warns.length);
   if (!W.length) { console.log("fire: no warned workers"); return; }
   const last = w => w.warns[w.warns.length - 1];
@@ -209,7 +217,7 @@ async function fireMode(dry) {
       if (dt <= a.d || (w.start && dt < w.start) || (w.end && dt > w.end)) continue;
       if (X.lv && X.lv[w.id]) continue;
       const h = (X.abs && X.abs[w.id]) || 0;
-      if (h > dayH(w) - 1) (M[dt.slice(0, 7)] = M[dt.slice(0, 7)] || []).push({ dt, by: (X.by && X.by[w.id]) || "" });
+      if (h > dayH(w, dt) - 1) (M[dt.slice(0, 7)] = M[dt.slice(0, 7)] || []).push({ dt, by: (X.by && X.by[w.id]) || "" });
     }
     if (dry) console.log("fire: worker#" + W.indexOf(w), "warned", a.d, "full-absence days per month", JSON.stringify(Object.fromEntries(Object.entries(M).map(([k, v]) => [k, v.length]))), "sent-before", Object.keys(note).filter(k => k.startsWith(w.id + "|")).length);
     const m = Object.keys(M).sort().find(k => M[k].length >= 2);
